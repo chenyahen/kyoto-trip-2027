@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 京都春日家族輕旅行｜5天4夜專屬手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FCF9F5;
+      --card-white: #FFFFFF;
+      --sakura-primary: #D96B82;
+      --sakura-light: #FCEEF1;
+      --sakura-border: #F5D5DC;
+      --matcha-accent: #5A7D65;
+      --matcha-light: #EEF4F0;
+      --gold-accent: #B8864B;
+      --gold-light: #FAF3E8;
+      --text-dark: #2F2A28;
+      --text-muted: #6E6560;
+      --border-soft: #EDE5DE;
+      --shadow-card: 0 6px 20px rgba(74, 53, 45, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F3ECE6;
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+
+    .app-container {
+      max-width: 520px;
+      margin: 0 auto;
+      background-color: var(--bg-cream);
+      min-height: 100vh;
+      box-shadow: 0 0 30px rgba(0,0,0,0.05);
+    }
+
+    /* 頂部旅遊護照卡片 */
+    .hero-passport {
+      background: linear-gradient(145deg, #FFF5F7 0%, #FDF2E9 55%, #F4F7F2 100%);
+      padding: 26px 20px 22px;
+      border-bottom: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .passport-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--sakura-primary);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--sakura-border);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .meta-pill {
+      font-size: 12px;
+      font-weight: 500;
+      background: #FFFFFF;
+      color: var(--text-dark);
+      padding: 5px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* 三大最高指導原則條 */
+    .principles-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .principle-item {
+      text-align: center;
+    }
+
+    .principle-item .p-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sakura-primary);
+    }
+
+    .principle-item .p-desc {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    /* 內容區塊切換 */
+    .tab-section {
+      display: none;
+      padding: 16px 16px 24px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Day 選擇器 */
+    .day-selector {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(252, 249, 245, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 10px 0 12px;
+      margin-bottom: 8px;
+    }
+
+    .day-btn {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .day-btn .d-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .day-btn .d-date {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .day-btn.active {
+      background: var(--sakura-primary);
+      border-color: var(--sakura-primary);
+      box-shadow: 0 4px 12px rgba(217, 107, 130, 0.28);
+    }
+
+    .day-btn.active .d-num,
+    .day-btn.active .d-date {
+      color: #FFFFFF;
+    }
+
+    .day-panel {
+      display: none;
+    }
+
+    .day-panel.active {
+      display: block;
+    }
+
+    /* 每日標題卡 */
+    .day-header-card {
+      background: var(--card-white);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .day-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sakura-primary);
+      background: var(--sakura-light);
+      padding: 3px 10px;
+      border-radius: 99px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .day-theme {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* 時間軸卡片 */
+    .timeline {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 16px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--sakura-border);
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--card-white);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 11px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -17px;
+      top: 17px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sakura-primary);
+      border: 2px solid var(--bg-cream);
+    }
+
+    .tl-item.nap-break {
+      background: var(--matcha-light);
+      border-color: #D2E2D7;
+    }
+
+    .tl-item.nap-break::before {
+      background: var(--matcha-accent);
+    }
+
+    .tl-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sakura-primary);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tl-item.nap-break .tl-time {
+      color: var(--matcha-accent);
+    }
+
+    .tl-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .tl-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--matcha-accent);
+      background: var(--matcha-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid #CFE0D5;
+    }
+
+    /* 共食矩陣與情報筆記 */
+    .info-card {
+      background: var(--card-white);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .info-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .meal-table th {
+      background: var(--sakura-light);
+      color: var(--sakura-primary);
+      font-weight: 700;
+      padding: 7px 6px;
+      text-align: left;
+      border-bottom: 1px solid var(--sakura-border);
+    }
+
+    .meal-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--text-dark);
+    }
+
+    .meal-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .meal-slot {
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      width: 58px;
+    }
+
+    .outfit-box {
+      background: var(--gold-light);
+      border: 1px solid #EADBC6;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: #4D3E2E;
+      margin-bottom: 10px;
+    }
+
+    .cost-box {
+      background: #F7F5F3;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cost-total {
+      font-weight: 700;
+      color: var(--sakura-primary);
+      font-size: 13.5px;
+    }
+
+    /* 指南頁樣式 */
+    .section-heading {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 6px 0 12px;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flight-card {
+      background: var(--card-white);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .flight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--matcha-accent);
+      margin-bottom: 10px;
+    }
+
+    .flight-route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .flight-port .time {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .flight-port .city {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .flight-arrow {
+      font-size: 12px;
+      color: var(--sakura-primary);
+      font-weight: 700;
+    }
+
+    .flight-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-cream);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+
+    .crew-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .crew-item {
+      background: var(--card-white);
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .crew-role {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--sakura-primary);
+      margin-bottom: 3px;
+    }
+
+    .crew-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .checklist-ul {
+      list-style: none;
+      font-size: 13px;
+    }
+
+    .checklist-ul li {
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .checklist-ul li:last-child {
+      border-bottom: none;
+    }
+
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 13px;
+    }
+
+    .budget-row.total {
+      border-bottom: none;
+      padding-top: 12px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--sakura-primary);
+    }
+
+    /* 天氣卡 */
+    .weather-card {
+      background: var(--card-white);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .weather-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .weather-loc {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .weather-temp {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sakura-primary);
+      background: var(--sakura-light);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    /* 底部固定導覽列 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 0 12px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: inherit;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-btn .nav-label {
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .nav-btn.active {
+      color: var(--sakura-primary);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- 頂部護照區 -->
+  <header class="hero-passport">
+    <div class="passport-badge">🌸 TRIP PASSPORT · KYOTO SPRING 2027</div>
+    <h1 class="hero-title">2027 京都春日家族輕旅行</h1>
+    <p class="hero-subtitle">慢遊．舒適．零負擔｜櫻花、美食與最可愛的我們</p>
+
+    <div class="hero-meta-row">
+      <span class="meta-pill">📅 2027.04.06（二）— 04.10（六）</span>
+      <span class="meta-pill">✈️ 高雄 ⇄ 關西</span>
+      <span class="meta-pill">👨‍👩‍👧‍👵 3大1小（1.5歲寶寶）</span>
+    </div>
+
+    <div class="principles-bar">
+      <div class="principle-item">
+        <div class="p-title">☕ 寬鬆慢遊</div>
+        <div class="p-desc">每日2-3點<br>下午必排午睡</div>
+      </div>
+      <div class="principle-item">
+        <div class="p-title">🚕 無痛移動</div>
+        <div class="p-desc">拒擠公車爬梯<br>隨時包計程車</div>
+      </div>
+      <div class="principle-item">
+        <div class="p-title">🍱 完美共食</div>
+        <div class="p-desc">無五辛無柴魚<br>名店線上預約</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 分頁 1：每日行程 -->
+  <main id="tab-itinerary" class="tab-section active">
+    <div class="day-selector">
+      <button class="day-btn active" onclick="switchDay(1)">
+        <span class="d-num">Day 1</span>
+        <span class="d-date">4/6 二</span>
+      </button>
+      <button class="day-btn" onclick="switchDay(2)">
+        <span class="d-num">Day 2</span>
+        <span class="d-date">4/7 三</span>
+      </button>
+      <button class="day-btn" onclick="switchDay(3)">
+        <span class="d-num">Day 3</span>
+        <span class="d-date">4/8 四</span>
+      </button>
+      <button class="day-btn" onclick="switchDay(4)">
+        <span class="d-num">Day 4</span>
+        <span class="d-date">4/9 五</span>
+      </button>
+      <button class="day-btn" onclick="switchDay(5)">
+        <span class="d-num">Day 5</span>
+        <span class="d-date">4/10 六</span>
+      </button>
+    </div>
+
+    <!-- DAY 1 -->
+    <section id="day-1" class="day-panel active">
+      <div class="day-header-card">
+        <span class="day-tag">DAY 1 · 2027/04/06 (二)</span>
+        <div class="day-theme">抵達京都！安頓與絕美夜櫻</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time"><span>07:05 – 11:10</span><span>✈️ 長榮 BR182</span></div>
+          <div class="tl-title">高雄飛往關西機場</div>
+          <div class="tl-desc">起飛喝奶降耳壓；下機後直奔育嬰室餵寶寶粥與換裝。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>12:40 – 14:15</span><span>🚌 利木津巴士</span></div>
+          <div class="tl-title">直達京都車站 → 計程車入住</div>
+          <div class="tl-desc">推車免收折直接上巴士行李艙，抵站後轉乘計程車直達九條 Airbnb 入住。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Kyoto+Station+Hachijo+Exit" target="_blank">📍 京都車站八條口</a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>15:30 – 17:15</span><span>🛒 超市採買</span></div>
+          <div class="tl-title">AEON MALL 京都超市大採買</div>
+          <div class="tl-desc">買齊 4 天早餐、鮮奶優格與 Day 2 晚餐豐盛火鍋食材。</div>
+          <a class="map-link" href="https://maps.google.com/?q=AEON+MALL+KYOTO" target="_blank">📍 Google Map 導航</a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>18:45 – 20:15</span><span>🌸 夜間賞櫻</span></div>
+          <div class="tl-title">東寺賞夜櫻（不二櫻）</div>
+          <div class="tl-desc">全境平坦極好推推車，輕鬆欣賞五重塔與不二櫻絕美夜色。20:15 準時返宿休息。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Toji+Temple+Kyoto" target="_blank">📍 東寺 Google Map</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">🍽️ Day 1 完美共食矩陣</div>
+        <table class="meal-table">
+          <thead>
+            <tr><th>餐別</th><th>媽媽（純素）</th><th>夫妻</th><th>寶寶（1.5歲）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="meal-slot">午餐<br><small>機上/車上</small></td>
+              <td>長榮素食餐 / 常溫麵包豆乳</td>
+              <td>機上餐 / 便利店便當壽司</td>
+              <td>常溫寶寶粥</td>
+            </tr>
+            <tr>
+              <td class="meal-slot">晚餐<br><small>京都車站森平</small></td>
+              <td>Vegan 去五辛柴魚天婦羅丼 / 豆乳麵</td>
+              <td>炸蝦蕎麥麵 / 親子丼</td>
+              <td>清湯烏龍麵</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="outfit-box">
+        <strong>🧥 穿搭與隨身包重點：</strong>大人採洋蔥式（薄長袖＋針織衫＋防風外套），媽媽備薄圍巾防夜風。寶寶機上穿包屁衣，隨身包必備：常溫寶寶粥 2 包、手動泡沫給皂機、備用乾淨衣物。
+      </div>
+
+      <div class="cost-box">
+        <span>機場巴士 ¥8,400 + 計程車 ¥3,000 + 東寺門票 ¥3,000 + 晚餐 ¥4,500 + 超市採買 ¥8,000</span>
+        <span class="cost-total">Day 1 總計：約 ¥26,900 – ¥28,900</span>
+      </div>
+    </section>
+
+    <!-- DAY 2 -->
+    <section id="day-2" class="day-panel">
+      <div class="day-header-card">
+        <span class="day-tag">DAY 2 · 2027/04/07 (三)</span>
+        <div class="day-theme">嵐山山水慢遊與溫馨自煮</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time"><span>08:45 – 09:25</span><span>🚃 JR 嵯峨野線</span></div>
+          <div class="tl-title">直達嵐山站</div>
+          <div class="tl-desc">車站備有大型電梯，推車移動輕鬆友善。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Saga-Arashiyama+Station" target="_blank">📍 JR 嵯峨嵐山站</a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>09:30 – 10:30</span><span>🚂 觀光列車</span></div>
+          <div class="tl-title">嵯峨野小火車</div>
+          <div class="tl-desc">長輩與寶寶舒適坐看保津川峽谷粉櫻，完全免走路。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>10:45 – 12:00</span><span>🌿 河畔散步</span></div>
+          <div class="tl-title">渡月橋 & 中之島公園散策</div>
+          <div class="tl-desc">平坦寬敞極好推推車，享受開闊山水櫻花景致。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Togetsukyo+Bridge+Arashiyama" target="_blank">📍 渡月橋 Google Map</a>
+        </div>
+        <div class="tl-item nap-break">
+          <div class="tl-time"><span>14:15 – 16:00</span><span>😴 舒適午休時間</span></div>
+          <div class="tl-title">JR + 計程車回民宿充電</div>
+          <div class="tl-desc">午餐後返回九條 Airbnb，長輩歇腳放鬆、寶寶安穩午睡。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>17:30 – 19:30</span><span>🍲 溫馨晚餐</span></div>
+          <div class="tl-title">民宿自煮京野菜豆乳鍋</div>
+          <div class="tl-desc">在 Airbnb 廚房輕鬆烹調 Day 1 採買的京都食材，全家無拘束共食。</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">🍽️ Day 2 完美共食矩陣</div>
+        <table class="meal-table">
+          <thead>
+            <tr><th>餐別</th><th>媽媽（純素）</th><th>夫妻</th><th>寶寶（1.5歲）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="meal-slot">午餐<br><small>嵐山名店</small></td>
+              <td><strong>篩月</strong> 100%全植物精進料理（無五辛）</td>
+              <td><strong>musubi-cafe</strong> 和牛壽喜燒 / 蒸雞</td>
+              <td>篩月白飯 / 蒸野菜 / 滑豆腐</td>
+            </tr>
+            <tr>
+              <td class="meal-slot">晚餐<br><small>民宿自煮</small></td>
+              <td>豆乳昆布鍋（湯葉豆皮 / 京野菜）</td>
+              <td>另涮和牛與豬肉片</td>
+              <td>烏龍麵與燉煮軟蔬菜</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="outfit-box">
+        <strong>🧥 穿搭與推車重點：</strong>嵐山水岸風大偏涼，全員必備「防風抗寒外套」；推車必備保暖毯與防風雨罩。
+      </div>
+
+      <div class="cost-box">
+        <span>JR與計程車 ¥2,940 + 小火車與天龍寺 ¥4,140 + 精緻午餐 ¥12,000 + 自煮晚餐 ¥0</span>
+        <span class="cost-total">Day 2 總計：約 ¥19,080 – ¥22,080</span>
+      </div>
+    </section>
+
+    <!-- DAY 3 -->
+    <section id="day-3" class="day-panel">
+      <div class="day-header-card">
+        <span class="day-tag">DAY 3 · 2027/04/08 (四)</span>
+        <div class="day-theme">經典和服美拍與鴨川夕照</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time"><span>06:40 – 08:15</span><span>🚕 計程車直達</span></div>
+          <div class="tl-title">伏見稻荷大社（清晨包場）</div>
+          <div class="tl-desc">避開團客拍下千本鳥居空景，只走平地參道絕不爬山。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Fushimi+Inari+Taisha" target="_blank">📍 伏見稻荷 Google Map</a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>08:45 – 11:00</span><span>👘 和服體驗</span></div>
+          <div class="tl-title">京都和服 麗（清水店）換裝與跟拍</div>
+          <div class="tl-desc">全家換裝並由專屬攝影師跟拍紀錄春日家族大片。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Kimono+Rental+REI+Kiyomizu" target="_blank">📍 京都和服麗 清水店</a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>11:00 – 13:45</span><span>⛩️ 賞櫻美拍</span></div>
+          <div class="tl-title">清水寺和服漫步 & 湯豆腐午餐</div>
+          <div class="tl-desc">走順時針無障礙坡道俯瞰櫻花海，隨後於百年名店奧丹清水享用餐點。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Okutan+Kiyomizu" target="_blank">📍 奧丹清水 Google Map</a>
+        </div>
+        <div class="tl-item nap-break">
+          <div class="tl-time"><span>14:00 – 15:45</span><span>😴 舒適補眠時間</span></div>
+          <div class="tl-title">計程車直回民宿午休</div>
+          <div class="tl-desc">卸下和服後直接搭車回民宿，為清晨早起補充電力。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>16:00 – 17:45</span><span>🌅 河畔夕陽</span></div>
+          <div class="tl-title">地鐵至四條漫步 & 鴨川草地</div>
+          <div class="tl-desc">長輩河畔吹微風看夕陽，寶寶在草地上盡情奔跑放電。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Kamogawa+River+Shijo+Kyoto" target="_blank">📍 鴨川四條大橋</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">🍽️ Day 3 完美共食矩陣</div>
+        <table class="meal-table">
+          <thead>
+            <tr><th>餐別</th><th>媽媽（純素）</th><th>夫妻</th><th>寶寶（1.5歲）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="meal-slot">午餐<br><small>清水寺</small></td>
+              <td><strong>奧丹清水</strong> 純精進大豆湯豆腐</td>
+              <td>京料理 / 和牛串燒</td>
+              <td>豆腐與白飯</td>
+            </tr>
+            <tr>
+              <td class="meal-slot">晚餐<br><small>四條商圈</small></td>
+              <td><strong>mumokuteki cafe</strong> 無五辛定食</td>
+              <td>大丸百貨炸豬排 / 鰻魚飯</td>
+              <td>清蒸蔬菜 / 豆腐漢堡排</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="outfit-box">
+        <strong>👘 和服與傍晚穿搭：</strong>女士必備「深V領或前後大圓領」發熱衣防穿幫＋保暖二趾襪；先生預約男士紋付袴；寶寶自備純棉日式連身袴（透氣好換尿布）。傍晚鴨川需加薄外套。
+      </div>
+
+      <div class="cost-box">
+        <span>計程車 ¥5,400 + 清水寺 ¥1,500 + 和服/紋付袴/攝影 ¥45,000 + 午晚餐 ¥15,000</span>
+        <span class="cost-total">Day 3 總計：約 ¥54,000 – ¥68,000</span>
+      </div>
+    </section>
+
+    <!-- DAY 4 -->
+    <section id="day-4" class="day-panel">
+      <div class="day-header-card">
+        <span class="day-tag">DAY 4 · 2027/04/09 (五)</span>
+        <div class="day-theme">秘境櫻花水道與優雅午茶</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time"><span>09:30 – 10:00</span><span>🚕 包車直達</span></div>
+          <div class="tl-title">計程車直達哲學之道</div>
+          <div class="tl-desc">睡飽再出門，完美避開櫻花季擠爆的京都市公車。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Philosopher's+Walk+Kyoto" target="_blank">📍 哲學之道 Google Map</a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>10:00 – 11:30</span><span>🌸 精華短版</span></div>
+          <div class="tl-title">哲學之道精華段 & 銀閣寺平緩區</div>
+          <div class="tl-desc">只走「銀閣寺橋 → 法然院橋」最美櫻花水道，嚴格不走全程省體力。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Ginkakuji+Temple+Kyoto" target="_blank">📍 銀閣寺 Google Map</a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>11:30 – 12:30</span><span>🍵 日式茶屋</span></div>
+          <div class="tl-title">水道旁日式茶屋歇腳</div>
+          <div class="tl-desc">品嚐宇治抹茶與和菓子，靜賞庭園櫻花放鬆身心。</div>
+        </div>
+        <div class="tl-item nap-break">
+          <div class="tl-time"><span>13:45 – 15:30</span><span>😴 每日充電儀式</span></div>
+          <div class="tl-title">計程車回宿午休</div>
+          <div class="tl-desc">維持每日不變的午休節奏，讓長輩與寶寶保持最佳狀態。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>16:00 – 19:30</span><span>🛍️ 輕鬆逛街</span></div>
+          <div class="tl-title">京都車站 / Porta 地下街採買與晚餐</div>
+          <div class="tl-desc">全室內平坦無風雨，一站式買齊京都伴手禮並享用京野菜晚餐。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Kyoto+Porta" target="_blank">📍 Kyoto Porta 地下街</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">🍽️ Day 4 完美共食矩陣</div>
+        <table class="meal-table">
+          <thead>
+            <tr><th>餐別</th><th>媽媽（純素）</th><th>夫妻</th><th>寶寶（1.5歲）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="meal-slot">午餐<br><small>白川通</small></td>
+              <td>和風蔬食定食 / 無柴魚烏龍麵</td>
+              <td>天婦羅丼 / 蛋包飯</td>
+              <td>軟烏龍麵 / 蒸蛋</td>
+            </tr>
+            <tr>
+              <td class="meal-slot">晚餐<br><small>野菜五十家</small></td>
+              <td>鮮採京野菜（客製去五辛柴魚）</td>
+              <td>鐵板和牛 / 雞肉料理</td>
+              <td>原味烤地瓜 / 南瓜 / 分離炒飯</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="outfit-box">
+        <strong>👟 穿搭與防蚊提醒：</strong>水邊偶有微風，著防風輕薄夾克與防滑休閒鞋；因哲學之道草木較多，隨身包必帶「防蚊貼片」保護寶寶。
+      </div>
+
+      <div class="cost-box">
+        <span>來回計程車 ¥5,000 + 銀閣寺 ¥1,500 + 茶屋午茶 ¥3,000 + 午晚餐 ¥12,500</span>
+        <span class="cost-total">Day 4 總計：約 ¥19,800 – ¥22,000</span>
+      </div>
+    </section>
+
+    <!-- DAY 5 -->
+    <section id="day-5" class="day-panel">
+      <div class="day-header-card">
+        <span class="day-tag">DAY 5 · 2027/04/10 (六)</span>
+        <div class="day-theme">完美收尾與滿載而歸</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time"><span>08:30 – 09:30</span><span>🧳 寄放行李</span></div>
+          <div class="tl-title">退房並於京都車站八條口寄放行李</div>
+          <div class="tl-desc">兩手空空無事一身輕，輕鬆展開最後一日市區漫遊。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>09:45 – 11:30</span><span>🌳 公園放電</span></div>
+          <div class="tl-title">梅小路公園大草坪</div>
+          <div class="tl-desc">登機前讓寶寶在超大草坪徹底奔跑放電，長輩在長椅愜意曬太陽。</div>
+          <a class="map-link" href="https://maps.google.com/?q=Umekoji+Park+Kyoto" target="_blank">📍 梅小路公園 Google Map</a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>13:15 – 15:30</span><span>🎁 最後衝刺</span></div>
+          <div class="tl-title">JR 京都伊勢丹百貨伴手禮採買</div>
+          <div class="tl-desc">利用百貨五星級育嬰室幫寶寶換尿布、換穿睡衣整備。</div>
+          <a class="map-link" href="https://maps.google.com/?q=JR+Kyoto+Isetan" target="_blank">📍 JR 京都伊勢丹</a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>16:00 – 17:35</span><span>🚌 直達機場</span></div>
+          <div class="tl-title">利木津巴士直達關西機場</div>
+          <div class="tl-desc">領取行李後直接上巴士，免搬行李直達航廈門口。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time"><span>17:40 – 20:35</span><span>✈️ 溫暖返家</span></div>
+          <div class="tl-title">機場退稅報到 → 搭乘 BR147 回高雄</div>
+          <div class="tl-desc">20:35 起飛，預計 22:55 平安抵達高雄小港機場。</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">🍽️ Day 5 完美共食矩陣</div>
+        <table class="meal-table">
+          <thead>
+            <tr><th>餐別</th><th>媽媽（純素）</th><th>夫妻</th><th>寶寶（1.5歲）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="meal-slot">午餐<br><small>Porta Tagoto</small></td>
+              <td>Vegan 蔬菜天婦羅蕎麥 / 綠麵</td>
+              <td>和幸炸豬排</td>
+              <td>烏龍麵 / 茶碗蒸</td>
+            </tr>
+            <tr>
+              <td class="meal-slot">晚餐<br><small>機場/機上</small></td>
+              <td>預訂長榮素食餐（VOML / VLML）</td>
+              <td>一般機上餐 / 機場拉麵</td>
+              <td>機上寶寶餐 / 點心</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="outfit-box">
+        <strong>✈️ 搭機舒適技巧：</strong>大人穿最寬鬆舒適的長褲；寶寶進機場前「換穿柔軟純棉睡衣」，上機喝奶直接安穩入睡。記得準備空保溫杯過安檢後裝溫水泡奶。
+      </div>
+
+      <div class="cost-box">
+        <span>市區計程車 ¥2,200 + 利木津巴士 ¥8,400 + 行李寄放 ¥2,400 + 午晚餐 ¥9,000（不含伴手禮）</span>
+        <span class="cost-total">Day 5 總計：約 ¥22,000</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 分頁 2：指南（航班、住宿、旅伴、預算） -->
+  <main id="tab-guide" class="tab-section">
+    <h2 class="section-heading">✈️ 舒適航班資訊（長榮航空）</h2>
+    <div class="flight-card">
+      <div class="flight-header">
+        <span>去程｜2027/04/06（二）</span>
+        <span>BR 182 · 經濟艙基本</span>
+      </div>
+      <div class="flight-route">
+        <div class="flight-port">
+          <div class="time">07:05</div>
+          <div class="city">高雄 (KHH)</div>
+        </div>
+        <div class="flight-arrow">──── ✈️ ────</div>
+        <div class="flight-port">
+          <div class="time">11:10</div>
+          <div class="city">關西機場 (KIX)</div>
+        </div>
+      </div>
+      <div class="flight-note">💡 早去賺半天！起飛時讓寶寶喝奶平衡耳壓，落地先去育嬰室餵粥。</div>
+    </div>
+
+    <div class="flight-card">
+      <div class="flight-header">
+        <span>回程｜2027/04/10（六）</span>
+        <span>BR 147 · 經濟艙經典</span>
+      </div>
+      <div class="flight-route">
+        <div class="flight-port">
+          <div class="time">20:35</div>
+          <div class="city">關西機場 (KIX)</div>
+        </div>
+        <div class="flight-arrow">──── ✈️ ────</div>
+        <div class="flight-port">
+          <div class="time">22:55</div>
+          <div class="city">高雄 (KHH)</div>
+        </div>
+      </div>
+      <div class="flight-note">💡 晚回玩到飽！上機前換好純棉睡衣，寶寶機上安穩睡到高雄。</div>
+    </div>
+
+    <h2 class="section-heading">🏡 溫馨基地：九條 4.9 星 Airbnb</h2>
+    <div class="info-card">
+      <div class="info-card-title">✨ 整棟日式住宅（鄰近京都車站九條區）</div>
+      <ul class="checklist-ul">
+        <li>📍 <strong>位置極佳：</strong>緊鄰京都車站八條口，機場利木津巴士與短程計程車無縫銜接。</li>
+        <li>🍳 <strong>神級廚房與大冰箱：</strong>完美應對常溫寶寶粥加熱，以及 Day 2 晚餐京野菜豆乳鍋自煮。</li>
+        <li>🛏️ <strong>安全通鋪設計：</strong>貼牆床鋪／日式通鋪，1.5 歲寶寶開心翻滾完全不怕摔落。</li>
+      </ul>
+      <a class="map-link" href="https://maps.google.com/?q=36+Higashikujo+Minamikawabecho+Minami+Ward+Kyoto" target="_blank">📍 民宿周邊 Google Map</a>
+    </div>
+
+    <h2 class="section-heading">👨‍👩‍👧‍👵 我們的超完美旅伴分工</h2>
+    <div class="crew-grid">
+      <div class="crew-item">
+        <div class="crew-role">💑 神仙眷侶（年輕夫妻）</div>
+        <div class="crew-desc">負責和服美拍擔當、品嚐特色美食、精準導航與超市採買。</div>
+      </div>
+      <div class="crew-item">
+        <div class="crew-role">👑 凍齡美魔女（優雅媽媽）</div>
+        <div class="crew-desc">享受精緻無五辛純素料理、悠閒散步看風景，隨時叫車「絕不累到」。</div>
+      </div>
+      <div class="crew-item">
+        <div class="crew-role">👶 活力放電王（1.5 歲寶寶）</div>
+        <div class="crew-desc">負責賣萌、吃常溫寶寶粥、坐推車舒適巡視京都，全家的開心果。</div>
+      </div>
+    </div>
+
+    <h2 class="section-heading">🧳 行前必備與預訂提醒</h2>
+    <div class="info-card">
+      <ul class="checklist-ul">
+        <li>🍱 <strong>餐食預訂：</strong>出發前務必確認長榮航空媽媽純素餐（VOML / VLML），以及奧丹清水、篩月、野菜五十家線上預約。</li>
+        <li>👶 <strong>寶寶神隊友：</strong>常溫寶寶粥、手動泡沫給皂機、防蚊貼片、空保溫杯（過安檢泡奶用）、推車防風雨罩與保暖毯。</li>
+        <li>👘 <strong>和服小物：</strong>女士自備深 V 或前後大圓領發熱衣、保暖二趾襪；寶寶自備純棉日式連身袴。</li>
+      </ul>
+    </div>
+
+    <h2 class="section-heading">💰 全程預算總覽（3大1小）</h2>
+    <div class="info-card">
+      <div class="budget-row">
+        <span>🚕 交通接駁（利木津巴士＋短程計程車）</span>
+        <span><strong>¥28,000 – ¥30,000</strong></span>
+      </div>
+      <div class="budget-row">
+        <span>👘 門票與體驗（含高級和服與專屬攝影）</span>
+        <span><strong>¥32,000 – ¥36,000</strong></span>
+      </div>
+      <div class="budget-row">
+        <span>🍲 餐飲與超市（蔬食名店＋和牛＋自煮）</span>
+        <span><strong>¥65,000 – ¥75,000</strong></span>
+      </div>
+      <div class="budget-row">
+        <span>🧳 雜支與行李寄放</span>
+        <span><strong>¥2,500</strong></span>
+      </div>
+      <div class="budget-row total">
+        <span>全程預估總計（折合台幣約 2.7～3 萬元）</span>
+        <span>¥127,500 – ¥143,500</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- 分頁 3：天氣與穿搭 -->
+  <main id="tab-weather" class="tab-section">
+    <h2 class="section-heading">☁️ 京都 4 月初氣候與分區穿搭</h2>
+    <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">
+      4 月上旬正值京都櫻花季，白天陽光和煦舒適，但日夜溫差大（約 8°C – 18°C），水岸與夜間賞櫻體感偏涼，建議全家人皆採「洋蔥式穿脫法」。
+    </p>
+
+    <div class="weather-card">
+      <div class="weather-top">
+        <span class="weather-loc">🌸 京都市區（清水寺 / 四條 / 梅小路）</span>
+        <span class="weather-temp">9°C – 18°C</span>
+      </div>
+      <p style="font-size: 13px; color: var(--text-muted);">
+        白天散步微暖舒適，建議<strong>薄長袖＋針織開襟衫</strong>；傍晚鴨川微風起時需外加風衣或薄外套。
+      </p>
+    </div>
+
+    <div class="weather-card">
+      <div class="weather-top">
+        <span class="weather-loc">🏞️ 嵐山河畔 & 哲學之道水岸</span>
+        <span class="weather-temp">8°C – 16°C</span>
+      </div>
+      <p style="font-size: 13px; color: var(--text-muted);">
+        保津川與疏水道水氣較重、風勢明顯，Day 2 與 Day 4 全員務必穿著<strong>防風外套</strong>，推車加裝防風雨罩與保暖毯。
+      </p>
+    </div>
+
+    <div class="weather-card">
+      <div class="weather-top">
+        <span class="weather-loc">🌙 夜間賞櫻（Day 1 東寺夜櫻）</span>
+        <span class="weather-temp">7°C – 11°C</span>
+      </div>
+      <p style="font-size: 13px; color: var(--text-muted);">
+        入夜後降溫快速，媽媽記得圍上<strong>保暖薄圍巾</strong>護住頸部，寶寶戴上小帽與防風被。
+      </p>
+    </div>
+  </main>
+
+  <!-- 底部固定導覽列 -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('itinerary', this)">
+      <span class="nav-icon">🗓️</span>
+      <span class="nav-label">每日行程</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('guide', this)">
+      <span class="nav-icon">📖</span>
+      <span class="nav-label">航班住宿指南</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('weather', this)">
+      <span class="nav-icon">☁️</span>
+      <span class="nav-label">天氣穿搭</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+  function switchTab(tabName, btnEl) {
+    document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    btnEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function switchDay(dayNum) {
+    document.querySelectorAll('.day-panel').forEach(panel => panel.classList.remove('active'));
+    document.getElementById('day-' + dayNum).classList.add('active');
+
+    document.querySelectorAll('.day-btn').forEach((btn, idx) => {
+      btn.classList.toggle('active', idx + 1 === dayNum);
+    });
+  }
+</script>
+
+</body>
+</html>
