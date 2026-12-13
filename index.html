@@ -18,6 +18,8 @@
       --matcha-light: #EEF4F0;
       --gold-accent: #B8864B;
       --gold-light: #FAF3E8;
+      --taxi-blue: #2B5B84;
+      --taxi-light: #EBF3FA;
       --text-dark: #2F2A28;
       --text-muted: #6E6560;
       --border-soft: #EDE5DE;
@@ -36,7 +38,7 @@
       background-color: #F3ECE6;
       color: var(--text-dark);
       line-height: 1.6;
-      padding-bottom: 84px;
+      padding-bottom: 86px;
     }
 
     .app-container {
@@ -50,10 +52,17 @@
     /* 頂部旅遊護照卡片 */
     .hero-passport {
       background: linear-gradient(145deg, #FFF5F7 0%, #FDF2E9 55%, #F4F7F2 100%);
-      padding: 26px 20px 22px;
+      padding: 24px 20px 20px;
       border-bottom: 1px solid var(--border-soft);
-      position: relative;
-      overflow: hidden;
+    }
+
+    .passport-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .passport-badge {
@@ -62,18 +71,32 @@
       gap: 6px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 1px;
       color: var(--sakura-primary);
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       padding: 4px 12px;
       border-radius: 20px;
       border: 1px solid var(--sakura-border);
-      margin-bottom: 10px;
+    }
+
+    .taxi-card-btn {
+      background: var(--taxi-blue);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(43, 91, 132, 0.25);
     }
 
     .hero-title {
       font-family: 'Noto Serif TC', serif;
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 700;
       color: var(--text-dark);
       line-height: 1.3;
@@ -83,7 +106,7 @@
     .hero-subtitle {
       font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero-meta-row {
@@ -106,12 +129,11 @@
       gap: 5px;
     }
 
-    /* 三大最高指導原則條 */
     .principles-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.8);
       padding: 10px;
       border-radius: 14px;
       border: 1px solid var(--border-soft);
@@ -134,10 +156,91 @@
       margin-top: 2px;
     }
 
+    /* 司機日文大字卡面板 */
+    .taxi-drawer {
+      display: none;
+      background: var(--taxi-light);
+      border: 1px solid #C6DDF2;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 14px 16px 4px;
+    }
+
+    .taxi-drawer.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .taxi-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--taxi-blue);
+    }
+
+    .taxi-close-btn {
+      background: #FFFFFF;
+      border: 1px solid #C6DDF2;
+      color: var(--taxi-blue);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .taxi-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #B5D2EC;
+      background: #FFFFFF;
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .taxi-board {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+      border: 2px solid var(--taxi-blue);
+    }
+
+    .taxi-jp-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .taxi-jp-main {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.35;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .taxi-jp-addr {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--taxi-blue);
+      background: var(--taxi-light);
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
     /* 內容區塊切換 */
     .tab-section {
       display: none;
-      padding: 16px 16px 24px;
+      padding: 14px 16px 24px;
       animation: fadeIn 0.25s ease;
     }
 
@@ -158,10 +261,10 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(252, 249, 245, 0.95);
+      background: rgba(252, 249, 245, 0.96);
       backdrop-filter: blur(8px);
-      padding: 10px 0 12px;
-      margin-bottom: 8px;
+      padding: 8px 0 12px;
+      margin-bottom: 6px;
     }
 
     .day-btn {
@@ -211,7 +314,7 @@
     .day-header-card {
       background: var(--card-white);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px 16px;
       margin-bottom: 14px;
       border: 1px solid var(--border-soft);
       box-shadow: var(--shadow-card);
@@ -309,11 +412,17 @@
       color: var(--text-muted);
     }
 
+    .action-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
     .map-link {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      margin-top: 8px;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--matcha-accent);
@@ -322,6 +431,20 @@
       border-radius: 8px;
       text-decoration: none;
       border: 1px solid #CFE0D5;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #8A5A2B;
+      background: var(--gold-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid #E5D2B5;
     }
 
     /* 共食矩陣與情報筆記 */
@@ -348,7 +471,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 12px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .meal-table th {
@@ -375,7 +498,7 @@
       font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
-      width: 58px;
+      width: 62px;
     }
 
     .outfit-box {
@@ -417,6 +540,37 @@
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .hub-btn {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hub-btn .hb-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--matcha-accent);
+    }
+
+    .hub-btn .hb-sub {
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
     .flight-card {
@@ -610,7 +764,10 @@
 <div class="app-container">
   <!-- 頂部護照區 -->
   <header class="hero-passport">
-    <div class="passport-badge">🌸 TRIP PASSPORT · KYOTO SPRING 2027</div>
+    <div class="passport-top-bar">
+      <div class="passport-badge">🌸 TRIP PASSPORT · KYOTO SPRING 2027</div>
+      <button class="taxi-card-btn" onclick="toggleTaxiDrawer()">🚕 司機日文大字卡</button>
+    </div>
     <h1 class="hero-title">2027 京都春日家族輕旅行</h1>
     <p class="hero-subtitle">慢遊．舒適．零負擔｜櫻花、美食與最可愛的我們</p>
 
@@ -635,6 +792,27 @@
       </div>
     </div>
   </header>
+
+  <!-- 給計程車司機看的日文大字卡 -->
+  <section id="taxi-drawer" class="taxi-drawer">
+    <div class="taxi-drawer-head">
+      <span>🚕 計程車司機日文目的地出示卡</span>
+      <button class="taxi-close-btn" onclick="toggleTaxiDrawer()">收合</button>
+    </div>
+    <select id="taxi-spot-select" class="taxi-select" onchange="updateTaxiBoard()">
+      <option value="home">🏠 九條民宿（回民宿午休／入住）</option>
+      <option value="inari">⛩️ 伏見稻荷大社（Day 3 清晨參道）</option>
+      <option value="rei">👘 京都和服 麗 清水店（Day 3 換裝）</option>
+      <option value="philosopher">🌸 哲學之道・銀閣寺橋（Day 4 賞櫻）</option>
+      <option value="station">🚉 京都車站八條口（Day 1/5 利木津巴士／寄放行李）</option>
+      <option value="aeon">🛒 AEON MALL KYOTO（Day 1 超市採買）</option>
+    </select>
+    <div class="taxi-board">
+      <div id="taxi-jp-sub" class="taxi-jp-sub">運転手さんへ（請載我們到這裡）</div>
+      <div id="taxi-jp-main" class="taxi-jp-main">東九条南河辺町（宿）</div>
+      <div id="taxi-jp-addr" class="taxi-jp-addr">〒601-8034 京都府京都市南区東九条南河辺町36</div>
+    </div>
+  </section>
 
   <!-- 分頁 1：每日行程 -->
   <main id="tab-itinerary" class="tab-section active">
@@ -678,19 +856,26 @@
           <div class="tl-time"><span>12:40 – 14:15</span><span>🚌 利木津巴士</span></div>
           <div class="tl-title">直達京都車站 → 計程車入住</div>
           <div class="tl-desc">推車免收折直接上巴士行李艙，抵站後轉乘計程車直達九條 Airbnb 入住。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Kyoto+Station+Hachijo+Exit" target="_blank">📍 京都車站八條口</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Kyoto+Station+Hachijo+Exit" target="_blank">📍 京都車站八條口</a>
+            <a class="ext-link" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">🚌 利木津巴士時刻表</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>15:30 – 17:15</span><span>🛒 超市採買</span></div>
           <div class="tl-title">AEON MALL 京都超市大採買</div>
           <div class="tl-desc">買齊 4 天早餐、鮮奶優格與 Day 2 晚餐豐盛火鍋食材。</div>
-          <a class="map-link" href="https://maps.google.com/?q=AEON+MALL+KYOTO" target="_blank">📍 Google Map 導航</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=AEON+MALL+KYOTO" target="_blank">📍 Google Map 導航</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>18:45 – 20:15</span><span>🌸 夜間賞櫻</span></div>
           <div class="tl-title">東寺賞夜櫻（不二櫻）</div>
           <div class="tl-desc">全境平坦極好推推車，輕鬆欣賞五重塔與不二櫻絕美夜色。20:15 準時返宿休息。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Toji+Temple+Kyoto" target="_blank">📍 東寺 Google Map</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Toji+Temple+Kyoto" target="_blank">📍 東寺 Google Map</a>
+          </div>
         </div>
       </div>
 
@@ -715,6 +900,10 @@
             </tr>
           </tbody>
         </table>
+        <div class="action-links">
+          <a class="map-link" href="https://maps.google.com/?q=Moritaya+Kyoto+Station" target="_blank">📍 晚餐店家地圖</a>
+          <a class="ext-link" href="https://moritaya-kyoto.com/kiyamachi/zh-tw" target="_blank">🌐 森平/莫里塔屋官網參考</a>
+        </div>
       </div>
 
       <div class="outfit-box">
@@ -739,18 +928,26 @@
           <div class="tl-time"><span>08:45 – 09:25</span><span>🚃 JR 嵯峨野線</span></div>
           <div class="tl-title">直達嵐山站</div>
           <div class="tl-desc">車站備有大型電梯，推車移動輕鬆友善。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Saga-Arashiyama+Station" target="_blank">📍 JR 嵯峨嵐山站</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Saga-Arashiyama+Station" target="_blank">📍 JR 嵯峨嵐山站</a>
+            <a class="ext-link" href="https://www.westjr.co.jp/" target="_blank">🚆 JR 西日本官網</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>09:30 – 10:30</span><span>🚂 觀光列車</span></div>
           <div class="tl-title">嵯峨野小火車</div>
           <div class="tl-desc">長輩與寶寶舒適坐看保津川峽谷粉櫻，完全免走路。</div>
+          <div class="action-links">
+            <a class="ext-link" href="https://www.sagano-kanko.co.jp/sc/train-info/" target="_blank">🚂 嵯峨野小火車時刻表</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>10:45 – 12:00</span><span>🌿 河畔散步</span></div>
           <div class="tl-title">渡月橋 & 中之島公園散策</div>
           <div class="tl-desc">平坦寬敞極好推推車，享受開闊山水櫻花景致。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Togetsukyo+Bridge+Arashiyama" target="_blank">📍 渡月橋 Google Map</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Togetsukyo+Bridge+Arashiyama" target="_blank">📍 渡月橋 Google Map</a>
+          </div>
         </div>
         <div class="tl-item nap-break">
           <div class="tl-time"><span>14:15 – 16:00</span><span>😴 舒適午休時間</span></div>
@@ -785,6 +982,11 @@
             </tr>
           </tbody>
         </table>
+        <div class="action-links">
+          <a class="ext-link" href="https://www.tenryuji.com/shigetsu/contact.html" target="_blank">🌐 篩月預約表單</a>
+          <a class="ext-link" href="https://musubi-cafe.jp/arashiyama/" target="_blank">🌐 musubi cafe 嵐山官網</a>
+          <a class="map-link" href="https://maps.google.com/?q=Shigetsu+Tenryuji+Arashiyama" target="_blank">📍 篩月地圖</a>
+        </div>
       </div>
 
       <div class="outfit-box">
@@ -809,19 +1011,25 @@
           <div class="tl-time"><span>06:40 – 08:15</span><span>🚕 計程車直達</span></div>
           <div class="tl-title">伏見稻荷大社（清晨包場）</div>
           <div class="tl-desc">避開團客拍下千本鳥居空景，只走平地參道絕不爬山。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Fushimi+Inari+Taisha" target="_blank">📍 伏見稻荷 Google Map</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Fushimi+Inari+Taisha" target="_blank">📍 伏見稻荷 Google Map</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>08:45 – 11:00</span><span>👘 和服體驗</span></div>
           <div class="tl-title">京都和服 麗（清水店）換裝與跟拍</div>
           <div class="tl-desc">全家換裝並由專屬攝影師跟拍紀錄春日家族大片。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Kimono+Rental+REI+Kiyomizu" target="_blank">📍 京都和服麗 清水店</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Kimono+Rental+REI+Kiyomizu" target="_blank">📍 京都和服麗 清水店</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>11:00 – 13:45</span><span>⛩️ 賞櫻美拍</span></div>
           <div class="tl-title">清水寺和服漫步 & 湯豆腐午餐</div>
           <div class="tl-desc">走順時針無障礙坡道俯瞰櫻花海，隨後於百年名店奧丹清水享用餐點。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Okutan+Kiyomizu" target="_blank">📍 奧丹清水 Google Map</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Okutan+Kiyomizu" target="_blank">📍 奧丹清水 Google Map</a>
+          </div>
         </div>
         <div class="tl-item nap-break">
           <div class="tl-time"><span>14:00 – 15:45</span><span>😴 舒適補眠時間</span></div>
@@ -832,7 +1040,9 @@
           <div class="tl-time"><span>16:00 – 17:45</span><span>🌅 河畔夕陽</span></div>
           <div class="tl-title">地鐵至四條漫步 & 鴨川草地</div>
           <div class="tl-desc">長輩河畔吹微風看夕陽，寶寶在草地上盡情奔跑放電。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Kamogawa+River+Shijo+Kyoto" target="_blank">📍 鴨川四條大橋</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Kamogawa+River+Shijo+Kyoto" target="_blank">📍 鴨川四條大橋</a>
+          </div>
         </div>
       </div>
 
@@ -857,6 +1067,11 @@
             </tr>
           </tbody>
         </table>
+        <div class="action-links">
+          <a class="ext-link" href="https://www.tofuokutan.info/" target="_blank">🌐 奧丹清水官網</a>
+          <a class="ext-link" href="https://mumokuteki.com/cafe/en/" target="_blank">🌐 mumokuteki cafe 官網</a>
+          <a class="map-link" href="https://maps.google.com/?q=mumokuteki+cafe+Kyoto" target="_blank">📍 咖啡廳地圖</a>
+        </div>
       </div>
 
       <div class="outfit-box">
@@ -881,13 +1096,17 @@
           <div class="tl-time"><span>09:30 – 10:00</span><span>🚕 包車直達</span></div>
           <div class="tl-title">計程車直達哲學之道</div>
           <div class="tl-desc">睡飽再出門，完美避開櫻花季擠爆的京都市公車。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Philosopher's+Walk+Kyoto" target="_blank">📍 哲學之道 Google Map</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Philosopher's+Walk+Kyoto" target="_blank">📍 哲學之道 Google Map</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>10:00 – 11:30</span><span>🌸 精華短版</span></div>
           <div class="tl-title">哲學之道精華段 & 銀閣寺平緩區</div>
           <div class="tl-desc">只走「銀閣寺橋 → 法然院橋」最美櫻花水道，嚴格不走全程省體力。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Ginkakuji+Temple+Kyoto" target="_blank">📍 銀閣寺 Google Map</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Ginkakuji+Temple+Kyoto" target="_blank">📍 銀閣寺 Google Map</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>11:30 – 12:30</span><span>🍵 日式茶屋</span></div>
@@ -903,7 +1122,9 @@
           <div class="tl-time"><span>16:00 – 19:30</span><span>🛍️ 輕鬆逛街</span></div>
           <div class="tl-title">京都車站 / Porta 地下街採買與晚餐</div>
           <div class="tl-desc">全室內平坦無風雨，一站式買齊京都伴手禮並享用京野菜晚餐。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Kyoto+Porta" target="_blank">📍 Kyoto Porta 地下街</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Kyoto+Porta" target="_blank">📍 Kyoto Porta 地下街</a>
+          </div>
         </div>
       </div>
 
@@ -928,6 +1149,11 @@
             </tr>
           </tbody>
         </table>
+        <div class="action-links">
+          <a class="ext-link" href="https://yakiyasai-isoya.com/zh-tw" target="_blank">🌐 燒野菜五十家官網</a>
+          <a class="ext-link" href="https://yoyaku.toreta.in/isoya/" target="_blank">📅 五十家線上訂位</a>
+          <a class="map-link" href="https://maps.google.com/?q=Isoya+Kyoto" target="_blank">📍 野菜五十家地圖</a>
+        </div>
       </div>
 
       <div class="outfit-box">
@@ -957,18 +1183,25 @@
           <div class="tl-time"><span>09:45 – 11:30</span><span>🌳 公園放電</span></div>
           <div class="tl-title">梅小路公園大草坪</div>
           <div class="tl-desc">登機前讓寶寶在超大草坪徹底奔跑放電，長輩在長椅愜意曬太陽。</div>
-          <a class="map-link" href="https://maps.google.com/?q=Umekoji+Park+Kyoto" target="_blank">📍 梅小路公園 Google Map</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=Umekoji+Park+Kyoto" target="_blank">📍 梅小路公園 Google Map</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>13:15 – 15:30</span><span>🎁 最後衝刺</span></div>
           <div class="tl-title">JR 京都伊勢丹百貨伴手禮採買</div>
           <div class="tl-desc">利用百貨五星級育嬰室幫寶寶換尿布、換穿睡衣整備。</div>
-          <a class="map-link" href="https://maps.google.com/?q=JR+Kyoto+Isetan" target="_blank">📍 JR 京都伊勢丹</a>
+          <div class="action-links">
+            <a class="map-link" href="https://maps.google.com/?q=JR+Kyoto+Isetan" target="_blank">📍 JR 京都伊勢丹</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>16:00 – 17:35</span><span>🚌 直達機場</span></div>
           <div class="tl-title">利木津巴士直達關西機場</div>
           <div class="tl-desc">領取行李後直接上巴士，免搬行李直達航廈門口。</div>
+          <div class="action-links">
+            <a class="ext-link" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">🚌 利木津巴士時刻表</a>
+          </div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>17:40 – 20:35</span><span>✈️ 溫暖返家</span></div>
@@ -1011,8 +1244,28 @@
     </section>
   </main>
 
-  <!-- 分頁 2：指南（航班、住宿、旅伴、預算） -->
+  <!-- 分頁 2：指南（交通時刻表、航班、住宿、旅伴、預算） -->
   <main id="tab-guide" class="tab-section">
+    <h2 class="section-heading">🚆 交通與官方即時時刻表</h2>
+    <div class="link-grid">
+      <a class="hub-btn" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">
+        <span class="hb-title">🚌 關西機場利木津巴士</span>
+        <span class="hb-sub">京都車站・高速京田邊時刻表</span>
+      </a>
+      <a class="hub-btn" href="https://www.sagano-kanko.co.jp/sc/train-info/" target="_blank">
+        <span class="hb-title">🚂 嵯峨野觀光小火車</span>
+        <span class="hb-sub">嵯峨／嵐山／龜岡時刻與空位</span>
+      </a>
+      <a class="hub-btn" href="https://www.westjr.co.jp/" target="_blank">
+        <span class="hb-title">🚆 JR 西日本官網</span>
+        <span class="hb-sub">嵯峨野線與京都站路線查詢</span>
+      </a>
+      <a class="hub-btn" href="https://www.evaair.com/" target="_blank">
+        <span class="hb-title">✈️ 長榮航空 EVA AIR</span>
+        <span class="hb-sub">航班狀態與素食餐預訂管理</span>
+      </a>
+    </div>
+
     <h2 class="section-heading">✈️ 舒適航班資訊（長榮航空）</h2>
     <div class="flight-card">
       <div class="flight-header">
@@ -1060,7 +1313,9 @@
         <li>🍳 <strong>神級廚房與大冰箱：</strong>完美應對常溫寶寶粥加熱，以及 Day 2 晚餐京野菜豆乳鍋自煮。</li>
         <li>🛏️ <strong>安全通鋪設計：</strong>貼牆床鋪／日式通鋪，1.5 歲寶寶開心翻滾完全不怕摔落。</li>
       </ul>
-      <a class="map-link" href="https://maps.google.com/?q=36+Higashikujo+Minamikawabecho+Minami+Ward+Kyoto" target="_blank">📍 民宿周邊 Google Map</a>
+      <div class="action-links">
+        <a class="map-link" href="https://maps.google.com/?q=36+Higashikujo+Minamikawabecho+Minami+Ward+Kyoto" target="_blank">📍 民宿周邊 Google Map</a>
+      </div>
     </div>
 
     <h2 class="section-heading">👨‍👩‍👧‍👵 我們的超完美旅伴分工</h2>
@@ -1082,7 +1337,7 @@
     <h2 class="section-heading">🧳 行前必備與預訂提醒</h2>
     <div class="info-card">
       <ul class="checklist-ul">
-        <li>🍱 <strong>餐食預訂：</strong>出發前務必確認長榮航空媽媽純素餐（VOML / VLML），以及奧丹清水、篩月、野菜五十家線上預約。</li>
+        <li>🍱 <strong>餐食預訂：</strong>出發前務必確認長榮航空媽媽純素餐（VOML / VLML），以及篩月、野菜五十家等店家預約與公休時間（奧丹清水逢週四公休，請依當季公告為準）。</li>
         <li>👶 <strong>寶寶神隊友：</strong>常溫寶寶粥、手動泡沫給皂機、防蚊貼片、空保溫杯（過安檢泡奶用）、推車防風雨罩與保暖毯。</li>
         <li>👘 <strong>和服小物：</strong>女士自備深 V 或前後大圓領發熱衣、保暖二趾襪；寶寶自備純棉日式連身袴。</li>
       </ul>
@@ -1169,6 +1424,52 @@
 </div>
 
 <script>
+  const taxiData = {
+    home: {
+      sub: '運転手さんへ（請載我們回九條民宿）',
+      main: '東九条南河辺町（宿）',
+      addr: '〒601-8034 京都府京都市南区東九条南河辺町36'
+    },
+    inari: {
+      sub: '運転手さんへ（請載我們到伏見稻荷大社・平地參道側）',
+      main: '伏見稲荷大社',
+      addr: '〒612-0882 京都府京都市伏見区深草藪之内町68'
+    },
+    rei: {
+      sub: '運転手さんへ（請載我們到京都和服 麗 清水店）',
+      main: '京都和服 麗 清水店',
+      addr: '京都府京都市東山区清水付近（和服レンタル 麗 清水店）'
+    },
+    philosopher: {
+      sub: '運転手さんへ（請載我們到哲學之道・銀閣寺橋附近）',
+      main: '哲学の道（銀閣寺橋付近）',
+      addr: '〒606-8406 京都府京都市左京区浄土寺石橋町付近'
+    },
+    station: {
+      sub: '運転手さんへ（請載我們到京都車站八條口）',
+      main: '京都駅 八条口',
+      addr: '〒601-8003 京都府京都市南区東九条西山王町（八条口側）'
+    },
+    aeon: {
+      sub: '運転手さんへ（請載我們到 AEON MALL KYOTO）',
+      main: 'イオンモール京都（AEON）',
+      addr: '〒601-8417 京都府京都市南区西九条鳥居口町1'
+    }
+  };
+
+  function toggleTaxiDrawer() {
+    const drawer = document.getElementById('taxi-drawer');
+    drawer.classList.toggle('open');
+  }
+
+  function updateTaxiBoard() {
+    const key = document.getElementById('taxi-spot-select').value;
+    const item = taxiData[key];
+    document.getElementById('taxi-jp-sub').textContent = item.sub;
+    document.getElementById('taxi-jp-main').textContent = item.main;
+    document.getElementById('taxi-jp-addr').textContent = item.addr;
+  }
+
   function switchTab(tabName, btnEl) {
     document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
     document.getElementById('tab-' + tabName).classList.add('active');
