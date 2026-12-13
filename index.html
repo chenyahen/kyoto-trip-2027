@@ -1610,4 +1610,166 @@
   <main id="tab-weather" class="tab-section">
     <h2 class="section-heading">☁️ 京都 4 月初氣候與分區穿搭</h2>
     <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">
-      4 月上旬正值京都櫻花季，白天陽光和煦舒適，但日夜溫差大（約 8°C – 18°C），水岸與夜間賞櫻體感偏涼
+      4 月上旬正值京都櫻花季，白天陽光和煦舒適，但日夜溫差大（約 8°C – 18°C），水岸與夜間賞櫻體感偏涼，建議全家人皆採「洋蔥式穿脫法」。
+    </p>
+
+    <div class="weather-card">
+      <div class="weather-top">
+        <span class="weather-loc">🌸 京都市區（清水寺 / 四條 / 梅小路）</span>
+        <span class="weather-temp">9°C – 18°C</span>
+      </div>
+      <p style="font-size: 13px; color: var(--text-muted);">
+        白天散步微暖舒適，建議<strong>薄長袖＋針織開襟衫</strong>；傍晚鴨川微風起時需外加風衣或薄外套。
+      </p>
+    </div>
+
+    <div class="weather-card">
+      <div class="weather-top">
+        <span class="weather-loc">🏞️ 嵐山河畔 & 哲學之道水岸</span>
+        <span class="weather-temp">8°C – 16°C</span>
+      </div>
+      <p style="font-size: 13px; color: var(--text-muted);">
+        保津川與疏水道水氣較重、風勢明顯，Day 2 與 Day 4 全員務必穿著<strong>防風外套</strong>，推車加裝防風雨罩與保暖毯。
+      </p>
+    </div>
+
+    <div class="weather-card">
+      <div class="weather-top">
+        <span class="weather-loc">🌙 夜間賞櫻（Day 1 東寺夜櫻）</span>
+        <span class="weather-temp">7°C – 11°C</span>
+      </div>
+      <p style="font-size: 13px; color: var(--text-muted);">
+        入夜後降溫快速，媽媽記得圍上<strong>保暖薄圍巾</strong>護住頸部，寶寶戴上小帽與防風被。
+      </p>
+    </div>
+  </main>
+
+  <!-- 底部固定導覽列（4個分頁） -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" onclick="switchTab('itinerary', this)">
+      <span class="nav-icon">🗓️</span>
+      <span class="nav-label">每日行程</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="switchTab('food', this)">
+      <span class="nav-icon">🍽️</span>
+      <span class="nav-label">美食共食</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="switchTab('guide', this)">
+      <span class="nav-icon">📖</span>
+      <span class="nav-label">航班住宿</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="switchTab('weather', this)">
+      <span class="nav-icon">☁️</span>
+      <span class="nav-label">天氣穿搭</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+  const taxiData = {
+    home: {
+      sub: '運転手さんへ（請載我們回西九条唐橋町的民宿）',
+      main: '西九条唐橋町 40-6',
+      addr: '〒601-8423 京都府京都市南区西九条唐橋町40-6'
+    },
+    inari: {
+      sub: '運転手さんへ（請載我們到伏見稻荷大社・平地參道側）',
+      main: '伏見稲荷大社',
+      addr: '〒612-0882 京都府京都市伏見区深草藪之内町68'
+    },
+    rei: {
+      sub: '運転手さんへ（請載我們到京都和服 麗 清水店）',
+      main: '京都和服 麗 清水店',
+      addr: '京都府京都市東山区清水付近（和服レンタル 麗 清水店）'
+    },
+    philosopher: {
+      sub: '運転手さんへ（請載我們到哲學之道・銀閣寺橋附近）',
+      main: '哲学の道（銀閣寺橋付近）',
+      addr: '〒606-8406 京都府京都市左京区浄土寺石橋町付近'
+    },
+    station: {
+      sub: '運転手さんへ（請載我們到京都車站八條口）',
+      main: '京都駅 八条口',
+      addr: '〒601-8003 京都府京都市南区東九条西山王町（八条口側）'
+    },
+    aeon: {
+      sub: '運転手さんへ（請載我們到 AEON MALL KYOTO）',
+      main: 'イオンモール京都（AEON）',
+      addr: '〒601-8417 京都府京都市南区西九条鳥居口町1'
+    }
+  };
+
+  function openTaxiOverlay() {
+    var overlay = document.getElementById('taxi-overlay');
+    if (overlay) {
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeTaxiOverlay() {
+    var overlay = document.getElementById('taxi-overlay');
+    if (overlay) {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function updateTaxiBoard() {
+    var selectEl = document.getElementById('taxi-spot-select');
+    if (!selectEl) return;
+    var item = taxiData[selectEl.value];
+    if (!item) return;
+    document.getElementById('taxi-jp-sub').textContent = item.sub;
+    document.getElementById('taxi-jp-main').textContent = item.main;
+    document.getElementById('taxi-jp-addr').textContent = item.addr;
+  }
+
+  function switchTab(tabName, btnEl) {
+    document.querySelectorAll('.tab-section').forEach(function(sec) {
+      sec.classList.remove('active');
+    });
+    var target = document.getElementById('tab-' + tabName);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-btn').forEach(function(btn) {
+      btn.classList.remove('active');
+    });
+    if (btnEl) btnEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function switchDay(dayNum) {
+    document.querySelectorAll('.day-panel').forEach(function(panel) {
+      panel.classList.remove('active');
+    });
+    var target = document.getElementById('day-' + dayNum);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.day-btn').forEach(function(btn, idx) {
+      if (idx + 1 === dayNum) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  function filterFood(area, btnEl) {
+    document.querySelectorAll('.food-chip').forEach(function(chip) {
+      chip.classList.remove('active');
+    });
+    if (btnEl) btnEl.classList.add('active');
+
+    document.querySelectorAll('.food-area-card').forEach(function(card) {
+      if (area === 'all' || card.getAttribute('data-area') === area) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
