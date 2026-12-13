@@ -243,6 +243,146 @@
     .day-acc-body { display: none; padding: 2px 14px 16px; }
     .day-accordion.open .day-acc-body { display: block; }
 
+    /* =========================================
+       手繪風格動態路線圖卡片樣式 (Route Map Card)
+       ========================================= */
+    .route-map-card {
+      background: #FFFDF9;
+      border: 1.5px solid #EADBC6;
+      border-radius: 20px;
+      padding: 10px 10px 11px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(166, 123, 91, 0.06);
+    }
+
+    .route-map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+
+    .route-map-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6B5748;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .route-replay-btn {
+      background: #FBF4EC;
+      border: 1px solid #E5D1B8;
+      color: #8C6447;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .route-replay-btn:active {
+      transform: scale(0.95);
+      background: #F3E5D5;
+    }
+
+    .route-svg-frame {
+      width: 100%;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid #ECE2D5;
+      background: #F7EFE4;
+      line-height: 0;
+    }
+
+    .route-svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 路線虛線流動動畫 */
+    @keyframes routeDashFlow {
+      to {
+        stroke-dashoffset: -36;
+      }
+    }
+
+    /* 地標圖示彈出動畫 */
+    @keyframes pinPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.45);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.12);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* 水波紋輕微飄動 */
+    @keyframes waveFloat {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(4px); }
+    }
+
+    .day-accordion.open .anim-route-line {
+      stroke-dasharray: 10 8;
+      animation: routeDashFlow 1.35s linear infinite;
+    }
+
+    .day-accordion.open .anim-pin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+
+    .day-accordion.open .anim-pin.d1 { animation-delay: 0.05s; }
+    .day-accordion.open .anim-pin.d2 { animation-delay: 0.18s; }
+    .day-accordion.open .anim-pin.d3 { animation-delay: 0.31s; }
+    .day-accordion.open .anim-pin.d4 { animation-delay: 0.44s; }
+    .day-accordion.open .anim-pin.d5 { animation-delay: 0.57s; }
+
+    .svg-wave {
+      animation: waveFloat 3.5s ease-in-out infinite;
+    }
+
+    .route-legend-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      padding-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #6B5F59;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 4px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+
     .stay-dashed-pill {
       background: #FFFFFF;
       border: 1.5px dashed var(--sage-border);
@@ -753,6 +893,7 @@
   <main id="tab-itinerary" class="tab-section active">
     <h2 class="section-heading">🗓️ 每日行程（點擊卡片展開／收合）</h2>
 
+    <!-- ==================== DAY 1 ==================== -->
     <div class="day-accordion open">
       <div class="day-acc-header" onclick="toggleAccordion(this)">
         <div class="date-stamp"><span class="st-day">D1</span><span class="st-wk">TUE</span></div>
@@ -763,6 +904,105 @@
         <div class="day-acc-arrow">⌄</div>
       </div>
       <div class="day-acc-body">
+        <!-- Day 1 手繪動態路線插畫卡 -->
+        <div class="route-map-card">
+          <div class="route-map-header">
+            <span class="route-map-badge">🗺️ Day 1 動線插畫（點擊重播動畫）</span>
+            <button type="button" class="route-replay-btn" onclick="replayMapAnim(this)">↻ 重播</button>
+          </div>
+          <div class="route-svg-frame">
+            <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- 背景天空與群山 -->
+              <rect width="360" height="220" fill="#F7EFE4"/>
+              <polygon points="-10,72 45,24 100,72" fill="#CBD6C2"/>
+              <polygon points="45,24 35,34 55,34" fill="#FFFFFF"/>
+              <polygon points="75,72 145,14 215,72" fill="#BFCDB5"/>
+              <polygon points="145,14 132,26 158,26" fill="#FFFFFF"/>
+              <polygon points="190,72 268,22 346,72" fill="#CBD6C2"/>
+              <polygon points="268,22 256,33 280,33" fill="#FFFFFF"/>
+              <polygon points="300,72 350,32 390,72" fill="#BFCDB5"/>
+              <text x="14" y="64" font-size="9.5" fill="#7D8876" font-weight="700">京都北山 ↑北</text>
+
+              <!-- 底部大阪灣／河川水域 -->
+              <path d="M0,175 Q90,165 180,175 T360,172 L360,220 L0,220 Z" fill="#9ED1EB"/>
+              <path class="svg-wave" d="M25,193 Q32,189 39,193 T53,193" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="svg-wave" d="M165,196 Q172,192 179,196 T193,196" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="svg-wave" d="M290,192 Q297,188 304,192 T318,192" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="180" y="211" text-anchor="middle" font-size="9" fill="#467C99" font-weight="700">大阪灣 → 京都市南區（插畫示意，非比例）</text>
+
+              <!-- 路線 1: 關西機場 -> 京都車站 (巴士藍線) -->
+              <path class="anim-route-line" d="M62,174 C72,115 118,68 188,65" fill="none" stroke="#5EA9D6" stroke-width="4" stroke-linecap="round"/>
+              <g transform="translate(106,102)">
+                <circle r="11" fill="#FFFFFF" stroke="#5EA9D6" stroke-width="1.5"/>
+                <text y="4" text-anchor="middle" font-size="11">🚌</text>
+              </g>
+
+              <!-- 路線 2: 京都車站 -> 西九条民宿 (計程車粉紅線) -->
+              <path class="anim-route-line" d="M188,65 Q232,85 246,126" fill="none" stroke="#DF6C88" stroke-width="4" stroke-linecap="round"/>
+              <g transform="translate(226,88)">
+                <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
+              </g>
+
+              <!-- 路線 3: 西九条民宿 <-> AEON MALL (步行綠線) -->
+              <path class="anim-route-line" d="M246,126 Q275,112 296,86" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(274,106)">
+                <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10">👣</text>
+              </g>
+
+              <!-- 路線 4: 西九条民宿 <-> 東寺夜櫻 (計程車/步行) -->
+              <path class="anim-route-line" d="M246,126 Q200,145 156,136" fill="none" stroke="#DF6C88" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(200,139)">
+                <circle r="10" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10">🚕</text>
+              </g>
+
+              <!-- 地標節點 1: 關西機場 -->
+              <g class="anim-pin d1" transform="translate(62,174)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">✈️</text>
+                <rect x="-32" y="19" width="64" height="15" rx="7" fill="rgba(255,255,255,0.9)"/>
+                <text y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B322E">關西機場 KIX</text>
+              </g>
+
+              <!-- 地標節點 2: 京都車站 -->
+              <g class="anim-pin d2" transform="translate(188,65)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">🚉</text>
+                <text x="-22" y="-3" text-anchor="end" font-size="10.5" font-weight="700" fill="#3B322E">京都車站</text>
+              </g>
+
+              <!-- 地標節點 3: 西九条民宿 -->
+              <g class="anim-pin d3" transform="translate(246,126)">
+                <circle r="17" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.8"/>
+                <text y="5.5" text-anchor="middle" font-size="16">🏡</text>
+                <rect x="20" y="-8" width="66" height="16" rx="8" fill="rgba(255,255,255,0.9)"/>
+                <text x="53" y="3.5" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">西九条民宿</text>
+              </g>
+
+              <!-- 地標節點 4: AEON MALL -->
+              <g class="anim-pin d4" transform="translate(296,86)">
+                <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="14">🛒</text>
+                <text y="-19" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">AEON超市</text>
+              </g>
+
+              <!-- 地標節點 5: 東寺夜櫻 -->
+              <g class="anim-pin d5" transform="translate(156,136)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">🌸</text>
+                <text x="-20" y="4" text-anchor="end" font-size="10.5" font-weight="700" fill="#3B322E">東寺夜櫻</text>
+              </g>
+            </svg>
+          </div>
+          <div class="route-legend-bar">
+            <span class="legend-item"><span class="legend-dot" style="background:#5EA9D6;"></span>🚌 利木津巴士</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#DF6C88;"></span>🚕 計程車</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#78B856;"></span>👣 步行推車</span>
+          </div>
+        </div>
+
         <div class="stay-dashed-pill">
           <span>🏡 西九条唐橋町 40-6 民宿</span>
           <a class="mini-sage-map" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E8%A5%BF%E4%B9%9D%E6%9D%A1%E5%94%90%E6%A9%8B%E7%94%BA40-6" target="_blank">📍 地圖</a>
@@ -818,6 +1058,7 @@
       </div>
     </div>
 
+    <!-- ==================== DAY 2 ==================== -->
     <div class="day-accordion">
       <div class="day-acc-header" onclick="toggleAccordion(this)">
         <div class="date-stamp"><span class="st-day">D2</span><span class="st-wk">WED</span></div>
@@ -828,6 +1069,94 @@
         <div class="day-acc-arrow">⌄</div>
       </div>
       <div class="day-acc-body">
+        <!-- Day 2 手繪動態路線插畫卡 -->
+        <div class="route-map-card">
+          <div class="route-map-header">
+            <span class="route-map-badge">🗺️ Day 2 動線插畫（點擊重播動畫）</span>
+            <button type="button" class="route-replay-btn" onclick="replayMapAnim(this)">↻ 重播</button>
+          </div>
+          <div class="route-svg-frame">
+            <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- 背景嵐山山脈 -->
+              <rect width="360" height="220" fill="#F7EFE4"/>
+              <polygon points="-20,76 48,18 115,76" fill="#C4D4BA"/>
+              <polygon points="48,18 36,29 60,29" fill="#FFFFFF"/>
+              <polygon points="85,76 155,22 225,76" fill="#B5C7AC"/>
+              <polygon points="155,22 144,32 166,32" fill="#FFFFFF"/>
+              <polygon points="210,76 285,26 360,76" fill="#CBD6C2"/>
+              <text x="14" y="66" font-size="9.5" fill="#76856F" font-weight="700">嵐山・保津川峽谷 ↑西北</text>
+
+              <!-- 保津川／桂川河道 -->
+              <path d="M0,120 Q85,135 120,175 T210,220 L0,220 Z" fill="#BCE0F2" opacity="0.7"/>
+              <path class="svg-wave" d="M22,155 Q30,151 38,155 T54,155" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="svg-wave" d="M68,182 Q76,178 84,182 T100,182" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="18" y="208" font-size="9" fill="#4B809C" font-weight="700">保津川・桂川水岸（插畫示意，非比例）</text>
+
+              <!-- 路線 1: 西九条民宿 <-> JR 嵯峨嵐山站 (JR鐵路藍線) -->
+              <path class="anim-route-line" d="M286,162 C235,148 185,112 152,78" fill="none" stroke="#5EA9D6" stroke-width="4" stroke-linecap="round"/>
+              <g transform="translate(222,124)">
+                <circle r="11" fill="#FFFFFF" stroke="#5EA9D6" stroke-width="1.5"/>
+                <text y="4" text-anchor="middle" font-size="11">🚆</text>
+              </g>
+
+              <!-- 路線 2: JR 嵯峨嵐山 -> 嵯峨野小火車 (觀光鐵路) -->
+              <path class="anim-route-line" d="M152,78 Q112,56 76,66" fill="none" stroke="#5EA9D6" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(114,62)">
+                <circle r="10.5" fill="#FFFFFF" stroke="#5EA9D6" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10.5">🚂</text>
+              </g>
+
+              <!-- 路線 3: 小火車 -> 渡月橋＆中之島 (步行散步綠線) -->
+              <path class="anim-route-line" d="M76,66 Q65,104 94,132" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(74,102)">
+                <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10">👣</text>
+              </g>
+
+              <!-- 路線 4: 渡月橋 -> 回民宿午休自煮 (JR+計程車粉紅線) -->
+              <path class="anim-route-line" d="M94,132 Q185,172 286,162" fill="none" stroke="#DF6C88" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(190,164)">
+                <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
+              </g>
+
+              <!-- 地標節點 1: 西九条民宿 -->
+              <g class="anim-pin d1" transform="translate(286,162)">
+                <circle r="17" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.8"/>
+                <text y="5.5" text-anchor="middle" font-size="16">🏡</text>
+                <rect x="-34" y="19" width="68" height="15" rx="7" fill="rgba(255,255,255,0.9)"/>
+                <text y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B322E">西九条民宿</text>
+              </g>
+
+              <!-- 地標節點 2: JR 嵯峨嵐山站 -->
+              <g class="anim-pin d2" transform="translate(152,78)">
+                <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="14">🚃</text>
+                <text x="19" y="-2" font-size="10" font-weight="700" fill="#3B322E">JR 嵯峨嵐山</text>
+              </g>
+
+              <!-- 地標節點 3: 嵯峨野小火車 -->
+              <g class="anim-pin d3" transform="translate(76,66)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">🚂</text>
+                <text y="-20" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">嵯峨野小火車</text>
+              </g>
+
+              <!-- 地標節點 4: 渡月橋 & 中之島 -->
+              <g class="anim-pin d4" transform="translate(94,132)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">🌿</text>
+                <text x="-20" y="16" text-anchor="end" font-size="10" font-weight="700" fill="#3B322E">渡月橋・中之島</text>
+              </g>
+            </svg>
+          </div>
+          <div class="route-legend-bar">
+            <span class="legend-item"><span class="legend-dot" style="background:#5EA9D6;"></span>🚆 JR／觀光小火車</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#78B856;"></span>👣 河畔推車散策</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#DF6C88;"></span>🚕 轉乘回宿午休</span>
+          </div>
+        </div>
+
         <div class="cute-timeline">
           <div class="ct-row">
             <div class="ct-icon-circle">🚃</div>
@@ -885,6 +1214,7 @@
       </div>
     </div>
 
+    <!-- ==================== DAY 3 ==================== -->
     <div class="day-accordion">
       <div class="day-acc-header" onclick="toggleAccordion(this)">
         <div class="date-stamp"><span class="st-day">D3</span><span class="st-wk">THU</span></div>
@@ -895,6 +1225,105 @@
         <div class="day-acc-arrow">⌄</div>
       </div>
       <div class="day-acc-body">
+        <!-- Day 3 手繪動態路線插畫卡 -->
+        <div class="route-map-card">
+          <div class="route-map-header">
+            <span class="route-map-badge">🗺️ Day 3 動線插畫（點擊重播動畫）</span>
+            <button type="button" class="route-replay-btn" onclick="replayMapAnim(this)">↻ 重播</button>
+          </div>
+          <div class="route-svg-frame">
+            <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- 背景東山山脈 -->
+              <rect width="360" height="220" fill="#F7EFE4"/>
+              <polygon points="140,72 215,16 290,72" fill="#CBD6C2"/>
+              <polygon points="215,16 203,27 227,27" fill="#FFFFFF"/>
+              <polygon points="235,72 308,22 380,72" fill="#BFCDB5"/>
+              <polygon points="308,22 297,32 319,32" fill="#FFFFFF"/>
+              <text x="346" y="64" text-anchor="end" font-size="9.5" fill="#7D8876" font-weight="700">東山・清水 ↑東</text>
+
+              <!-- 鴨川河道 -->
+              <path d="M172,0 Q168,110 176,220 L194,220 Q186,110 190,0 Z" fill="#BCE0F2" opacity="0.75"/>
+              <text x="166" y="210" text-anchor="end" font-size="9" fill="#4B809C" font-weight="700">鴨川河畔（插畫示意，非比例）</text>
+
+              <!-- 路線 1: 西九条民宿 -> 伏見稻荷 (清晨計程車粉紅線) -->
+              <path class="anim-route-line" d="M74,162 Q155,190 258,166" fill="none" stroke="#DF6C88" stroke-width="4" stroke-linecap="round"/>
+              <g transform="translate(166,180)">
+                <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
+              </g>
+
+              <!-- 路線 2: 伏見稻荷 -> 京都和服麗 清水店 (計程車粉紅線) -->
+              <path class="anim-route-line" d="M258,166 Q295,126 286,86" fill="none" stroke="#DF6C88" stroke-width="4" stroke-linecap="round"/>
+              <g transform="translate(285,126)">
+                <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
+              </g>
+
+              <!-- 路線 3: 和服麗 -> 清水寺＆湯豆腐 (步行散步綠線) -->
+              <path class="anim-route-line" d="M286,86 Q254,54 222,64" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(254,62)">
+                <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10">👣</text>
+              </g>
+
+              <!-- 路線 4: 清水寺 -> 回民宿午休 (計程車粉紅線) -->
+              <path class="anim-route-line" d="M222,64 C162,92 108,118 74,162" fill="none" stroke="#DF6C88" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(136,112)">
+                <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
+              </g>
+
+              <!-- 路線 5: 西九条民宿 -> 四條・鴨川夕照 (地鐵藍線) -->
+              <path class="anim-route-line" d="M74,162 C68,105 95,62 146,54" fill="none" stroke="#5EA9D6" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(92,94)">
+                <circle r="10.5" fill="#FFFFFF" stroke="#5EA9D6" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10.5">🚇</text>
+              </g>
+
+              <!-- 地標節點 1: 西九条民宿 -->
+              <g class="anim-pin d1" transform="translate(74,162)">
+                <circle r="17" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.8"/>
+                <text y="5.5" text-anchor="middle" font-size="16">🏡</text>
+                <rect x="-34" y="19" width="68" height="15" rx="7" fill="rgba(255,255,255,0.9)"/>
+                <text y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B322E">西九条民宿</text>
+              </g>
+
+              <!-- 地標節點 2: 伏見稻荷大社 -->
+              <g class="anim-pin d2" transform="translate(258,166)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">⛩️</text>
+                <text y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">伏見稻荷</text>
+              </g>
+
+              <!-- 地標節點 3: 京都和服麗 -->
+              <g class="anim-pin d3" transform="translate(286,86)">
+                <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="14">👘</text>
+                <text x="18" y="4" font-size="10" font-weight="700" fill="#3B322E">和服 麗</text>
+              </g>
+
+              <!-- 地標節點 4: 清水寺 & 湯豆腐 -->
+              <g class="anim-pin d4" transform="translate(222,64)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">🌸</text>
+                <text y="-20" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">清水寺・湯豆腐</text>
+              </g>
+
+              <!-- 地標節點 5: 鴨川夕陽 -->
+              <g class="anim-pin d5" transform="translate(146,54)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">🌅</text>
+                <text y="-20" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">四條・鴨川</text>
+              </g>
+            </svg>
+          </div>
+          <div class="route-legend-bar">
+            <span class="legend-item"><span class="legend-dot" style="background:#DF6C88;"></span>🚕 計程車直達</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#78B856;"></span>👣 和服散策</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#5EA9D6;"></span>🚇 地下鐵</span>
+          </div>
+        </div>
+
         <div class="cute-timeline">
           <div class="ct-row">
             <div class="ct-icon-circle">⛩️</div>
@@ -954,6 +1383,7 @@
       </div>
     </div>
 
+    <!-- ==================== DAY 4 ==================== -->
     <div class="day-accordion">
       <div class="day-acc-header" onclick="toggleAccordion(this)">
         <div class="date-stamp"><span class="st-day">D4</span><span class="st-wk">FRI</span></div>
@@ -964,6 +1394,89 @@
         <div class="day-acc-arrow">⌄</div>
       </div>
       <div class="day-acc-body">
+        <!-- Day 4 手繪動態路線插畫卡 -->
+        <div class="route-map-card">
+          <div class="route-map-header">
+            <span class="route-map-badge">🗺️ Day 4 動線插畫（點擊重播動畫）</span>
+            <button type="button" class="route-replay-btn" onclick="replayMapAnim(this)">↻ 重播</button>
+          </div>
+          <div class="route-svg-frame">
+            <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- 背景東山・大文字山 -->
+              <rect width="360" height="220" fill="#F7EFE4"/>
+              <polygon points="150,74 235,14 320,74" fill="#CBD6C2"/>
+              <polygon points="235,14 223,25 247,25" fill="#FFFFFF"/>
+              <polygon points="260,74 325,26 390,74" fill="#BFCDB5"/>
+              <text x="346" y="64" text-anchor="end" font-size="9.5" fill="#7D8876" font-weight="700">銀閣寺・大文字山 ↑東北</text>
+
+              <!-- 琵琶湖疏水水道 -->
+              <path d="M210,74 Q238,105 268,136" fill="none" stroke="#9ED1EB" stroke-width="6" stroke-linecap="round"/>
+              <text x="180" y="210" text-anchor="middle" font-size="9" fill="#7D726D" font-weight="700">京都市南區 ⇄ 左京區哲學之道（插畫示意，非比例）</text>
+
+              <!-- 路線 1: 西九条民宿 <-> 哲學之道 (計程車來回粉紅線) -->
+              <path class="anim-route-line" d="M84,158 C95,95 142,64 214,68" fill="none" stroke="#DF6C88" stroke-width="4" stroke-linecap="round"/>
+              <g transform="translate(132,88)">
+                <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
+              </g>
+
+              <!-- 路線 2: 哲學之道精華段 -> 日式茶屋 (步行賞櫻綠線) -->
+              <path class="anim-route-line" d="M214,68 Q255,82 268,118" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(250,86)">
+                <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10">👣</text>
+              </g>
+
+              <!-- 路線 3: 茶屋 -> 回民宿午休 (計程車粉紅線) -->
+              <path class="anim-route-line" d="M268,118 Q182,135 84,158" fill="none" stroke="#DF6C88" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(182,135)">
+                <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
+              </g>
+
+              <!-- 路線 4: 西九条民宿 <-> 京都車站 Porta (計程車/步行) -->
+              <path class="anim-route-line" d="M84,158 Q138,180 192,174" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(138,173)">
+                <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10">👣</text>
+              </g>
+
+              <!-- 地標節點 1: 西九条民宿 -->
+              <g class="anim-pin d1" transform="translate(84,158)">
+                <circle r="17" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.8"/>
+                <text y="5.5" text-anchor="middle" font-size="16">🏡</text>
+                <rect x="-34" y="19" width="68" height="15" rx="7" fill="rgba(255,255,255,0.9)"/>
+                <text y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B322E">西九条民宿</text>
+              </g>
+
+              <!-- 地標節點 2: 哲學之道精華段 -->
+              <g class="anim-pin d2" transform="translate(214,68)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">🌸</text>
+                <text y="-20" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">哲學之道・銀閣寺</text>
+              </g>
+
+              <!-- 地標節點 3: 水道旁茶屋 -->
+              <g class="anim-pin d3" transform="translate(268,118)">
+                <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="14">🍵</text>
+                <text x="18" y="4" font-size="10" font-weight="700" fill="#3B322E">水道旁茶屋</text>
+              </g>
+
+              <!-- 地標節點 4: 京都車站 Porta -->
+              <g class="anim-pin d4" transform="translate(192,174)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">🛍️</text>
+                <text x="20" y="4" font-size="10" font-weight="700" fill="#3B322E">京都車站 Porta</text>
+              </g>
+            </svg>
+          </div>
+          <div class="route-legend-bar">
+            <span class="legend-item"><span class="legend-dot" style="background:#DF6C88;"></span>🚕 計程車直達</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#78B856;"></span>👣 精華段散步／車站</span>
+          </div>
+        </div>
+
         <div class="cute-timeline">
           <div class="ct-row">
             <div class="ct-icon-circle">🚕</div>
@@ -1020,6 +1533,7 @@
       </div>
     </div>
 
+    <!-- ==================== DAY 5 ==================== -->
     <div class="day-accordion">
       <div class="day-acc-header" onclick="toggleAccordion(this)">
         <div class="date-stamp"><span class="st-day">D5</span><span class="st-wk">SAT</span></div>
@@ -1030,6 +1544,100 @@
         <div class="day-acc-arrow">⌄</div>
       </div>
       <div class="day-acc-body">
+        <!-- Day 5 手繪動態路線插畫卡 -->
+        <div class="route-map-card">
+          <div class="route-map-header">
+            <span class="route-map-badge">🗺️ Day 5 動線插畫（點擊重播動畫）</span>
+            <button type="button" class="route-replay-btn" onclick="replayMapAnim(this)">↻ 重播</button>
+          </div>
+          <div class="route-svg-frame">
+            <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- 背景群山 -->
+              <rect width="360" height="220" fill="#F7EFE4"/>
+              <polygon points="10,72 78,20 146,72" fill="#CBD6C2"/>
+              <polygon points="78,20 67,30 89,30" fill="#FFFFFF"/>
+              <polygon points="160,72 238,16 316,72" fill="#BFCDB5"/>
+              <polygon points="238,16 226,27 250,27" fill="#FFFFFF"/>
+              <text x="14" y="64" font-size="9.5" fill="#7D8876" font-weight="700">京都南區 → 關西空港 ↑北</text>
+
+              <!-- 底部大阪灣水域 -->
+              <path d="M0,175 Q90,165 180,175 T360,172 L360,220 L0,220 Z" fill="#9ED1EB"/>
+              <path class="svg-wave" d="M40,194 Q48,190 56,194 T72,194" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="svg-wave" d="M180,192 Q188,188 196,192 T212,192" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="180" y="211" text-anchor="middle" font-size="9" fill="#467C99" font-weight="700">大阪灣・關西國際機場 KIX（插畫示意，非比例）</text>
+
+              <!-- 路線 1: 西九条民宿退房 -> 京都車站八條口 (計程車粉紅線) -->
+              <path class="anim-route-line" d="M82,118 Q134,88 186,74" fill="none" stroke="#DF6C88" stroke-width="4" stroke-linecap="round"/>
+              <g transform="translate(132,92)">
+                <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
+              </g>
+
+              <!-- 路線 2: 京都車站 <-> 梅小路公園 (步行/公車綠線) -->
+              <path class="anim-route-line" d="M186,74 Q146,42 104,56" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(146,54)">
+                <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10">👣</text>
+              </g>
+
+              <!-- 路線 3: 京都車站 <-> JR京都伊勢丹 (步行綠線) -->
+              <path class="anim-route-line" d="M186,74 Q236,64 268,86" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
+              <g transform="translate(228,74)">
+                <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
+                <text y="3.5" text-anchor="middle" font-size="10">👣</text>
+              </g>
+
+              <!-- 路線 4: 京都車站八條口 -> 關西機場 (利木津巴士藍線) -->
+              <path class="anim-route-line" d="M186,74 C215,118 258,150 296,174" fill="none" stroke="#5EA9D6" stroke-width="4" stroke-linecap="round"/>
+              <g transform="translate(242,130)">
+                <circle r="11" fill="#FFFFFF" stroke="#5EA9D6" stroke-width="1.5"/>
+                <text y="4" text-anchor="middle" font-size="11">🚌</text>
+              </g>
+
+              <!-- 地標節點 1: 西九条民宿退房 -->
+              <g class="anim-pin d1" transform="translate(82,118)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">🏡</text>
+                <text y="28" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B322E">民宿退房</text>
+              </g>
+
+              <!-- 地標節點 2: 京都車站寄放行李 -->
+              <g class="anim-pin d2" transform="translate(186,74)">
+                <circle r="17" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.8"/>
+                <text y="5.5" text-anchor="middle" font-size="15">🧳</text>
+                <text y="-21" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">京都車站寄行李</text>
+              </g>
+
+              <!-- 地標節點 3: 梅小路公園 -->
+              <g class="anim-pin d3" transform="translate(104,56)">
+                <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="14">🌳</text>
+                <text x="-18" y="4" text-anchor="end" font-size="10" font-weight="700" fill="#3B322E">梅小路公園</text>
+              </g>
+
+              <!-- 地標節點 4: JR京都伊勢丹 -->
+              <g class="anim-pin d4" transform="translate(268,86)">
+                <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="14">🎁</text>
+                <text x="18" y="4" font-size="10" font-weight="700" fill="#3B322E">京都伊勢丹</text>
+              </g>
+
+              <!-- 地標節點 5: 關西機場搭機 -->
+              <g class="anim-pin d5" transform="translate(296,174)">
+                <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
+                <text y="5" text-anchor="middle" font-size="15">✈️</text>
+                <rect x="-34" y="19" width="68" height="15" rx="7" fill="rgba(255,255,255,0.9)"/>
+                <text y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B322E">關西機場返台</text>
+              </g>
+            </svg>
+          </div>
+          <div class="route-legend-bar">
+            <span class="legend-item"><span class="legend-dot" style="background:#DF6C88;"></span>🚕 計程車</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#78B856;"></span>👣 公園／百貨</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#5EA9D6;"></span>🚌 利木津巴士</span>
+          </div>
+        </div>
+
         <div class="cute-timeline">
           <div class="ct-row">
             <div class="ct-icon-circle">🧳</div>
@@ -1235,7 +1843,7 @@
         <div class="flight-arrow">──── ✈️ ────</div>
         <div class="flight-port"><div class="time">11:10</div><div class="city">關西機場 (KIX)</div></div>
       </div>
-      <div class="flight-note">建議 04:05 – 04:35 抵達高雄國際機場國際航廈；起飛喝奶降耳壓，落地後先去育嬰室餵粥與換裝。</div>
+      <div class="flight-note">經濟艙 Basic（每人 1 件 × 23kg）；建議 04:05 – 04:35 抵達高雄機場，起飛喝奶降耳壓。</div>
     </div>
 
     <div class="flight-card">
@@ -1245,7 +1853,7 @@
         <div class="flight-arrow">──── ✈️ ────</div>
         <div class="flight-port"><div class="time">22:55</div><div class="city">高雄國際航廈 (KHH)</div></div>
       </div>
-      <div class="flight-note">建議 17:35 – 18:05 抵達關西機場；登機前幫寶寶換穿柔軟純棉睡衣，方便機上休息。</div>
+      <div class="flight-note">經濟艙 Standard（每人 2 件 × 23kg）；建議 17:35 – 18:05 抵達關西機場，託運前先至 4 樓辦退稅確認。</div>
     </div>
 
     <h2 class="section-heading">🏡 住宿基地：西九条唐橋町民宿</h2>
@@ -1392,6 +2000,19 @@
   function toggleAccordion(headerEl) {
     var card = headerEl.parentElement;
     if (card) card.classList.toggle('open');
+  }
+
+  /* 重播當日地圖小圖示彈跳動畫 */
+  function replayMapAnim(btnEl) {
+    var card = btnEl.closest('.route-map-card');
+    if (!card) return;
+    var frame = card.querySelector('.route-svg-frame');
+    if (!frame) return;
+    var svgHtml = frame.innerHTML;
+    frame.innerHTML = '';
+    setTimeout(function() {
+      frame.innerHTML = svgHtml;
+    }, 20);
   }
 
   function switchTab(tabName, btnEl) {
