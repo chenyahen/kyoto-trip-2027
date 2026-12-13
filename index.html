@@ -9,34 +9,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-paper: #FAF6F0;
-      --dot-color: #E5DDD3;
-      --navy-primary: #243B67;
-      --navy-dark: #1B2D50;
-      --sakura-soft: #FCECEE;
-      --sakura-deep: #D96B82;
-      --sakura-border: #F3CBD3;
-      --matcha-soft: #EDF5EF;
-      --matcha-deep: #4A7256;
-      --gold-soft: #FDF5E8;
-      --gold-deep: #96632C;
+      --bg-paper: #FDF9F6;
+      --dot-color: #EADFD7;
+      --sakura-main: #E28599;
+      --sakura-deep: #C9647A;
+      --sakura-soft: #FDF0F3;
+      --sakura-border: #F5D2DA;
+      --sage-main: #6B9377;
+      --sage-soft: #EFF6F1;
+      --sage-border: #CBE0D1;
+      --milk-tea: #A67B5B;
+      --milk-tea-soft: #FBF4EC;
       --card-white: #FFFFFF;
-      --text-main: #2A2927;
-      --text-muted: #6E6A66;
-      --border-soft: #EAE2D9;
+      --text-main: #433A36;
+      --text-muted: #7D726D;
+      --border-soft: #EFE6DF;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #EFE9E1;
+      background-color: #F4EDE7;
       color: var(--text-main);
       line-height: 1.6;
       padding-bottom: 100px;
     }
 
-    /* 手賬點點底紋容器 */
+    /* 淡雅手賬點點底紋容器 */
     .app-container {
       max-width: 520px;
       margin: 0 auto;
@@ -44,38 +44,38 @@
       background-color: var(--bg-paper);
       background-image: radial-gradient(var(--dot-color) 1.3px, transparent 1.3px);
       background-size: 18px 18px;
-      box-shadow: 0 0 32px rgba(36, 59, 103, 0.08);
+      box-shadow: 0 0 30px rgba(166, 123, 91, 0.08);
       padding-top: 12px;
     }
 
-    /* 可愛護照頭卡 (參考圖1+圖2) */
+    /* 淡雅可愛護照頭卡 */
     .passport-wrapper {
       padding: 0 14px;
       margin-bottom: 16px;
     }
 
     .hero-passport {
-      background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-dark) 100%);
-      color: #FFFFFF;
+      background: linear-gradient(145deg, #FFF7F9 0%, #FFFDFB 52%, #F4F9F5 100%);
+      color: var(--text-main);
+      border: 1.5px solid var(--sakura-border);
       border-radius: 26px;
       padding: 20px 18px 18px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 10px 24px rgba(36, 59, 103, 0.22);
+      box-shadow: 0 8px 22px rgba(226, 133, 153, 0.14);
     }
 
-    /* 右上角裝飾斜紋圓圈 (圖1元素) */
     .passport-deco-circle {
       position: absolute;
-      top: -28px;
-      right: -24px;
-      width: 125px;
-      height: 125px;
+      top: -26px;
+      right: -22px;
+      width: 118px;
+      height: 118px;
       border-radius: 50%;
       background: repeating-linear-gradient(
         -45deg,
-        rgba(217, 107, 130, 0.35),
-        rgba(217, 107, 130, 0.35) 7px,
+        rgba(245, 210, 218, 0.45),
+        rgba(245, 210, 218, 0.45) 7px,
         transparent 7px,
         transparent 14px
       );
@@ -84,45 +84,51 @@
 
     .passport-stamp-badge {
       position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 48px;
-      height: 48px;
+      top: 16px;
+      right: 16px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 224, 178, 0.65);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px dashed var(--sakura-main);
+      background: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 21px;
+      box-shadow: 0 3px 10px rgba(226, 133, 153, 0.16);
     }
 
     .passport-kicker {
+      display: inline-block;
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 1.4px;
-      color: #F7D08A;
-      margin-bottom: 5px;
+      letter-spacing: 1.2px;
+      color: var(--sakura-deep);
+      background: var(--sakura-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 7px;
     }
 
     .hero-title {
       font-family: 'Noto Serif TC', serif;
-      font-size: 22px;
+      font-size: 21.5px;
       font-weight: 700;
-      line-height: 1.3;
+      color: var(--text-main);
+      line-height: 1.32;
       margin-bottom: 4px;
       padding-right: 52px;
     }
 
     .hero-subtitle {
       font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.82);
-      margin-bottom: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
     }
 
     .passport-divider {
       border: none;
-      border-top: 1px dashed rgba(255, 255, 255, 0.26);
+      border-top: 1.5px dashed var(--sakura-border);
       margin: 10px 0 12px;
     }
 
@@ -130,21 +136,25 @@
       display: grid;
       grid-template-columns: 1.15fr 0.9fr 0.95fr;
       gap: 6px;
-      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 9px 10px;
+      margin-bottom: 13px;
     }
 
     .p-info-box .p-lbl {
       font-size: 10px;
-      color: rgba(255, 255, 255, 0.68);
+      color: var(--text-muted);
     }
 
     .p-info-box .p-val {
       font-size: 12.5px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text-main);
     }
 
-    /* 大字卡雙按鈕 */
+    /* 可愛圓角大字卡雙按鈕 */
     .top-action-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -152,9 +162,9 @@
     }
 
     .pill-action-btn {
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
+      border: 1.5px solid var(--sage-border);
+      background: var(--sage-soft);
+      color: var(--sage-main);
       border-radius: 999px;
       padding: 8px 10px;
       font-size: 12px;
@@ -164,20 +174,21 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      backdrop-filter: blur(4px);
     }
 
     .pill-action-btn.sakura-highlight {
-      background: var(--sakura-deep);
-      border-color: var(--sakura-deep);
+      background: var(--sakura-main);
+      border-color: var(--sakura-main);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(226, 133, 153, 0.28);
     }
 
-    /* 護照底部紅白裝飾條 (圖1元素) */
+    /* 護照底部粉綠雙色可愛邊條 */
     .passport-bottom-stripe {
-      height: 7px;
-      margin: 0 18px;
+      height: 6px;
+      margin: 0 22px;
       border-radius: 0 0 10px 10px;
-      background: linear-gradient(90deg, var(--sakura-deep) 0%, var(--sakura-deep) 34%, #FFFFFF 34%, #FFFFFF 66%, var(--sakura-deep) 66%, var(--sakura-deep) 100%);
+      background: linear-gradient(90deg, var(--sakura-border) 0%, var(--sakura-border) 35%, var(--sage-border) 35%, var(--sage-border) 68%, #F3DFC8 68%, #F3DFC8 100%);
     }
 
     /* 分頁區塊 */
@@ -185,22 +196,22 @@
     .tab-section.active { display: block; }
 
     .section-heading {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
-      color: var(--navy-primary);
+      color: var(--sakura-deep);
       margin: 6px 0 12px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    /* 圖1風格：手風琴折疊行程卡 */
+    /* 手風琴折疊行程卡 */
     .day-accordion {
       background: var(--card-white);
       border-radius: 24px;
       margin-bottom: 13px;
       border: 1px solid var(--border-soft);
-      box-shadow: 0 5px 16px rgba(42, 41, 39, 0.05);
+      box-shadow: 0 5px 16px rgba(166, 123, 91, 0.05);
       transition: background-color 0.25s ease, border-color 0.25s ease;
       overflow: hidden;
     }
@@ -219,12 +230,11 @@
       user-select: none;
     }
 
-    /* 圓形虛線郵戳日期章 (圖1核心可愛元素) */
     .date-stamp {
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      border: 1.8px dashed var(--sakura-deep);
+      border: 1.8px dashed var(--sakura-main);
       background: #FFFFFF;
       display: flex;
       flex-direction: column;
@@ -239,15 +249,15 @@
     .date-stamp .st-wk { font-size: 9.5px; font-weight: 700; letter-spacing: 0.5px; margin-top: 2px; }
 
     .day-acc-title-wrap { flex: 1; }
-    .day-acc-title { font-size: 16px; font-weight: 700; color: var(--text-main); line-height: 1.3; }
-    .day-acc-sub { font-size: 12.5px; font-weight: 600; color: var(--navy-primary); margin-top: 2px; }
+    .day-acc-title { font-size: 15.5px; font-weight: 700; color: var(--text-main); line-height: 1.3; }
+    .day-acc-sub { font-size: 12.5px; font-weight: 600; color: var(--sakura-deep); margin-top: 2px; }
 
     .day-acc-arrow {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(36, 59, 103, 0.07);
-      color: var(--navy-primary);
+      background: var(--sakura-soft);
+      color: var(--sakura-deep);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -270,10 +280,9 @@
       display: block;
     }
 
-    /* 住宿提示虛線框 (圖1元素) */
     .stay-dashed-pill {
       background: #FFFFFF;
-      border: 1.5px dashed #8DA2C0;
+      border: 1.5px dashed var(--sage-border);
       border-radius: 16px;
       padding: 10px 12px;
       margin-bottom: 12px;
@@ -285,8 +294,8 @@
       font-weight: 600;
     }
 
-    .mini-navy-map {
-      background: var(--navy-primary);
+    .mini-sage-map {
+      background: var(--sage-main);
       color: #FFFFFF;
       text-decoration: none;
       font-size: 11px;
@@ -296,29 +305,13 @@
       white-space: nowrap;
     }
 
-    /* 手繪感小地圖卡片 (圖2元素) */
-    .cute-map-box {
-      background: #FFFFFF;
-      border-radius: 18px;
-      padding: 10px;
-      margin-bottom: 12px;
-      border: 1px solid var(--sakura-border);
-      text-align: center;
-    }
-
-    .cute-map-caption {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 5px;
-    }
-
-    /* 圖2風格：圓形圖示時間軸 */
+    /* 圓形圖示時間軸 */
     .cute-timeline {
       background: #FFFFFF;
       border-radius: 18px;
       padding: 14px 13px;
       margin-bottom: 11px;
-      border: 1px solid rgba(243, 203, 211, 0.7);
+      border: 1px solid rgba(245, 210, 218, 0.75);
     }
 
     .ct-row {
@@ -337,15 +330,15 @@
       top: 36px;
       bottom: 2px;
       width: 2px;
-      background: #EADFD7;
+      background: #EFE3DC;
     }
 
     .ct-icon-circle {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: #FAF5F0;
-      border: 1.5px solid #E5D8CE;
+      background: #FFF9F6;
+      border: 1.5px solid #ECDCD3;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -355,8 +348,8 @@
     }
 
     .ct-row.nap .ct-icon-circle {
-      background: var(--matcha-soft);
-      border-color: #BBD4C2;
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
     }
 
     .ct-content { flex: 1; }
@@ -373,8 +366,8 @@
     }
 
     .ct-row.nap .ct-time-pill {
-      color: var(--matcha-deep);
-      background: var(--matcha-soft);
+      color: var(--sage-main);
+      background: var(--sage-soft);
     }
 
     .ct-title { font-size: 14.5px; font-weight: 700; color: var(--text-main); }
@@ -393,8 +386,8 @@
       text-decoration: none;
     }
 
-    .map-link { color: var(--matcha-deep); background: var(--matcha-soft); border: 1px solid #C6DEC9; }
-    .ext-link { color: var(--gold-deep); background: var(--gold-soft); border: 1px solid #EAD7B7; }
+    .map-link { color: var(--sage-main); background: var(--sage-soft); border: 1px solid var(--sage-border); }
+    .ext-link { color: var(--milk-tea); background: var(--milk-tea-soft); border: 1px solid #EAD7C3; }
 
     .outfit-box {
       background: #FFFFFF;
@@ -402,7 +395,7 @@
       border-radius: 14px;
       padding: 10px 12px;
       font-size: 12px;
-      color: #4D3E2E;
+      color: #5A4A3E;
       margin-bottom: 8px;
     }
 
@@ -418,7 +411,7 @@
       gap: 4px;
     }
 
-    .cost-total { font-weight: 700; color: var(--navy-primary); font-size: 13px; }
+    .cost-total { font-weight: 700; color: var(--sakura-deep); font-size: 13px; }
 
     /* 其他分頁卡片 */
     .info-card, .flight-card, .weather-card {
@@ -427,13 +420,13 @@
       padding: 15px;
       margin-bottom: 13px;
       border: 1px solid var(--border-soft);
-      box-shadow: 0 5px 15px rgba(42, 41, 39, 0.04);
+      box-shadow: 0 5px 15px rgba(166, 123, 91, 0.04);
     }
 
     .info-card-title {
       font-size: 14.5px;
       font-weight: 700;
-      color: var(--navy-primary);
+      color: var(--text-main);
       margin-bottom: 10px;
       display: flex;
       align-items: center;
@@ -452,12 +445,12 @@
 
     .meal-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 8px; }
     .meal-table th {
-      background: #F4F6FA;
-      color: var(--navy-primary);
+      background: var(--sakura-soft);
+      color: var(--sakura-deep);
       font-weight: 700;
       padding: 7px 6px;
       text-align: left;
-      border-bottom: 1px solid #DCE3F0;
+      border-bottom: 1px solid var(--sakura-border);
     }
     .meal-table td { padding: 8px 6px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
     .meal-table tr:last-child td { border-bottom: none; }
@@ -476,16 +469,16 @@
       cursor: pointer;
     }
 
-    .food-chip.active { background: var(--navy-primary); color: #FFFFFF; border-color: var(--navy-primary); }
+    .food-chip.active { background: var(--sakura-main); color: #FFFFFF; border-color: var(--sakura-main); }
 
     .food-rule-banner {
-      background: var(--matcha-soft);
-      border: 1px solid #C8DFCE;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
       border-radius: 18px;
       padding: 12px 14px;
       margin-bottom: 13px;
       font-size: 12.5px;
-      color: #263D2E;
+      color: #2F4837;
     }
 
     .link-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; }
@@ -503,7 +496,7 @@
       gap: 3px;
     }
 
-    .hub-btn .hb-title { font-size: 13px; font-weight: 700; color: var(--navy-primary); }
+    .hub-btn .hb-title { font-size: 13px; font-weight: 700; color: var(--sage-main); }
     .hub-btn .hb-sub { font-size: 11px; color: var(--text-muted); }
 
     .flight-header {
@@ -516,9 +509,9 @@
     }
 
     .flight-route { display: flex; align-items: center; justify-content: space-between; text-align: center; margin-bottom: 10px; }
-    .flight-port .time { font-size: 20px; font-weight: 700; color: var(--navy-primary); }
+    .flight-port .time { font-size: 20px; font-weight: 700; color: var(--text-main); }
     .flight-port .city { font-size: 12px; color: var(--text-muted); }
-    .flight-arrow { font-size: 12px; color: var(--sakura-deep); font-weight: 700; }
+    .flight-arrow { font-size: 12px; color: var(--sakura-main); font-weight: 700; }
     .flight-note { font-size: 12px; color: var(--text-muted); background: var(--bg-paper); padding: 8px 10px; border-radius: 12px; }
 
     .checklist-ul { list-style: none; font-size: 13px; }
@@ -526,20 +519,20 @@
     .checklist-ul li:last-child { border-bottom: none; }
 
     .budget-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
-    .budget-row.total { border-bottom: none; padding-top: 12px; font-weight: 700; font-size: 14.5px; color: var(--navy-primary); }
+    .budget-row.total { border-bottom: none; padding-top: 12px; font-weight: 700; font-size: 14.5px; color: var(--sakura-deep); }
 
     .weather-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .weather-loc { font-size: 15px; font-weight: 700; }
     .weather-temp {
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--navy-primary);
-      background: #EDF1F8;
+      color: var(--sakura-deep);
+      background: var(--sakura-soft);
       padding: 3px 11px;
       border-radius: 999px;
     }
 
-    /* 圖1風格：懸浮圓角膠囊底部導覽列 */
+    /* 懸浮圓角膠囊底部導覽列（淡雅櫻花粉高亮） */
     .floating-nav-wrap {
       position: fixed;
       bottom: 12px;
@@ -553,9 +546,9 @@
     .bottom-nav {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(230, 222, 214, 0.9);
+      border: 1px solid var(--border-soft);
       border-radius: 999px;
-      box-shadow: 0 8px 26px rgba(36, 59, 103, 0.14);
+      box-shadow: 0 8px 24px rgba(166, 123, 91, 0.14);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 6px;
@@ -581,9 +574,9 @@
     .nav-btn .nav-label { font-size: 11px; font-weight: 700; }
 
     .nav-btn.active {
-      background: var(--navy-primary);
+      background: var(--sakura-main);
       color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(36, 59, 103, 0.25);
+      box-shadow: 0 4px 12px rgba(226, 133, 153, 0.3);
     }
 
     /* 全螢幕小卡彈窗 */
@@ -603,8 +596,8 @@
       justify-content: space-between;
     }
 
-    .taxi-overlay-bg { background: var(--navy-dark); }
-    .notice-overlay-bg { background: #2D221B; }
+    .taxi-overlay-bg { background: #4A3B42; }
+    .notice-overlay-bg { background: #3D4A42; }
 
     .overlay-inner {
       max-width: 520px;
@@ -617,7 +610,8 @@
     }
 
     .overlay-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .overlay-tag { font-size: 13px; font-weight: 700; color: #F7D08A; }
+    .overlay-tag { font-size: 13px; font-weight: 700; color: #FAD6DF; }
+    .notice-overlay-bg .overlay-tag { color: #CBE6D3; }
 
     .overlay-close-top {
       background: rgba(255, 255, 255, 0.16);
@@ -647,7 +641,7 @@
       border-radius: 24px;
       padding: 28px 18px;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -656,14 +650,14 @@
       gap: 14px;
     }
 
-    .taxi-jp-sub { font-size: 14px; font-weight: 600; color: #525B63; }
-    .taxi-jp-main { font-size: 32px; font-weight: 700; color: #111111; line-height: 1.3; word-break: break-word; }
+    .taxi-jp-sub { font-size: 14px; font-weight: 600; color: #5C5552; }
+    .taxi-jp-main { font-size: 32px; font-weight: 700; color: #1F1B1A; line-height: 1.3; word-break: break-word; }
 
     .taxi-jp-addr {
       font-size: 16px;
       font-weight: 700;
-      color: var(--navy-primary);
-      background: #EDF2FA;
+      color: var(--sakura-deep);
+      background: var(--sakura-soft);
       padding: 10px 14px;
       border-radius: 14px;
       line-height: 1.45;
@@ -674,7 +668,7 @@
       color: var(--text-main);
       border-radius: 24px;
       padding: 22px 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -684,8 +678,8 @@
     .notice-board-title {
       font-size: 19px;
       font-weight: 700;
-      color: var(--gold-deep);
-      border-bottom: 1px solid #EFE4D6;
+      color: var(--sage-main);
+      border-bottom: 1px solid #E5EFE8;
       padding-bottom: 8px;
     }
 
@@ -699,10 +693,10 @@
     }
 
     .notice-list li {
-      background: var(--gold-soft);
+      background: var(--sage-soft);
       padding: 11px 13px;
       border-radius: 14px;
-      border-left: 4px solid var(--gold-deep);
+      border-left: 4px solid var(--sage-main);
     }
 
     .overlay-close-bottom {
@@ -710,7 +704,7 @@
       max-width: 520px;
       margin: 14px auto 0;
       background: #FFFFFF;
-      color: var(--navy-primary);
+      color: var(--sakura-deep);
       border: none;
       border-radius: 999px;
       padding: 14px;
@@ -718,12 +712,14 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    .notice-overlay-bg .overlay-close-bottom { color: var(--sage-main); }
   </style>
 </head>
 <body>
 
 <div class="app-container">
-  <!-- 可愛護照頭卡 -->
+  <!-- 淡雅可愛護照頭卡 -->
   <div class="passport-wrapper">
     <header class="hero-passport">
       <div class="passport-deco-circle"></div>
@@ -805,7 +801,7 @@
     <button type="button" class="overlay-close-bottom" onclick="closeOverlay('notice-overlay')">返回行程手冊</button>
   </section>
 
-  <!-- 分頁 1：每日行程（可愛手風琴折疊卡片） -->
+  <!-- 分頁 1：每日行程 -->
   <main id="tab-itinerary" class="tab-section active">
     <h2 class="section-heading">🗓️ 每日行程（點擊卡片展開／收合）</h2>
 
@@ -822,25 +818,7 @@
       <div class="day-acc-body">
         <div class="stay-dashed-pill">
           <span>🏡 西九条唐橋町 40-6 民宿</span>
-          <a class="mini-navy-map" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E8%A5%BF%E4%B9%9D%E6%9D%A1%E5%94%90%E6%A9%8B%E7%94%BA40-6" target="_blank">📍 地圖</a>
-        </div>
-
-        <!-- 手繪感路線示意圖 -->
-        <div class="cute-map-box">
-          <svg viewBox="0 0 360 110" width="100%" height="96" xmlns="http://www.w3.org/2000/svg">
-            <rect width="360" height="110" rx="12" fill="#F3F8F4"/>
-            <path d="M0,78 Q120,62 240,82 T360,72 L360,110 L0,110 Z" fill="#DCECF7"/>
-            <path d="M45,75 Q145,25 235,55 T315,42" fill="none" stroke="#D96B82" stroke-width="2.5" stroke-dasharray="5,4"/>
-            <circle cx="45" cy="75" r="7" fill="#243B67"/>
-            <text x="45" y="96" font-size="10" font-weight="bold" fill="#243B67" text-anchor="middle">關西機場</text>
-            <circle cx="165" cy="43" r="7" fill="#D96B82"/>
-            <text x="165" y="29" font-size="10" font-weight="bold" fill="#D96B82" text-anchor="middle">京都車站 / AEON</text>
-            <circle cx="245" cy="56" r="7" fill="#4A7256"/>
-            <text x="245" y="75" font-size="10" font-weight="bold" fill="#4A7256" text-anchor="middle">九條民宿</text>
-            <circle cx="315" cy="42" r="7" fill="#D96B82"/>
-            <text x="315" y="28" font-size="10" font-weight="bold" fill="#D96B82" text-anchor="middle">東寺夜櫻</text>
-          </svg>
-          <div class="cute-map-caption">🚌 利木津巴士直達京都車站 → 🚕 計程車入住與夜間賞櫻</div>
+          <a class="mini-sage-map" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E8%A5%BF%E4%B9%9D%E6%9D%A1%E5%94%90%E6%A9%8B%E7%94%BA40-6" target="_blank">📍 地圖</a>
         </div>
 
         <div class="cute-timeline">
