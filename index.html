@@ -243,9 +243,6 @@
     .day-acc-body { display: none; padding: 2px 14px 16px; }
     .day-accordion.open .day-acc-body { display: block; }
 
-    /* =========================================
-       手繪風格動態路線圖卡片樣式 (Route Map Card)
-       ========================================= */
     .route-map-card {
       background: #FFFDF9;
       border: 1.5px solid #EADBC6;
@@ -307,30 +304,16 @@
       display: block;
     }
 
-    /* 路線虛線流動動畫 */
     @keyframes routeDashFlow {
-      to {
-        stroke-dashoffset: -36;
-      }
+      to { stroke-dashoffset: -36; }
     }
 
-    /* 地標圖示彈出動畫 */
     @keyframes pinPopIn {
-      0% {
-        opacity: 0;
-        transform: scale(0.45);
-      }
-      70% {
-        opacity: 1;
-        transform: scale(1.12);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
+      0% { opacity: 0; transform: scale(0.45); }
+      70% { opacity: 1; transform: scale(1.12); }
+      100% { opacity: 1; transform: scale(1); }
     }
 
-    /* 水波紋輕微飄動 */
     @keyframes waveFloat {
       0%, 100% { transform: translateX(0px); }
       50% { transform: translateX(4px); }
@@ -353,9 +336,7 @@
     .day-accordion.open .anim-pin.d4 { animation-delay: 0.44s; }
     .day-accordion.open .anim-pin.d5 { animation-delay: 0.57s; }
 
-    .svg-wave {
-      animation: waveFloat 3.5s ease-in-out infinite;
-    }
+    .svg-wave { animation: waveFloat 3.5s ease-in-out infinite; }
 
     .route-legend-bar {
       display: flex;
@@ -370,18 +351,8 @@
       color: #6B5F59;
     }
 
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .legend-dot {
-      width: 14px;
-      height: 4px;
-      border-radius: 99px;
-      display: inline-block;
-    }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .legend-dot { width: 14px; height: 4px; border-radius: 99px; display: inline-block; }
 
     .stay-dashed-pill {
       background: #FFFFFF;
@@ -461,6 +432,18 @@
     .ct-title { font-size: 14.5px; font-weight: 700; color: var(--text-main); }
     .ct-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
 
+    .price-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #8C5A3C;
+      background: #FBF4EC;
+      border: 1px solid #EAD7C3;
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+
     .action-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
 
     .map-link, .ext-link {
@@ -489,17 +472,17 @@
 
     .cost-box {
       background: #FFFFFF;
+      border: 1px solid var(--sakura-border);
       border-radius: 14px;
       padding: 10px 12px;
       font-size: 12px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 4px;
     }
 
-    .cost-total { font-weight: 700; color: var(--sakura-deep); font-size: 13px; }
+    .cost-detail { color: var(--text-muted); line-height: 1.5; }
+    .cost-total { font-weight: 700; color: var(--sakura-deep); font-size: 13px; text-align: right; }
 
     .info-card, .flight-card, .weather-card {
       background: var(--card-white);
@@ -605,8 +588,10 @@
     .checklist-ul li { padding: 7px 0; border-bottom: 1px dashed var(--border-soft); }
     .checklist-ul li:last-child { border-bottom: none; }
 
-    .budget-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
-    .budget-row.total { border-bottom: none; padding-top: 12px; font-weight: 700; font-size: 14.5px; color: var(--sakura-deep); }
+    .budget-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; gap: 8px; }
+    .budget-row span:last-child { text-align: right; }
+    .budget-row.total { border-bottom: none; padding-top: 12px; font-weight: 700; font-size: 14px; color: var(--sakura-deep); }
+    .rate-note { font-size: 11px; color: var(--text-muted); margin-top: 6px; text-align: right; }
 
     .weather-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .weather-loc { font-size: 15px; font-weight: 700; }
@@ -904,7 +889,6 @@
         <div class="day-acc-arrow">⌄</div>
       </div>
       <div class="day-acc-body">
-        <!-- Day 1 手繪動態路線插畫卡 -->
         <div class="route-map-card">
           <div class="route-map-header">
             <span class="route-map-badge">🗺️ Day 1 動線插畫（點擊重播動畫）</span>
@@ -912,7 +896,6 @@
           </div>
           <div class="route-svg-frame">
             <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
-              <!-- 背景天空與群山 -->
               <rect width="360" height="220" fill="#F7EFE4"/>
               <polygon points="-10,72 45,24 100,72" fill="#CBD6C2"/>
               <polygon points="45,24 35,34 55,34" fill="#FFFFFF"/>
@@ -923,42 +906,36 @@
               <polygon points="300,72 350,32 390,72" fill="#BFCDB5"/>
               <text x="14" y="64" font-size="9.5" fill="#7D8876" font-weight="700">京都北山 ↑北</text>
 
-              <!-- 底部大阪灣／河川水域 -->
               <path d="M0,175 Q90,165 180,175 T360,172 L360,220 L0,220 Z" fill="#9ED1EB"/>
               <path class="svg-wave" d="M25,193 Q32,189 39,193 T53,193" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
               <path class="svg-wave" d="M165,196 Q172,192 179,196 T193,196" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
               <path class="svg-wave" d="M290,192 Q297,188 304,192 T318,192" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
               <text x="180" y="211" text-anchor="middle" font-size="9" fill="#467C99" font-weight="700">大阪灣 → 京都市南區（插畫示意，非比例）</text>
 
-              <!-- 路線 1: 關西機場 -> 京都車站 (巴士藍線) -->
               <path class="anim-route-line" d="M62,174 C72,115 118,68 188,65" fill="none" stroke="#5EA9D6" stroke-width="4" stroke-linecap="round"/>
               <g transform="translate(106,102)">
                 <circle r="11" fill="#FFFFFF" stroke="#5EA9D6" stroke-width="1.5"/>
                 <text y="4" text-anchor="middle" font-size="11">🚌</text>
               </g>
 
-              <!-- 路線 2: 京都車站 -> 西九条民宿 (計程車粉紅線) -->
               <path class="anim-route-line" d="M188,65 Q232,85 246,126" fill="none" stroke="#DF6C88" stroke-width="4" stroke-linecap="round"/>
               <g transform="translate(226,88)">
                 <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
               </g>
 
-              <!-- 路線 3: 西九条民宿 <-> AEON MALL (步行綠線) -->
               <path class="anim-route-line" d="M246,126 Q275,112 296,86" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(274,106)">
                 <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10">👣</text>
               </g>
 
-              <!-- 路線 4: 西九条民宿 <-> 東寺夜櫻 (計程車/步行) -->
               <path class="anim-route-line" d="M246,126 Q200,145 156,136" fill="none" stroke="#DF6C88" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(200,139)">
                 <circle r="10" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10">🚕</text>
               </g>
 
-              <!-- 地標節點 1: 關西機場 -->
               <g class="anim-pin d1" transform="translate(62,174)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">✈️</text>
@@ -966,14 +943,12 @@
                 <text y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B322E">關西機場 KIX</text>
               </g>
 
-              <!-- 地標節點 2: 京都車站 -->
               <g class="anim-pin d2" transform="translate(188,65)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">🚉</text>
                 <text x="-22" y="-3" text-anchor="end" font-size="10.5" font-weight="700" fill="#3B322E">京都車站</text>
               </g>
 
-              <!-- 地標節點 3: 西九条民宿 -->
               <g class="anim-pin d3" transform="translate(246,126)">
                 <circle r="17" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.8"/>
                 <text y="5.5" text-anchor="middle" font-size="16">🏡</text>
@@ -981,14 +956,12 @@
                 <text x="53" y="3.5" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">西九条民宿</text>
               </g>
 
-              <!-- 地標節點 4: AEON MALL -->
               <g class="anim-pin d4" transform="translate(296,86)">
                 <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="14">🛒</text>
                 <text y="-19" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">AEON超市</text>
               </g>
 
-              <!-- 地標節點 5: 東寺夜櫻 -->
               <g class="anim-pin d5" transform="translate(156,136)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">🌸</text>
@@ -1023,6 +996,7 @@
               <span class="ct-time-pill">12:40 – 14:15 · 利木津巴士</span>
               <div class="ct-title">直達京都車站 → 計程車入住</div>
               <div class="ct-desc">推車放車底行李艙，抵站後轉乘計程車直達西九条唐橋町民宿。</div>
+              <div class="price-tag">💰 巴士 ¥8,400（約 NT$1,720）＋ 計程車 ¥1,500（約 NT$310）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF7FjtZsIAWAR28TtXaaV868?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 京都車站周邊</a>
                 <a class="ext-link" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">🚌 巴士時刻表</a>
@@ -1035,6 +1009,7 @@
               <span class="ct-time-pill">15:30 – 17:15 · 超市採買</span>
               <div class="ct-title">AEON MALL 京都超市大採買</div>
               <div class="ct-desc">買齊早餐與自煮備料（預計 1–2 天民宿自煮，最可能為 Day 1、Day 2）。</div>
+              <div class="price-tag">💰 超市備料預估 ¥8,000（約 NT$1,640）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=AEON+MALL+KYOTO" target="_blank">📍 AEON MALL 地圖</a>
               </div>
@@ -1046,6 +1021,7 @@
               <span class="ct-time-pill">18:45 – 20:15 · 夜間賞櫻</span>
               <div class="ct-title">東寺賞夜櫻（不二櫻）</div>
               <div class="ct-desc">平坦好推推車，賞夜櫻後返宿休息或視狀況於民宿自煮。</div>
+              <div class="price-tag">💰 門票 ¥3,000（約 NT$615）＋ 來回計程車 ¥1,500（約 NT$310）＋ 餐飲 ¥4,500（約 NT$920）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJTar7hQQGAWAREHkXsNkt7tM?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 東寺地圖</a>
               </div>
@@ -1054,7 +1030,10 @@
         </div>
 
         <div class="outfit-box"><strong>🧥 穿搭與隨身包：</strong>洋蔥式穿法（薄長袖＋針織衫＋防風外套），媽媽備薄圍巾。寶寶隨身帶常溫粥 2 包、泡沫給皂機、備用衣物。</div>
-        <div class="cost-box"><span>巴士 ¥8,400 + 計程車 ¥3,000 + 門票 ¥3,000 + 餐飲 ¥4,500 + 超市 ¥8,000</span><span class="cost-total">約 ¥26,900 – ¥28,900</span></div>
+        <div class="cost-box">
+          <div class="cost-detail">巴士 ¥8,400（NT$1,720）+ 計程車 ¥3,000（NT$615）+ 門票 ¥3,000（NT$615）+ 餐飲 ¥4,500（NT$920）+ 超市 ¥8,000（NT$1,640）</div>
+          <div class="cost-total">本日合計：約 ¥26,900 – ¥28,900（約 NT$5,510 – NT$5,920）</div>
+        </div>
       </div>
     </div>
 
@@ -1069,7 +1048,6 @@
         <div class="day-acc-arrow">⌄</div>
       </div>
       <div class="day-acc-body">
-        <!-- Day 2 手繪動態路線插畫卡 -->
         <div class="route-map-card">
           <div class="route-map-header">
             <span class="route-map-badge">🗺️ Day 2 動線插畫（點擊重播動畫）</span>
@@ -1077,7 +1055,6 @@
           </div>
           <div class="route-svg-frame">
             <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
-              <!-- 背景嵐山山脈 -->
               <rect width="360" height="220" fill="#F7EFE4"/>
               <polygon points="-20,76 48,18 115,76" fill="#C4D4BA"/>
               <polygon points="48,18 36,29 60,29" fill="#FFFFFF"/>
@@ -1086,41 +1063,35 @@
               <polygon points="210,76 285,26 360,76" fill="#CBD6C2"/>
               <text x="14" y="66" font-size="9.5" fill="#76856F" font-weight="700">嵐山・保津川峽谷 ↑西北</text>
 
-              <!-- 保津川／桂川河道 -->
               <path d="M0,120 Q85,135 120,175 T210,220 L0,220 Z" fill="#BCE0F2" opacity="0.7"/>
               <path class="svg-wave" d="M22,155 Q30,151 38,155 T54,155" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
               <path class="svg-wave" d="M68,182 Q76,178 84,182 T100,182" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
               <text x="18" y="208" font-size="9" fill="#4B809C" font-weight="700">保津川・桂川水岸（插畫示意，非比例）</text>
 
-              <!-- 路線 1: 西九条民宿 <-> JR 嵯峨嵐山站 (JR鐵路藍線) -->
               <path class="anim-route-line" d="M286,162 C235,148 185,112 152,78" fill="none" stroke="#5EA9D6" stroke-width="4" stroke-linecap="round"/>
               <g transform="translate(222,124)">
                 <circle r="11" fill="#FFFFFF" stroke="#5EA9D6" stroke-width="1.5"/>
                 <text y="4" text-anchor="middle" font-size="11">🚆</text>
               </g>
 
-              <!-- 路線 2: JR 嵯峨嵐山 -> 嵯峨野小火車 (觀光鐵路) -->
               <path class="anim-route-line" d="M152,78 Q112,56 76,66" fill="none" stroke="#5EA9D6" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(114,62)">
                 <circle r="10.5" fill="#FFFFFF" stroke="#5EA9D6" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10.5">🚂</text>
               </g>
 
-              <!-- 路線 3: 小火車 -> 渡月橋＆中之島 (步行散步綠線) -->
               <path class="anim-route-line" d="M76,66 Q65,104 94,132" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(74,102)">
                 <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10">👣</text>
               </g>
 
-              <!-- 路線 4: 渡月橋 -> 回民宿午休自煮 (JR+計程車粉紅線) -->
               <path class="anim-route-line" d="M94,132 Q185,172 286,162" fill="none" stroke="#DF6C88" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(190,164)">
                 <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
               </g>
 
-              <!-- 地標節點 1: 西九条民宿 -->
               <g class="anim-pin d1" transform="translate(286,162)">
                 <circle r="17" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.8"/>
                 <text y="5.5" text-anchor="middle" font-size="16">🏡</text>
@@ -1128,21 +1099,18 @@
                 <text y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B322E">西九条民宿</text>
               </g>
 
-              <!-- 地標節點 2: JR 嵯峨嵐山站 -->
               <g class="anim-pin d2" transform="translate(152,78)">
                 <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="14">🚃</text>
                 <text x="19" y="-2" font-size="10" font-weight="700" fill="#3B322E">JR 嵯峨嵐山</text>
               </g>
 
-              <!-- 地標節點 3: 嵯峨野小火車 -->
               <g class="anim-pin d3" transform="translate(76,66)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">🚂</text>
                 <text y="-20" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">嵯峨野小火車</text>
               </g>
 
-              <!-- 地標節點 4: 渡月橋 & 中之島 -->
               <g class="anim-pin d4" transform="translate(94,132)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">🌿</text>
@@ -1164,6 +1132,7 @@
               <span class="ct-time-pill">08:45 – 09:25 · JR 嵯峨野線</span>
               <div class="ct-title">直達嵐山站</div>
               <div class="ct-desc">車站備有大型電梯，推車移動輕鬆友善。</div>
+              <div class="price-tag">💰 JR 車資來回約 ¥1,440（約 NT$295）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Saga-Arashiyama+Station" target="_blank">📍 JR 嵯峨嵐山站</a>
                 <a class="ext-link" href="https://www.westjr.co.jp/" target="_blank">🚆 JR 西日本官網</a>
@@ -1176,6 +1145,7 @@
               <span class="ct-time-pill">09:30 – 10:30 · 觀光列車</span>
               <div class="ct-title">嵯峨野小火車</div>
               <div class="ct-desc">舒適坐看保津川峽谷粉櫻，減少步行負擔。</div>
+              <div class="price-tag">💰 小火車＋天龍寺門票約 ¥4,140（約 NT$850）</div>
               <div class="action-links">
                 <a class="ext-link" href="https://www.sagano-kanko.co.jp/sc/train-info/" target="_blank">🚂 小火車時刻表</a>
               </div>
@@ -1184,9 +1154,10 @@
           <div class="ct-row">
             <div class="ct-icon-circle">🌿</div>
             <div class="ct-content">
-              <span class="ct-time-pill">10:45 – 12:00 · 河畔散步</span>
-              <div class="ct-title">渡月橋 & 中之島公園散策</div>
-              <div class="ct-desc">平坦寬敞好推推車，享受河畔櫻花景致。</div>
+              <span class="ct-time-pill">10:45 – 13:45 · 河畔散步＆精進午餐</span>
+              <div class="ct-title">渡月橋 & 中之島公園散策・篩月午餐</div>
+              <div class="ct-desc">平坦寬敞好推推車，享受河畔櫻花景致與天龍寺篩月精進料理。</div>
+              <div class="price-tag">💰 午餐預估 ¥12,000（約 NT$2,460）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Togetsukyo+Bridge+Arashiyama" target="_blank">📍 渡月橋地圖</a>
               </div>
@@ -1198,6 +1169,7 @@
               <span class="ct-time-pill">14:15 – 16:00 · 舒適午休</span>
               <div class="ct-title">JR + 計程車回民宿充電</div>
               <div class="ct-desc">返回西九条唐橋町民宿休息、寶寶午睡。</div>
+              <div class="price-tag">💰 車站轉民宿計程車約 ¥1,500（約 NT$310）</div>
             </div>
           </div>
           <div class="ct-row">
@@ -1206,11 +1178,15 @@
               <span class="ct-time-pill">17:30 – 19:30 · 民宿自煮</span>
               <div class="ct-title">民宿自煮晚餐</div>
               <div class="ct-desc">利用 Day 1 超市食材於民宿自煮（預計 1–2 天自煮，最可能為 Day 1、Day 2）。</div>
+              <div class="price-tag">💰 自煮晚餐 ¥0（已計入 Day 1 超市採買）</div>
             </div>
           </div>
         </div>
         <div class="outfit-box"><strong>🧥 穿搭與推車：</strong>嵐山水岸風大偏涼，全員必備防風外套；推車必備保暖毯與防風雨罩。</div>
-        <div class="cost-box"><span>JR/計程車 ¥2,940 + 小火車/門票 ¥4,140 + 午餐 ¥12,000 + 自煮 ¥0</span><span class="cost-total">約 ¥19,080 – ¥22,080</span></div>
+        <div class="cost-box">
+          <div class="cost-detail">JR/計程車 ¥2,940（NT$605）+ 小火車/門票 ¥4,140（NT$850）+ 午餐 ¥12,000（NT$2,460）+ 自煮 ¥0</div>
+          <div class="cost-total">本日合計：約 ¥19,080 – ¥22,080（約 NT$3,910 – NT$4,530）</div>
+        </div>
       </div>
     </div>
 
@@ -1225,7 +1201,6 @@
         <div class="day-acc-arrow">⌄</div>
       </div>
       <div class="day-acc-body">
-        <!-- Day 3 手繪動態路線插畫卡 -->
         <div class="route-map-card">
           <div class="route-map-header">
             <span class="route-map-badge">🗺️ Day 3 動線插畫（點擊重播動畫）</span>
@@ -1233,7 +1208,6 @@
           </div>
           <div class="route-svg-frame">
             <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
-              <!-- 背景東山山脈 -->
               <rect width="360" height="220" fill="#F7EFE4"/>
               <polygon points="140,72 215,16 290,72" fill="#CBD6C2"/>
               <polygon points="215,16 203,27 227,27" fill="#FFFFFF"/>
@@ -1241,46 +1215,39 @@
               <polygon points="308,22 297,32 319,32" fill="#FFFFFF"/>
               <text x="346" y="64" text-anchor="end" font-size="9.5" fill="#7D8876" font-weight="700">東山・清水 ↑東</text>
 
-              <!-- 鴨川河道 -->
               <path d="M172,0 Q168,110 176,220 L194,220 Q186,110 190,0 Z" fill="#BCE0F2" opacity="0.75"/>
               <text x="166" y="210" text-anchor="end" font-size="9" fill="#4B809C" font-weight="700">鴨川河畔（插畫示意，非比例）</text>
 
-              <!-- 路線 1: 西九条民宿 -> 伏見稻荷 (清晨計程車粉紅線) -->
               <path class="anim-route-line" d="M74,162 Q155,190 258,166" fill="none" stroke="#DF6C88" stroke-width="4" stroke-linecap="round"/>
               <g transform="translate(166,180)">
                 <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
               </g>
 
-              <!-- 路線 2: 伏見稻荷 -> 京都和服麗 清水店 (計程車粉紅線) -->
               <path class="anim-route-line" d="M258,166 Q295,126 286,86" fill="none" stroke="#DF6C88" stroke-width="4" stroke-linecap="round"/>
               <g transform="translate(285,126)">
                 <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
               </g>
 
-              <!-- 路線 3: 和服麗 -> 清水寺＆湯豆腐 (步行散步綠線) -->
               <path class="anim-route-line" d="M286,86 Q254,54 222,64" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(254,62)">
                 <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10">👣</text>
               </g>
 
-              <!-- 路線 4: 清水寺 -> 回民宿午休 (計程車粉紅線) -->
               <path class="anim-route-line" d="M222,64 C162,92 108,118 74,162" fill="none" stroke="#DF6C88" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(136,112)">
                 <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
               </g>
 
-              <!-- 路線 5: 西九条民宿 -> 四條・鴨川夕照 (地鐵藍線) -->
               <path class="anim-route-line" d="M74,162 C68,105 95,62 146,54" fill="none" stroke="#5EA9D6" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(92,94)">
                 <circle r="10.5" fill="#FFFFFF" stroke="#5EA9D6" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10.5">🚇</text>
               </g>
 
-              <!-- 地標節點 1: 西九条民宿 -->
               <g class="anim-pin d1" transform="translate(74,162)">
                 <circle r="17" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.8"/>
                 <text y="5.5" text-anchor="middle" font-size="16">🏡</text>
@@ -1288,28 +1255,24 @@
                 <text y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B322E">西九条民宿</text>
               </g>
 
-              <!-- 地標節點 2: 伏見稻荷大社 -->
               <g class="anim-pin d2" transform="translate(258,166)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">⛩️</text>
                 <text y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">伏見稻荷</text>
               </g>
 
-              <!-- 地標節點 3: 京都和服麗 -->
               <g class="anim-pin d3" transform="translate(286,86)">
                 <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="14">👘</text>
                 <text x="18" y="4" font-size="10" font-weight="700" fill="#3B322E">和服 麗</text>
               </g>
 
-              <!-- 地標節點 4: 清水寺 & 湯豆腐 -->
               <g class="anim-pin d4" transform="translate(222,64)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">🌸</text>
                 <text y="-20" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">清水寺・湯豆腐</text>
               </g>
 
-              <!-- 地標節點 5: 鴨川夕陽 -->
               <g class="anim-pin d5" transform="translate(146,54)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">🌅</text>
@@ -1331,6 +1294,7 @@
               <span class="ct-time-pill">06:40 – 08:15 · 計程車直達</span>
               <div class="ct-title">伏見稻荷大社（清晨平地參道）</div>
               <div class="ct-desc">避開團客走平地參道，不安排爬山行程。</div>
+              <div class="price-tag">💰 免費參拜（計程車約 ¥1,600／約 NT$330）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Fushimi+Inari+Taisha" target="_blank">📍 伏見稻荷地圖</a>
               </div>
@@ -1342,6 +1306,7 @@
               <span class="ct-time-pill">08:45 – 11:00 · 換裝跟拍</span>
               <div class="ct-title">京都和服 麗（清水店）換裝與跟拍</div>
               <div class="ct-desc">依需求換裝與安排攝影紀錄春日家族合照。</div>
+              <div class="price-tag">💰 體驗＋攝影預估 ¥32,000 – ¥45,000（約 NT$6,560 – NT$9,225）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kimono+Rental+REI+Kiyomizu" target="_blank">📍 京都和服麗 清水店</a>
               </div>
@@ -1353,6 +1318,7 @@
               <span class="ct-time-pill">11:00 – 13:45 · 賞櫻午餐</span>
               <div class="ct-title">清水寺周邊散策 & 湯豆腐午餐</div>
               <div class="ct-desc">走較平緩坡道賞櫻，隨後於 Okutan Kiyomizu 用餐。</div>
+              <div class="price-tag">💰 門票 ¥1,500（約 NT$310）＋ 湯豆腐午餐 ¥8,000（約 NT$1,640）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJU7jlIdAIAWAR6rlZS3_YitI?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 Okutan Kiyomizu 地圖</a>
               </div>
@@ -1364,14 +1330,16 @@
               <span class="ct-time-pill">14:00 – 15:45 · 舒適補眠</span>
               <div class="ct-title">計程車直回民宿午休</div>
               <div class="ct-desc">搭車返回民宿休息充電。</div>
+              <div class="price-tag">💰 本日計程車總計約 ¥5,400（約 NT$1,110）</div>
             </div>
           </div>
           <div class="ct-row">
             <div class="ct-icon-circle">🌅</div>
             <div class="ct-content">
-              <span class="ct-time-pill">16:00 – 17:45 · 河畔夕陽</span>
-              <div class="ct-title">地鐵至四條漫步 & 鴨川草地</div>
-              <div class="ct-desc">鴨川河畔散步看夕陽，寶寶在草地活動。</div>
+              <span class="ct-time-pill">16:00 – 19:00 · 河畔夕陽＆晚餐</span>
+              <div class="ct-title">地鐵至四條漫步 & 鴨川草地・晚餐</div>
+              <div class="ct-desc">鴨川河畔散步看夕陽，寶寶在草地活動，晚間於 mumokuteki cafe 用餐。</div>
+              <div class="price-tag">💰 地鐵約 ¥1,320（約 NT$270）＋ 晚餐 ¥7,000（約 NT$1,435）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kamogawa+River+Shijo+Kyoto" target="_blank">📍 鴨川四條大橋</a>
               </div>
@@ -1379,7 +1347,10 @@
           </div>
         </div>
         <div class="outfit-box"><strong>👘 穿搭提醒：</strong>女士若穿和服建議備「深V領或前後大圓領」發熱衣與保暖二趾襪；寶寶可備純棉日式連身袴。傍晚鴨川需加薄外套。</div>
-        <div class="cost-box"><span>計程車 ¥5,400 + 清水寺 ¥1,500 + 體驗/攝影 ¥45,000 + 午晚餐 ¥15,000</span><span class="cost-total">約 ¥54,000 – ¥68,000</span></div>
+        <div class="cost-box">
+          <div class="cost-detail">計程車/地鐵 ¥5,400（NT$1,110）+ 清水寺 ¥1,500（NT$310）+ 體驗/攝影 ¥32,000–¥45,000（NT$6,560–NT$9,225）+ 午晚餐 ¥15,000（NT$3,075）</div>
+          <div class="cost-total">本日合計：約 ¥54,000 – ¥68,000（約 NT$11,070 – NT$13,940）</div>
+        </div>
       </div>
     </div>
 
@@ -1394,7 +1365,6 @@
         <div class="day-acc-arrow">⌄</div>
       </div>
       <div class="day-acc-body">
-        <!-- Day 4 手繪動態路線插畫卡 -->
         <div class="route-map-card">
           <div class="route-map-header">
             <span class="route-map-badge">🗺️ Day 4 動線插畫（點擊重播動畫）</span>
@@ -1402,46 +1372,39 @@
           </div>
           <div class="route-svg-frame">
             <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
-              <!-- 背景東山・大文字山 -->
               <rect width="360" height="220" fill="#F7EFE4"/>
               <polygon points="150,74 235,14 320,74" fill="#CBD6C2"/>
               <polygon points="235,14 223,25 247,25" fill="#FFFFFF"/>
               <polygon points="260,74 325,26 390,74" fill="#BFCDB5"/>
               <text x="346" y="64" text-anchor="end" font-size="9.5" fill="#7D8876" font-weight="700">銀閣寺・大文字山 ↑東北</text>
 
-              <!-- 琵琶湖疏水水道 -->
               <path d="M210,74 Q238,105 268,136" fill="none" stroke="#9ED1EB" stroke-width="6" stroke-linecap="round"/>
               <text x="180" y="210" text-anchor="middle" font-size="9" fill="#7D726D" font-weight="700">京都市南區 ⇄ 左京區哲學之道（插畫示意，非比例）</text>
 
-              <!-- 路線 1: 西九条民宿 <-> 哲學之道 (計程車來回粉紅線) -->
               <path class="anim-route-line" d="M84,158 C95,95 142,64 214,68" fill="none" stroke="#DF6C88" stroke-width="4" stroke-linecap="round"/>
               <g transform="translate(132,88)">
                 <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
               </g>
 
-              <!-- 路線 2: 哲學之道精華段 -> 日式茶屋 (步行賞櫻綠線) -->
               <path class="anim-route-line" d="M214,68 Q255,82 268,118" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(250,86)">
                 <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10">👣</text>
               </g>
 
-              <!-- 路線 3: 茶屋 -> 回民宿午休 (計程車粉紅線) -->
               <path class="anim-route-line" d="M268,118 Q182,135 84,158" fill="none" stroke="#DF6C88" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(182,135)">
                 <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
               </g>
 
-              <!-- 路線 4: 西九条民宿 <-> 京都車站 Porta (計程車/步行) -->
               <path class="anim-route-line" d="M84,158 Q138,180 192,174" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(138,173)">
                 <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10">👣</text>
               </g>
 
-              <!-- 地標節點 1: 西九条民宿 -->
               <g class="anim-pin d1" transform="translate(84,158)">
                 <circle r="17" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.8"/>
                 <text y="5.5" text-anchor="middle" font-size="16">🏡</text>
@@ -1449,21 +1412,18 @@
                 <text y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B322E">西九条民宿</text>
               </g>
 
-              <!-- 地標節點 2: 哲學之道精華段 -->
               <g class="anim-pin d2" transform="translate(214,68)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">🌸</text>
                 <text y="-20" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">哲學之道・銀閣寺</text>
               </g>
 
-              <!-- 地標節點 3: 水道旁茶屋 -->
               <g class="anim-pin d3" transform="translate(268,118)">
                 <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="14">🍵</text>
                 <text x="18" y="4" font-size="10" font-weight="700" fill="#3B322E">水道旁茶屋</text>
               </g>
 
-              <!-- 地標節點 4: 京都車站 Porta -->
               <g class="anim-pin d4" transform="translate(192,174)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">🛍️</text>
@@ -1484,6 +1444,7 @@
               <span class="ct-time-pill">09:30 – 10:00 · 計程車直達</span>
               <div class="ct-title">計程車直達哲學之道</div>
               <div class="ct-desc">直接搭車前往，減少公車轉乘與排隊。</div>
+              <div class="price-tag">💰 去程計程車約 ¥2,500（約 NT$515）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Philosopher's+Walk+Kyoto" target="_blank">📍 哲學之道地圖</a>
               </div>
@@ -1495,6 +1456,7 @@
               <span class="ct-time-pill">10:00 – 11:30 · 精華短版</span>
               <div class="ct-title">哲學之道精華段 & 銀閣寺平緩區</div>
               <div class="ct-desc">只走「銀閣寺橋 → 法然院橋」精華段，不走全程保留體力。</div>
+              <div class="price-tag">💰 銀閣寺參拜券 ¥1,500（約 NT$310）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Ginkakuji+Temple+Kyoto" target="_blank">📍 銀閣寺地圖</a>
               </div>
@@ -1503,9 +1465,10 @@
           <div class="ct-row">
             <div class="ct-icon-circle">🍵</div>
             <div class="ct-content">
-              <span class="ct-time-pill">11:30 – 12:30 · 茶屋歇腳</span>
-              <div class="ct-title">水道旁日式茶屋休息</div>
-              <div class="ct-desc">品嚐抹茶與和菓子，稍作休息。</div>
+              <span class="ct-time-pill">11:30 – 13:30 · 茶屋＆午餐</span>
+              <div class="ct-title">水道旁日式茶屋休息＆周邊午餐</div>
+              <div class="ct-desc">品嚐抹茶與和菓子，並於銀閣寺周邊享用午餐。</div>
+              <div class="price-tag">💰 茶屋 ¥3,000（約 NT$615）＋ 午餐 ¥5,500（約 NT$1,130）</div>
             </div>
           </div>
           <div class="ct-row nap">
@@ -1514,6 +1477,7 @@
               <span class="ct-time-pill">13:45 – 15:30 · 午後休息</span>
               <div class="ct-title">計程車回宿午休</div>
               <div class="ct-desc">回民宿休息調整體力。</div>
+              <div class="price-tag">💰 回程計程車約 ¥2,500（約 NT$515）</div>
             </div>
           </div>
           <div class="ct-row">
@@ -1522,6 +1486,7 @@
               <span class="ct-time-pill">16:00 – 19:30 · 採買晚餐</span>
               <div class="ct-title">京都車站 / 京都Porta 採買與晚餐</div>
               <div class="ct-desc">室內移動方便，採買伴手禮與用餐。</div>
+              <div class="price-tag">💰 晚餐預估 ¥7,000（約 NT$1,435）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF7FjtZsIAWAR28TtXaaV868?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 京都Porta 地下街</a>
               </div>
@@ -1529,7 +1494,10 @@
           </div>
         </div>
         <div class="outfit-box"><strong>👟 穿搭與防蚊：</strong>水邊微風建議穿防風輕薄夾克與防滑休閒鞋；草木較多處隨身備防蚊貼片。</div>
-        <div class="cost-box"><span>計程車 ¥5,000 + 銀閣寺 ¥1,500 + 茶屋 ¥3,000 + 午晚餐 ¥12,500</span><span class="cost-total">約 ¥19,800 – ¥22,000</span></div>
+        <div class="cost-box">
+          <div class="cost-detail">計程車 ¥5,000（NT$1,025）+ 銀閣寺 ¥1,500（NT$310）+ 茶屋 ¥3,000（NT$615）+ 午晚餐 ¥12,500（NT$2,565）</div>
+          <div class="cost-total">本日合計：約 ¥19,800 – ¥22,000（約 NT$4,060 – NT$4,510）</div>
+        </div>
       </div>
     </div>
 
@@ -1544,7 +1512,6 @@
         <div class="day-acc-arrow">⌄</div>
       </div>
       <div class="day-acc-body">
-        <!-- Day 5 手繪動態路線插畫卡 -->
         <div class="route-map-card">
           <div class="route-map-header">
             <span class="route-map-badge">🗺️ Day 5 動線插畫（點擊重播動畫）</span>
@@ -1552,7 +1519,6 @@
           </div>
           <div class="route-svg-frame">
             <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
-              <!-- 背景群山 -->
               <rect width="360" height="220" fill="#F7EFE4"/>
               <polygon points="10,72 78,20 146,72" fill="#CBD6C2"/>
               <polygon points="78,20 67,30 89,30" fill="#FFFFFF"/>
@@ -1560,69 +1526,59 @@
               <polygon points="238,16 226,27 250,27" fill="#FFFFFF"/>
               <text x="14" y="64" font-size="9.5" fill="#7D8876" font-weight="700">京都南區 → 關西空港 ↑北</text>
 
-              <!-- 底部大阪灣水域 -->
               <path d="M0,175 Q90,165 180,175 T360,172 L360,220 L0,220 Z" fill="#9ED1EB"/>
               <path class="svg-wave" d="M40,194 Q48,190 56,194 T72,194" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
               <path class="svg-wave" d="M180,192 Q188,188 196,192 T212,192" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
               <text x="180" y="211" text-anchor="middle" font-size="9" fill="#467C99" font-weight="700">大阪灣・關西國際機場 KIX（插畫示意，非比例）</text>
 
-              <!-- 路線 1: 西九条民宿退房 -> 京都車站八條口 (計程車粉紅線) -->
               <path class="anim-route-line" d="M82,118 Q134,88 186,74" fill="none" stroke="#DF6C88" stroke-width="4" stroke-linecap="round"/>
               <g transform="translate(132,92)">
                 <circle r="10.5" fill="#FFFFFF" stroke="#DF6C88" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10.5">🚕</text>
               </g>
 
-              <!-- 路線 2: 京都車站 <-> 梅小路公園 (步行/公車綠線) -->
               <path class="anim-route-line" d="M186,74 Q146,42 104,56" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(146,54)">
                 <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10">👣</text>
               </g>
 
-              <!-- 路線 3: 京都車站 <-> JR京都伊勢丹 (步行綠線) -->
               <path class="anim-route-line" d="M186,74 Q236,64 268,86" fill="none" stroke="#78B856" stroke-width="3.8" stroke-linecap="round"/>
               <g transform="translate(228,74)">
                 <circle r="10" fill="#FFFFFF" stroke="#78B856" stroke-width="1.5"/>
                 <text y="3.5" text-anchor="middle" font-size="10">👣</text>
               </g>
 
-              <!-- 路線 4: 京都車站八條口 -> 關西機場 (利木津巴士藍線) -->
               <path class="anim-route-line" d="M186,74 C215,118 258,150 296,174" fill="none" stroke="#5EA9D6" stroke-width="4" stroke-linecap="round"/>
               <g transform="translate(242,130)">
                 <circle r="11" fill="#FFFFFF" stroke="#5EA9D6" stroke-width="1.5"/>
                 <text y="4" text-anchor="middle" font-size="11">🚌</text>
               </g>
 
-              <!-- 地標節點 1: 西九条民宿退房 -->
               <g class="anim-pin d1" transform="translate(82,118)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">🏡</text>
                 <text y="28" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B322E">民宿退房</text>
               </g>
 
-              <!-- 地標節點 2: 京都車站寄放行李 -->
               <g class="anim-pin d2" transform="translate(186,74)">
                 <circle r="17" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.8"/>
                 <text y="5.5" text-anchor="middle" font-size="15">🧳</text>
                 <text y="-21" text-anchor="middle" font-size="10" font-weight="700" fill="#3B322E">京都車站寄行李</text>
               </g>
 
-              <!-- 地標節點 3: 梅小路公園 -->
               <g class="anim-pin d3" transform="translate(104,56)">
                 <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="14">🌳</text>
                 <text x="-18" y="4" text-anchor="end" font-size="10" font-weight="700" fill="#3B322E">梅小路公園</text>
               </g>
 
-              <!-- 地標節點 4: JR京都伊勢丹 -->
               <g class="anim-pin d4" transform="translate(268,86)">
                 <circle r="15" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="14">🎁</text>
                 <text x="18" y="4" font-size="10" font-weight="700" fill="#3B322E">京都伊勢丹</text>
               </g>
 
-              <!-- 地標節點 5: 關西機場搭機 -->
               <g class="anim-pin d5" transform="translate(296,174)">
                 <circle r="16" fill="#FFFFFF" stroke="#C85A32" stroke-width="2.5"/>
                 <text y="5" text-anchor="middle" font-size="15">✈️</text>
@@ -1645,6 +1601,7 @@
               <span class="ct-time-pill">08:30 – 09:30 · 寄放行李</span>
               <div class="ct-title">退房並於京都車站八條口寄放行李</div>
               <div class="ct-desc">寄放行李後輕裝移動。</div>
+              <div class="price-tag">💰 計程車 ¥2,200（約 NT$450）＋ 行李寄放 ¥2,400（約 NT$490）</div>
             </div>
           </div>
           <div class="ct-row">
@@ -1653,6 +1610,7 @@
               <span class="ct-time-pill">09:45 – 11:30 · 公園活動</span>
               <div class="ct-title">梅小路公園大草坪</div>
               <div class="ct-desc">讓寶寶在草坪活動、長輩休息。</div>
+              <div class="price-tag">💰 公園草坪免費（JR／公車移動約 ¥600／約 NT$125）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Umekoji+Park+Kyoto" target="_blank">📍 梅小路公園地圖</a>
               </div>
@@ -1661,9 +1619,10 @@
           <div class="ct-row">
             <div class="ct-icon-circle">🎁</div>
             <div class="ct-content">
-              <span class="ct-time-pill">13:15 – 15:30 · 伴手禮</span>
-              <div class="ct-title">JR 京都伊勢丹百貨採買</div>
-              <div class="ct-desc">補齊伴手禮並利用育嬰室換尿布、換穿睡衣。</div>
+              <span class="ct-time-pill">12:00 – 15:30 · 午餐＆伴手禮</span>
+              <div class="ct-title">京都Porta 午餐 & JR 京都伊勢丹採買</div>
+              <div class="ct-desc">用餐後補齊伴手禮並利用育嬰室換尿布、換穿睡衣。</div>
+              <div class="price-tag">💰 午餐預估 ¥4,500（約 NT$920）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=JR+Kyoto+Isetan" target="_blank">📍 JR 京都伊勢丹</a>
               </div>
@@ -1675,6 +1634,7 @@
               <span class="ct-time-pill">16:00 – 17:35 · 利木津巴士</span>
               <div class="ct-title">利木津巴士直達關西機場</div>
               <div class="ct-desc">領取行李後直接搭巴士前往關西機場。</div>
+              <div class="price-tag">💰 巴士車資 ¥8,400（約 NT$1,720）</div>
               <div class="action-links">
                 <a class="ext-link" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">🚌 利木津巴士時刻表</a>
               </div>
@@ -1686,11 +1646,15 @@
               <span class="ct-time-pill">17:40 – 20:35 · BR147</span>
               <div class="ct-title">退稅報到 → 搭乘 BR147 回高雄</div>
               <div class="ct-desc">建議 17:35–18:05 抵達關西機場；20:35 起飛，預計 22:55 抵達高雄。</div>
+              <div class="price-tag">💰 機場晚餐預估 ¥4,500（約 NT$920）</div>
             </div>
           </div>
         </div>
         <div class="outfit-box"><strong>✈️ 搭機提醒：</strong>大人穿寬鬆舒適長褲；寶寶進機場前換穿柔軟純棉睡衣，備空保溫杯過安檢後裝溫水泡奶。</div>
-        <div class="cost-box"><span>計程車 ¥2,200 + 巴士 ¥8,400 + 行李寄放 ¥2,400 + 午晚餐 ¥9,000（不含伴手禮）</span><span class="cost-total">約 ¥22,000</span></div>
+        <div class="cost-box">
+          <div class="cost-detail">計程車 ¥2,200（NT$450）+ 巴士 ¥8,400（NT$1,720）+ 行李寄放 ¥2,400（NT$490）+ 午晚餐 ¥9,000（NT$1,845）</div>
+          <div class="cost-total">本日合計：約 ¥22,000（約 NT$4,510，不含伴手禮）</div>
+        </div>
       </div>
     </div>
   </main>
@@ -1870,11 +1834,12 @@
 
     <h2 class="section-heading">💰 全程預算總覽（3大1小）</h2>
     <div class="info-card">
-      <div class="budget-row"><span>🚕 交通接駁</span><span><strong>¥28,000 – ¥30,000</strong></span></div>
-      <div class="budget-row"><span>👘 門票與體驗</span><span><strong>¥32,000 – ¥36,000</strong></span></div>
-      <div class="budget-row"><span>🍲 餐飲與超市</span><span><strong>¥65,000 – ¥75,000</strong></span></div>
-      <div class="budget-row"><span>🧳 雜支與行李寄放</span><span><strong>¥2,500</strong></span></div>
-      <div class="budget-row total"><span>全程預估總計（約台幣 2.7～3 萬元）</span><span>¥127,500 – ¥143,500</span></div>
+      <div class="budget-row"><span>🚕 交通接駁（巴士/JR/計程車）</span><span><strong>¥28,000 – ¥30,000</strong><br><small style="color:var(--text-muted);">約 NT$5,740 – NT$6,150</small></span></div>
+      <div class="budget-row"><span>👘 門票與和服攝影體驗</span><span><strong>¥38,000 – ¥51,000</strong><br><small style="color:var(--text-muted);">約 NT$7,790 – NT$10,455</small></span></div>
+      <div class="budget-row"><span>🍲 餐飲外食與超市自煮</span><span><strong>¥53,000 – ¥60,000</strong><br><small style="color:var(--text-muted);">約 NT$10,865 – NT$12,300</small></span></div>
+      <div class="budget-row"><span>🧳 雜支與車站行李寄放</span><span><strong>¥2,400 – ¥3,000</strong><br><small style="color:var(--text-muted);">約 NT$490 – NT$615</small></span></div>
+      <div class="budget-row total"><span>全程預估總計（當地開銷）</span><span>¥121,400 – ¥144,000<br><small>約 NT$24,890 – NT$29,520</small></span></div>
+      <div class="rate-note">※ 匯率依 1 JPY ≈ 0.205 TWD 試算（不含機票、住宿與個人精品伴手禮）</div>
     </div>
   </main>
 
@@ -2002,7 +1967,6 @@
     if (card) card.classList.toggle('open');
   }
 
-  /* 重播當日地圖小圖示彈跳動畫 */
   function replayMapAnim(btnEl) {
     var card = btnEl.closest('.route-map-card');
     if (!card) return;
