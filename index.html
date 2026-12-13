@@ -19,6 +19,9 @@
       --gold-light: #FAF3E8;
       --taxi-blue: #2B5B84;
       --taxi-light: #EBF3FA;
+      --notice-amber: #8C5A2B;
+      --notice-bg: #26201A;
+      --notice-light: #FDF5EB;
       --text-dark: #2F2A28;
       --text-muted: #6E6560;
       --border-soft: #EDE5DE;
@@ -71,12 +74,19 @@
       border: 1px solid var(--sakura-border);
     }
 
+    .top-action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
     .taxi-card-btn {
       background: var(--taxi-blue);
       color: #FFFFFF;
       border: none;
       border-radius: 20px;
-      padding: 6px 14px;
+      padding: 6px 13px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -84,6 +94,21 @@
       align-items: center;
       gap: 5px;
       box-shadow: 0 3px 10px rgba(43, 91, 132, 0.25);
+    }
+
+    .notice-card-btn {
+      background: var(--notice-amber);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(140, 90, 43, 0.25);
     }
 
     .hero-title {
@@ -106,37 +131,41 @@
       border: 1px solid var(--border-soft);
     }
 
-    .taxi-fullscreen-overlay {
+    /* 全螢幕覆蓋層共用樣式 */
+    .fullscreen-overlay {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #182938;
       color: #FFFFFF;
       padding: 20px 18px 28px;
       overflow-y: auto;
     }
 
-    .taxi-fullscreen-overlay.open {
+    .fullscreen-overlay.open {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .taxi-overlay-inner {
+    .taxi-overlay-bg { background: #182938; }
+    .notice-overlay-bg { background: var(--notice-bg); }
+
+    .overlay-inner {
       max-width: 520px;
       width: 100%;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       flex: 1;
     }
 
-    .taxi-overlay-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .taxi-overlay-tag { font-size: 13px; font-weight: 700; color: #A9D3F7; }
+    .overlay-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .overlay-tag { font-size: 13px; font-weight: 700; color: #A9D3F7; }
+    .notice-overlay-bg .overlay-tag { color: #F7D39C; }
 
-    .taxi-close-top-btn {
+    .overlay-close-top {
       background: rgba(255, 255, 255, 0.16);
       color: #FFFFFF;
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -147,7 +176,7 @@
       cursor: pointer;
     }
 
-    .taxi-select {
+    .overlay-select {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
@@ -186,7 +215,43 @@
       line-height: 1.45;
     }
 
-    .taxi-close-bottom-btn {
+    .notice-board-full {
+      background: #FFFFFF;
+      color: var(--text-dark);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .notice-board-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--notice-amber);
+      border-bottom: 1px solid #EFE4D6;
+      padding-bottom: 8px;
+    }
+
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .notice-list li {
+      background: var(--notice-light);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border-left: 4px solid var(--notice-amber);
+    }
+
+    .overlay-close-bottom {
       width: 100%;
       max-width: 520px;
       margin: 14px auto 0;
@@ -199,6 +264,8 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    .notice-overlay-bg .overlay-close-bottom { color: var(--notice-amber); }
 
     .tab-section { display: none; padding: 14px 16px 24px; }
     .tab-section.active { display: block; }
@@ -314,6 +381,16 @@
     .tl-item.nap-break .tl-time { color: var(--matcha-accent); }
     .tl-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
     .tl-desc { font-size: 13px; color: var(--text-muted); }
+
+    .mini-tip {
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--text-dark);
+      background: #FAF7F4;
+      border-left: 3px solid var(--sakura-primary);
+      padding: 6px 10px;
+      border-radius: 0 8px 8px 0;
+    }
 
     .action-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
 
@@ -443,7 +520,7 @@
     .flight-port .time { font-size: 20px; font-weight: 700; }
     .flight-port .city { font-size: 12px; color: var(--text-muted); }
     .flight-arrow { font-size: 12px; color: var(--sakura-primary); font-weight: 700; }
-    .flight-note { font-size: 12px; color: var(--text-muted); background: var(--bg-cream); padding: 7px 10px; border-radius: 8px; }
+    .flight-note { font-size: 12px; color: var(--text-muted); background: var(--bg-cream); padding: 8px 10px; border-radius: 8px; }
 
     .checklist-ul { list-style: none; font-size: 13px; }
     .checklist-ul li { padding: 7px 0; border-bottom: 1px dashed var(--border-soft); }
@@ -502,10 +579,15 @@
   <header class="hero-passport">
     <div class="passport-top-bar">
       <div class="passport-badge">🌸 TRIP PASSPORT · KYOTO SPRING 2027</div>
-      <button type="button" class="taxi-card-btn" onclick="openTaxiOverlay()">🚕 司機日文大字卡</button>
     </div>
     <h1 class="hero-title">2027 京都春日家族輕旅行</h1>
     <p class="hero-subtitle">5天4夜行程與美食手冊｜1–2 天視情況民宿自煮</p>
+
+    <div class="top-action-group">
+      <button type="button" class="taxi-card-btn" onclick="openOverlay('taxi-overlay')">🚕 司機日文大字卡</button>
+      <button type="button" class="notice-card-btn" onclick="openOverlay('notice-overlay')">⚠️ 搭乘注意事項</button>
+    </div>
+
     <div class="hero-meta-row">
       <span class="meta-pill">📅 2027.04.06（二）— 04.10（六）</span>
       <span class="meta-pill">✈️ 高雄 ⇄ 關西</span>
@@ -513,13 +595,14 @@
     </div>
   </header>
 
-  <section id="taxi-overlay" class="taxi-fullscreen-overlay">
-    <div class="taxi-overlay-inner">
-      <div class="taxi-overlay-header">
-        <span class="taxi-overlay-tag">🚕 TAXI SHOWCARD · 給司機看</span>
-        <button type="button" class="taxi-close-top-btn" onclick="closeTaxiOverlay()">✕ 關閉</button>
+  <!-- 全螢幕小卡 1：司機日文大字卡 -->
+  <section id="taxi-overlay" class="fullscreen-overlay taxi-overlay-bg">
+    <div class="overlay-inner">
+      <div class="overlay-header">
+        <span class="overlay-tag">🚕 TAXI SHOWCARD · 給司機看</span>
+        <button type="button" class="overlay-close-top" onclick="closeOverlay('taxi-overlay')">✕ 關閉</button>
       </div>
-      <select id="taxi-spot-select" class="taxi-select" onchange="updateTaxiBoard()">
+      <select id="taxi-spot-select" class="overlay-select" onchange="updateTaxiBoard()">
         <option value="home">🏠 西九条唐橋町民宿（回民宿午休／入住）</option>
         <option value="inari">⛩️ 伏見稻荷大社（Day 3 清晨參道）</option>
         <option value="rei">👘 京都和服 麗 清水店（Day 3 換裝）</option>
@@ -533,7 +616,31 @@
         <div id="taxi-jp-addr" class="taxi-jp-addr">〒601-8423 京都府京都市南区西九条唐橋町40-6</div>
       </div>
     </div>
-    <button type="button" class="taxi-close-bottom-btn" onclick="closeTaxiOverlay()">返回行程手冊</button>
+    <button type="button" class="overlay-close-bottom" onclick="closeOverlay('taxi-overlay')">返回行程手冊</button>
+  </section>
+
+  <!-- 全螢幕小卡 2：搭乘注意事項 -->
+  <section id="notice-overlay" class="fullscreen-overlay notice-overlay-bg">
+    <div class="overlay-inner">
+      <div class="overlay-header">
+        <span class="overlay-tag">⚠️ TRAVEL NOTICE · 搭乘注意事項</span>
+        <button type="button" class="overlay-close-top" onclick="closeOverlay('notice-overlay')">✕ 關閉</button>
+      </div>
+      <select id="notice-topic-select" class="overlay-select" onchange="updateNoticeBoard()">
+        <option value="airport">✈️ 機場抵達時間與航廈提醒</option>
+        <option value="bus">🚌 利木津巴士購票與搭乘注意事項</option>
+        <option value="taxi">🚕 計程車與推車搭乘提醒</option>
+      </select>
+      <div class="notice-board-full">
+        <div id="notice-board-title" class="notice-board-title">✈️ 機場抵達時間與航廈提醒</div>
+        <ul id="notice-board-list" class="notice-list">
+          <li><strong>去程（BR182 07:05 高雄 → 11:10 關西）：</strong>建議 <strong>04:05 – 04:35</strong> 抵達高雄國際機場國際航廈（起飛前約 2.5～3 小時），預留報到與育嬰室時間。</li>
+          <li><strong>回程（BR147 20:35 關西 → 22:55 高雄）：</strong>建議 <strong>17:35 – 18:05</strong> 抵達關西機場（起飛前約 2.5～3 小時），預留退稅、報到與晚餐時間。</li>
+          <li><strong>實際櫃檯時間：</strong>報到開始與關櫃時間依長榮航空當日公告為準，隨身可備空保溫杯過安檢後裝溫水泡奶。</li>
+        </ul>
+      </div>
+    </div>
+    <button type="button" class="overlay-close-bottom" onclick="closeOverlay('notice-overlay')">返回行程手冊</button>
   </section>
 
   <main id="tab-itinerary" class="tab-section active">
@@ -553,16 +660,18 @@
       <div class="timeline">
         <div class="tl-item">
           <div class="tl-time"><span>07:05 – 11:10</span><span>✈️ 長榮 BR182</span></div>
-          <div class="tl-title">高雄飛往關西機場</div>
+          <div class="tl-title">高雄國際機場國際航廈 → 關西機場</div>
           <div class="tl-desc">起飛喝奶降耳壓；下機後直奔育嬰室餵寶寶粥與換裝。</div>
+          <div class="mini-tip">建議 <strong>04:05 – 04:35</strong> 抵達高雄國際機場國際航廈（起飛前約 2.5～3 小時）。</div>
         </div>
         <div class="tl-item">
           <div class="tl-time"><span>12:40 – 14:15</span><span>🚌 利木津巴士</span></div>
           <div class="tl-title">直達京都車站 → 計程車入住</div>
-          <div class="tl-desc">推車免收折直接上巴士行李艙，抵站後轉乘計程車直達西九条唐橋町民宿入住。</div>
+          <div class="tl-desc">推車放車底行李艙，抵站後轉乘計程車直達西九条唐橋町民宿入住。</div>
+          <div class="mini-tip">購票可至機場利木津巴士售票機／櫃檯辦理（依官方乘車說明為準）；高速公路可能受路況影響，請預留緩衝。</div>
           <div class="action-links">
             <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF7FjtZsIAWAR28TtXaaV868?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 京都車站周邊地圖</a>
-            <a class="ext-link" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">🚌 利木津巴士時刻表</a>
+            <a class="ext-link" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">🚌 利木津巴士時刻與購票說明</a>
           </div>
         </div>
         <div class="tl-item">
@@ -773,9 +882,10 @@
           </div>
         </div>
         <div class="tl-item">
-          <div class="tl-time"><span>16:00 – 17:35</span><span>🚌 直達機場</span></div>
+          <div class="tl-time"><span>16:00 – 17:35</span><span>🚌 利木津巴士</span></div>
           <div class="tl-title">利木津巴士直達關西機場</div>
           <div class="tl-desc">領取行李後直接搭巴士前往關西機場。</div>
+          <div class="mini-tip">車底行李艙放置與取件請留意司機／站務指引，並預留高速公路路況時間。</div>
           <div class="action-links">
             <a class="ext-link" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">🚌 利木津巴士時刻表</a>
           </div>
@@ -784,6 +894,7 @@
           <div class="tl-time"><span>17:40 – 20:35</span><span>✈️ 返抵高雄</span></div>
           <div class="tl-title">退稅報到 → 搭乘 BR147 回高雄</div>
           <div class="tl-desc">20:35 起飛，預計 22:55 抵達高雄。</div>
+          <div class="mini-tip">建議 <strong>17:35 – 18:05</strong> 抵達關西機場（起飛前約 2.5～3 小時），預留退稅、報到與晚餐時間。</div>
         </div>
       </div>
       <div class="outfit-box">
@@ -918,7 +1029,7 @@
     <div class="link-grid">
       <a class="hub-btn" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">
         <span class="hb-title">🚌 關西機場利木津巴士</span>
-        <span class="hb-sub">京都車站路線時刻表</span>
+        <span class="hb-sub">京都車站路線時刻與購票說明</span>
       </a>
       <a class="hub-btn" href="https://www.sagano-kanko.co.jp/sc/train-info/" target="_blank">
         <span class="hb-title">🚂 嵯峨野觀光小火車</span>
@@ -938,11 +1049,11 @@
     <div class="flight-card">
       <div class="flight-header"><span>去程｜2027/04/06（二）</span><span>BR 182</span></div>
       <div class="flight-route">
-        <div class="flight-port"><div class="time">07:05</div><div class="city">高雄 (KHH)</div></div>
+        <div class="flight-port"><div class="time">07:05</div><div class="city">高雄國際航廈 (KHH)</div></div>
         <div class="flight-arrow">──── ✈️ ────</div>
         <div class="flight-port"><div class="time">11:10</div><div class="city">關西機場 (KIX)</div></div>
       </div>
-      <div class="flight-note">起飛喝奶降耳壓，落地後先去育嬰室餵粥與換裝。</div>
+      <div class="flight-note">建議 04:05 – 04:35 抵達高雄國際機場國際航廈；起飛喝奶降耳壓，落地後先去育嬰室餵粥與換裝。</div>
     </div>
 
     <div class="flight-card">
@@ -950,9 +1061,9 @@
       <div class="flight-route">
         <div class="flight-port"><div class="time">20:35</div><div class="city">關西機場 (KIX)</div></div>
         <div class="flight-arrow">──── ✈️ ────</div>
-        <div class="flight-port"><div class="time">22:55</div><div class="city">高雄 (KHH)</div></div>
+        <div class="flight-port"><div class="time">22:55</div><div class="city">高雄國際航廈 (KHH)</div></div>
       </div>
-      <div class="flight-note">登機前幫寶寶換穿柔軟純棉睡衣，方便機上休息。</div>
+      <div class="flight-note">建議 17:35 – 18:05 抵達關西機場；登機前幫寶寶換穿柔軟純棉睡衣，方便機上休息。</div>
     </div>
 
     <h2 class="section-heading">🏡 住宿基地：西九条唐橋町民宿</h2>
@@ -1011,13 +1122,39 @@
     aeon: { sub: '運転手さんへ（請載我們到 AEON MALL KYOTO）', main: 'イオンモール京都（AEON）', addr: '〒601-8417 京都府京都市南区西九条鳥居口町1' }
   };
 
-  function openTaxiOverlay() {
-    var el = document.getElementById('taxi-overlay');
+  var noticeData = {
+    airport: {
+      title: '✈️ 機場抵達時間與航廈提醒',
+      items: [
+        '<strong>去程（BR182 07:05 高雄 → 11:10 關西）：</strong>建議 <strong>04:05 – 04:35</strong> 抵達高雄國際機場國際航廈（起飛前約 2.5～3 小時），預留報到與育嬰室時間。',
+        '<strong>回程（BR147 20:35 關西 → 22:55 高雄）：</strong>建議 <strong>17:35 – 18:05</strong> 抵達關西機場（起飛前約 2.5～3 小時），預留退稅、報到與晚餐時間。',
+        '<strong>櫃檯與安檢：</strong>實際報到開始與關櫃時間依長榮航空公告為準；可備空保溫杯過安檢後裝溫水泡奶。'
+      ]
+    },
+    bus: {
+      title: '🚌 利木津巴士購票與搭乘注意事項',
+      items: [
+        '<strong>購票方式：</strong>可至機場利木津巴士售票機或櫃檯購票，或依官方網站乘車說明辦理（實際票種與購票規則以關西機場交通官網公告為準）。',
+        '<strong>路況與時間：</strong>巴士行駛高速公路可能受塞車或路況影響延誤，往返機場或景點請預留時間緩衝。',
+        '<strong>行李與乘車規範：</strong>大型行李與推車放置車底行李艙時請留意工作人員指引；車內全程繫安全帶並遵守禁菸規定，幼兒同行規範依官方說明為準。'
+      ]
+    },
+    taxi: {
+      title: '🚕 計程車與推車搭乘提醒',
+      items: [
+        '<strong>司機大字卡：</strong>上下車或回西九条唐橋町民宿時，可直接點開「🚕 司機日文大字卡」切換目的地給司機看。',
+        '<strong>大型車與推車：</strong>3 大 1 小含推車與隨身行李時，若一般車款空間較緊，建議改叫較寬敞車款或分兩趟／事前確認後車廂空間。'
+      ]
+    }
+  };
+
+  function openOverlay(id) {
+    var el = document.getElementById(id);
     if (el) { el.classList.add('open'); document.body.style.overflow = 'hidden'; }
   }
 
-  function closeTaxiOverlay() {
-    var el = document.getElementById('taxi-overlay');
+  function closeOverlay(id) {
+    var el = document.getElementById(id);
     if (el) { el.classList.remove('open'); document.body.style.overflow = ''; }
   }
 
@@ -1028,6 +1165,18 @@
     document.getElementById('taxi-jp-sub').textContent = item.sub;
     document.getElementById('taxi-jp-main').textContent = item.main;
     document.getElementById('taxi-jp-addr').textContent = item.addr;
+  }
+
+  function updateNoticeBoard() {
+    var sel = document.getElementById('notice-topic-select');
+    var data = sel ? noticeData[sel.value] : null;
+    if (!data) return;
+    document.getElementById('notice-board-title').textContent = data.title;
+    var html = '';
+    for (var i = 0; i < data.items.length; i++) {
+      html += '<li>' + data.items[i] + '</li>';
+    }
+    document.getElementById('notice-board-list').innerHTML = html;
   }
 
   function switchTab(tabName, btnEl) {
@@ -1063,4 +1212,4 @@
 
 </body>
 </html>
-```[cite: 5, 6, 9, 11]
+```[cite: 3, 5, 6, 8, 9, 11, 14]
