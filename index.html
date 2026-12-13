@@ -612,7 +612,7 @@
       background: #FFFFFF;
       color: var(--text-main);
       border-radius: 24px;
-      padding: 20px 16px;
+      padding: 22px 18px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
       flex: 1;
       display: flex;
@@ -621,7 +621,7 @@
     }
 
     .notice-board-title {
-      font-size: 18.5px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--sage-main);
       border-bottom: 1px solid #E5EFE8;
@@ -632,36 +632,16 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      font-size: 13.5px;
-      line-height: 1.5;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.55;
     }
 
     .notice-list li {
       background: var(--sage-soft);
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 14px;
       border-left: 4px solid var(--sage-main);
-    }
-
-    .notice-ref-links {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: auto;
-      padding-top: 6px;
-    }
-
-    .notice-ref-links a {
-      display: block;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-main);
-      background: var(--milk-tea-soft);
-      border: 1px solid #E6D4BE;
-      padding: 8px 11px;
-      border-radius: 12px;
     }
 
     .overlay-close-bottom {
@@ -749,23 +729,21 @@
         <button type="button" class="overlay-close-top" onclick="closeOverlay('notice-overlay')">✕ 關閉</button>
       </div>
       <select id="notice-topic-select" class="overlay-select" onchange="updateNoticeBoard()">
-        <option value="flight">✈️ 1. 搭機與到場時間提醒</option>
-        <option value="taxrefund">🧾 2. 關西機場退稅提醒</option>
-        <option value="babypack">👶 3. 寶寶行李提醒</option>
-        <option value="bus">🚌 4. 利木津巴士與計程車提醒</option>
+        <option value="baggage">🧳 長榮航班額度與電池安檢重點</option>
+        <option value="taxfree">🧾 關西機場（1航廈）退稅新制順序</option>
+        <option value="baby">👶 寶寶（1.5歲）搭機與行李重點</option>
+        <option value="airport">✈️ 機場抵達時間與航廈提醒</option>
+        <option value="bus">🚌 利木津巴士購票與搭乘注意事項</option>
+        <option value="taxi">🚕 計程車與推車搭乘提醒</option>
       </select>
       <div class="notice-board-full">
-        <div id="notice-board-title" class="notice-board-title">✈️ 1. 搭機與到場時間提醒</div>
+        <div id="notice-board-title" class="notice-board-title">🧳 長榮航班額度與電池安檢重點</div>
         <ul id="notice-board-list" class="notice-list">
-          <li><strong>建議到場時間：</strong>去程（04/06 BR182 07:05 高雄國際航廈）建議 <strong>04:05 – 04:35</strong> 到；回程（04/10 BR147 20:35 關西）建議 <strong>17:35 – 18:05</strong> 到。</li>
-          <li><strong>行李與禁限制：</strong>託運／隨身行李額度與禁限制物品依長榮航空規定辦理，提前確認報到流程。</li>
+          <li><strong>去程 04/06 (二) BR182（07:05 高雄I航廈 → 11:10 大阪1航廈）：</strong>經濟艙 Basic，每人 <strong>1 件 × 23kg</strong>（3 位成人共 3 件）。</li>
+          <li><strong>回程 04/10 (六) BR147（20:35 大阪1航廈 → 22:55 高雄I航廈）：</strong>經濟艙 Standard，每人 <strong>2 件 × 23kg</strong>（3 位成人共 6 件）；單件上限 23kg 不可合併超重，超過 32kg 必分裝。</li>
+          <li><strong>行動電源與鋰電池：</strong><strong>嚴禁託運</strong>，須隨身或放前方座位下（勿放頭頂置物箱）；每人最多帶 <strong>2 個</strong>（160Wh 以下、須有明確標示），<strong>機上全程禁止使用及充電</strong>；藍牙耳機充電盒與內建鋰電池隨身風扇亦須隨身。</li>
+          <li><strong>隨身液體與貴重物：</strong>液體/凝膠單瓶不超過 100ml（裝入單一 1L 透明夾鏈袋）；護照、現金、筆電、相機、藥物勿放託運。</li>
         </ul>
-        <div id="notice-board-links" class="notice-ref-links">
-          <a href="https://www.evaair.com/zh-tw/fly-prepare/baggage/free-baggage/general-information/" target="_blank">🔗 長榮航空：免費行李一般資訊</a>
-          <a href="https://www.evaair.com/zh-tw/fly-prepare/baggage/special-baggage/sporting-equipment/" target="_blank">🔗 長榮航空：特殊行李資訊</a>
-          <a href="https://www.evaair.com/zh-tw/fly-prepare/baggage/additional-baggage-information/restrictions/" target="_blank">🔗 長榮航空：行李禁限制物品規定</a>
-          <a href="https://uptogo.com.tw/%E6%97%85%E9%81%8A/%E5%88%B0%E6%A9%9F%E5%A0%B4%E8%A6%81%E5%85%88%E5%81%9A%E4%BB%80%E9%BA%BC%EF%BC%9F/" target="_blank">🔗 到機場要先做什麼？行前指南</a>
-        </div>
       </div>
     </div>
     <button type="button" class="overlay-close-bottom" onclick="closeOverlay('notice-overlay')">返回行程手冊</button>
@@ -1330,51 +1308,52 @@
   };
 
   var noticeData = {
-    flight: {
-      title: '✈️ 1. 搭機與到場時間提醒',
+    baggage: {
+      title: '🧳 長榮航班額度與電池安檢重點',
       items: [
-        '<strong>建議到場時間：</strong>去程（04/06 BR182 07:05 高雄國際航廈）建議 <strong>04:05 – 04:35</strong> 到；回程（04/10 BR147 20:35 關西）建議 <strong>17:35 – 18:05</strong> 到。',
-        '<strong>行李與禁限制：</strong>託運／隨身行李額度與禁限制物品依長榮航空規定辦理，提前確認報到流程。'
-      ],
-      links: [
-        { label: '🔗 長榮航空：免費行李一般資訊', url: 'https://www.evaair.com/zh-tw/fly-prepare/baggage/free-baggage/general-information/' },
-        { label: '🔗 長榮航空：特殊行李資訊', url: 'https://www.evaair.com/zh-tw/fly-prepare/baggage/special-baggage/sporting-equipment/' },
-        { label: '🔗 長榮航空：行李禁限制物品規定', url: 'https://www.evaair.com/zh-tw/fly-prepare/baggage/additional-baggage-information/restrictions/' },
-        { label: '🔗 到機場要先做什麼？行前指南', url: 'https://uptogo.com.tw/%E6%97%85%E9%81%8A/%E5%88%B0%E6%A9%9F%E5%A0%B4%E8%A6%81%E5%85%88%E5%81%9A%E4%BB%80%E9%BA%BC%EF%BC%9F/' }
+        '<strong>去程 04/06 (二) BR182（07:05 高雄I航廈 → 11:10 大阪1航廈）：</strong>經濟艙 Basic，每人 <strong>1 件 × 23kg</strong>（3 位成人共 3 件）。',
+        '<strong>回程 04/10 (六) BR147（20:35 大阪1航廈 → 22:55 高雄I航廈）：</strong>經濟艙 Standard，每人 <strong>2 件 × 23kg</strong>（3 位成人共 6 件）；單件上限 23kg 不可合併超重，超過 32kg 必分裝。',
+        '<strong>行動電源與鋰電池：</strong><strong>嚴禁託運</strong>，須隨身或放前方座位下（勿放頭頂置物箱）；每人最多帶 <strong>2 個</strong>（160Wh 以下、須有明確標示），<strong>機上全程禁止使用及充電</strong>；藍牙耳機充電盒與內建鋰電池隨身風扇亦須隨身。',
+        '<strong>隨身液體與貴重物：</strong>液體/凝膠單瓶不超過 100ml（裝入單一 1L 透明夾鏈袋）；護照、現金、筆電、相機、藥物勿放託運。'
       ]
     },
-    taxrefund: {
-      title: '🧾 2. 關西機場退稅提醒',
+    taxfree: {
+      title: '🧾 關西機場（1航廈）退稅新制順序',
       items: [
-        '<strong>隨身與查驗：</strong>免稅商品需依規定攜帶與申報查驗，離境當天建議提早前往機場辦理相關手續。',
-        '<strong>流程確認：</strong>關西機場退稅與海關查驗動線依當日現場與官方最新規範為準。'
-      ],
-      links: [
-        { label: '🔗 關西機場退稅攻略（JP Tax Refund）', url: 'https://jptaxrefund.com/zh-hant/airport/kansai' },
-        { label: '🔗 關西機場退稅指南（JP Refund Tax）', url: 'https://jprefundtax.com/zh-tw/guides/kansai-airport-tax-refund/' },
-        { label: '🔗 關西機場海關與退稅說明（Tax Free JP）', url: 'https://taxfree.jp/zh-tw/customs/kix/' }
+        '<strong>步驟① 託運前先辦海關確認：</strong>帶護照與所有免稅品（集中放隨身或行李上層），至 <strong>1 航廈 4 樓報到大廳（B 島或 E 島前方）</strong> 海關自助機台掃護照，或於 A～H 島範圍連專用 Wi-Fi（<code>Customs_WiFi_For_TaxRefund</code> / 密碼 <code>jcustoms</code>）用 Visit Japan Web 線上確認。',
+        '<strong>步驟② 判讀畫面結果：</strong>顯示<strong>綠色 / Completed</strong> 即可去託運行李；顯示<strong>紅色 / Not Completed</strong> 須先到旁邊海關檢查區查驗。',
+        '<strong>步驟③ 出境後領款：</strong>支援機場現金退稅者，過出境審查後至 <strong>1 航廈 3 樓管制區 Cash Japan 機台/櫃台</strong>領取（已開封食用的消耗品勿刷機台，改向海關人員說明，並須將免稅品帶出日本）。'
       ]
     },
-    babypack: {
-      title: '👶 3. 寶寶行李提醒',
+    baby: {
+      title: '👶 寶寶（1.5歲）搭機與行李重點',
       items: [
-        '<strong>隨身必備：</strong>常溫粥、尿布／備用衣物、濕紙巾／泡沫給皂機、防蚊貼片，以及過安檢後裝溫水用的空保溫杯。',
-        '<strong>推車與保暖：</strong>視天氣準備推車防風雨罩與保暖毯，搭機前後方便換穿舒適衣物。'
-      ],
-      links: [
-        { label: '🔗 寶寶出國行李打包清單', url: 'https://www.gbding.com/blog/posts/baby-travel-packing-list' },
-        { label: '🔗 嬰兒出國行李清單整理', url: 'https://retrievertrip.com/%E5%AC%B0%E5%85%92%E5%87%BA%E5%9C%8B%E8%A1%8C%E6%9D%8E%E6%B8%85%E5%96%AE/' },
-        { label: '🔗 媽媽寶寶：帶寶寶出國行李準備', url: 'https://www.mombaby.com.tw/articles/9933890' }
+        '<strong>證件與推車：</strong>寶寶須持<strong>獨立護照</strong>（備紙本影本與電子檔），另帶健保卡、寶寶手冊（或疫苗紀錄備份）與保險資料；推車可推至登機門交地勤機邊託運。',
+        '<strong>隨身媽媽包：</strong>奶粉、水壺、副食品、常備藥水（退燒/腸胃/過敏藥與體溫計）可隨身，<strong>過安檢須主動取出申報</strong>；起降時喝水、喝奶或吃米餅吞嚥有助平衡耳壓。',
+        '<strong>分裝與安撫：</strong>隨身帶比預估多幾片的尿布、濕紙巾、1～2 套備用衣物與薄外套、無聲玩具（貼紙書/吸盤玩具/安撫巾）；食物剪刀放託運，寶寶衣物與尿布分散放不同行李箱。'
+      ]
+    },
+    airport: {
+      title: '✈️ 機場抵達時間與航廈提醒',
+      items: [
+        '<strong>去程（BR182 07:05 高雄 → 11:10 關西）：</strong>建議 <strong>04:05 – 04:35</strong> 抵達高雄國際機場國際航廈（起飛前約 2.5～3 小時），預留報到與育嬰室時間。',
+        '<strong>回程（BR147 20:35 關西 → 22:55 高雄）：</strong>建議 <strong>17:35 – 18:05</strong> 抵達關西機場（起飛前約 2.5～3 小時），預留退稅、報到與晚餐時間。',
+        '<strong>櫃檯與安檢：</strong>實際報到開始與關櫃時間依長榮航空公告為準；可備空保溫杯過安檢後裝溫水泡奶。'
       ]
     },
     bus: {
-      title: '🚌 4. 利木津巴士與計程車提醒',
+      title: '🚌 利木津巴士購票與搭乘注意事項',
       items: [
-        '<strong>利木津巴士：</strong>購票與乘車依官方公告為準；高速公路可能受路況影響，往返機場請預留緩衝時間。',
-        '<strong>計程車與推車：</strong>3 大 1 小含推車與隨身行李時留意車廂空間，需要時可隨時切換「司機日文大字卡」。'
-      ],
-      links: [
-        { label: '🔗 關西機場利木津巴士時刻表', url: 'https://www.kate.co.jp/tcn/timetable/detail/ky' }
+        '<strong>購票方式：</strong>可至機場利木津巴士售票機或櫃檯購票，或依官方網站乘車說明辦理（實際票種與購票規則以關西機場交通官網公告為準）。',
+        '<strong>路況與時間：</strong>巴士行駛高速公路可能受塞車或路況影響延誤，往返機場或景點請預留時間緩衝。',
+        '<strong>行李與乘車規範：</strong>大型行李與推車放置車底行李艙時請留意工作人員指引；車內全程繫安全帶並遵守禁菸規定，幼兒同行規範依官方說明為準。'
+      ]
+    },
+    taxi: {
+      title: '🚕 計程車與推車搭乘提醒',
+      items: [
+        '<strong>司機大字卡：</strong>上下車或回西九条唐橋町民宿時，可直接點開「🚕 司機日文大字卡」切換目的地給司機看。',
+        '<strong>大型車與推車：</strong>3 大 1 小含推車與隨身行李時，若一般車款空間較緊，建議改叫較寬敞車款或分兩趟／事前確認後車廂空間。'
       ]
     }
   };
@@ -1403,18 +1382,11 @@
     var data = sel ? noticeData[sel.value] : null;
     if (!data) return;
     document.getElementById('notice-board-title').textContent = data.title;
-
-    var listHtml = '';
+    var html = '';
     for (var i = 0; i < data.items.length; i++) {
-      listHtml += '<li>' + data.items[i] + '</li>';
+      html += '<li>' + data.items[i] + '</li>';
     }
-    document.getElementById('notice-board-list').innerHTML = listHtml;
-
-    var linksHtml = '';
-    for (var k = 0; k < data.links.length; k++) {
-      linksHtml += '<a href="' + data.links[k].url + '" target="_blank">' + data.links[k].label + '</a>';
-    }
-    document.getElementById('notice-board-links').innerHTML = linksHtml;
+    document.getElementById('notice-board-list').innerHTML = html;
   }
 
   function toggleAccordion(headerEl) {
