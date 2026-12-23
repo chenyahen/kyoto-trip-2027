@@ -356,6 +356,19 @@
       margin-bottom: 8px;
     }
 
+    .meal-box {
+      background: #FFF9FA;
+      border: 1px solid var(--sakura-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.55;
+    }
+
+    .meal-box strong { color: var(--sakura-deep); }
+
     .cost-box {
       background: #FFFFFF;
       border-radius: 14px;
@@ -758,7 +771,8 @@
   <main id="tab-itinerary" class="tab-section active">
     <h2 class="section-heading">🗓️ 每日行程（點擊卡片展開／收合）</h2>
 
-    <div class="day-accordion open">
+    <!-- Day 1（預設收合） -->
+    <div class="day-accordion">
       <div class="day-acc-header" onclick="toggleAccordion(this)">
         <div class="date-stamp"><span class="st-day">D1</span><span class="st-wk">TUE</span></div>
         <div class="day-acc-title-wrap">
@@ -769,7 +783,7 @@
       </div>
       <div class="day-acc-body">
         <div class="stay-dashed-pill">
-          <span>🏡 西九条唐橋町 40-6 民宿</span>
+          <span>🏡 西九条唐橋町 40-6 民宿（入住 16:00）</span>
           <a class="mini-sage-map" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E8%A5%BF%E4%B9%9D%E6%9D%A1%E5%94%90%E6%A9%8B%E7%94%BA40-6" target="_blank">📍 地圖</a>
         </div>
 
@@ -780,16 +794,21 @@
               <span class="ct-time-pill">07:05 – 11:10 · BR182</span>
               <div class="ct-title">高雄國際機場國際航廈 → 關西機場</div>
               <div class="ct-desc">建議 04:05–04:35 抵達機場；起飛喝奶降耳壓，落地先至育嬰室餵粥與換裝。</div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kaohsiung+International+Airport" target="_blank">📍 高雄國際機場</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kansai+International+Airport" target="_blank">📍 關西機場</a>
+              </div>
             </div>
           </div>
           <div class="ct-row">
             <div class="ct-icon-circle">🚌</div>
             <div class="ct-content">
               <span class="ct-time-pill">12:40 – 14:15 · 利木津巴士</span>
-              <div class="ct-title">直達京都車站 → 計程車入住</div>
-              <div class="ct-desc">推車放車底行李艙，抵站後轉乘計程車直達西九条唐橋町民宿。</div>
+              <div class="ct-title">直達京都車站八條口 → 前往民宿放置行李</div>
+              <div class="ct-desc">推車放車底行李艙，抵站後轉乘計程車前往民宿（入住時間為 <strong>16:00</strong>，先放置行李再出發去超市採買）。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF7FjtZsIAWAR28TtXaaV868?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 京都車站周邊</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E8%A5%BF%E4%B9%9D%E6%9D%A1%E5%94%90%E6%A9%8B%E7%94%BA40-6" target="_blank">📍 民宿地圖</a>
                 <a class="ext-link" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">🚌 巴士時刻表</a>
               </div>
             </div>
@@ -799,7 +818,7 @@
             <div class="ct-content">
               <span class="ct-time-pill">15:30 – 17:15 · 超市採買</span>
               <div class="ct-title">AEON MALL 京都超市大採買</div>
-              <div class="ct-desc">買齊早餐與自煮備料（預計 1–2 天民宿自煮，最可能為 Day 1、Day 2）。</div>
+              <div class="ct-desc">民宿放好行李後出發採買（記得<strong>帶購物袋 2 個備用</strong>）。買齊早餐與自煮備料（預計 1–2 天民宿自煮，最可能為 Day 1、Day 2）。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=AEON+MALL+KYOTO" target="_blank">📍 AEON MALL 地圖</a>
               </div>
@@ -818,11 +837,31 @@
           </div>
         </div>
 
-        <div class="outfit-box"><strong>🧥 穿搭與隨身包：</strong>洋蔥式穿法（薄長袖＋針織衫＋防風外套），媽媽備薄圍巾。寶寶隨身帶常溫粥 2 包、泡沫給皂機、備用衣物。</div>
+        <div class="outfit-box">
+          <strong>🎒 隨身行李清單：</strong><br>
+          1. 寶寶粥<br>
+          2. 換裝衣服 1 套＋備用衣服 1 套<br>
+          3. 畫筆、黏貼本、小書本、小零食<br>
+          4. 小被被<br>
+          <span style="display:inline-block; margin-top:4px;"><strong>🛍️ 採買提醒：</strong>帶購物袋 2 個備用</span>
+        </div>
+        <div class="meal-box">
+          <strong>🍽️ 當日餐點推薦（依店家分組）</strong><br>
+          <span style="display:inline-block; margin-top:5px;"><strong>京都生蕎麥 森平</strong>｜✅ 可同時吃葷＋素（同店共食）</span><br>
+          ・<strong>葷食推薦：</strong>炸蝦蕎麥麵、親子丼<br>
+          ・<strong>媽媽純素：</strong>Vegan 去五辛柴魚天婦羅丼、豆乳麵<br>
+          ・<strong>寶寶可吃：</strong>清湯烏龍麵（可請店家分開盛裝或備註減鹽）<br>
+          <span style="display:inline-block; margin-top:6px;"><strong>民宿自煮（AEON MALL 京都超市採買）</strong>｜✅ 可同時吃葷＋素（同鍋分煮）</span><br>
+          ・<strong>媽媽純素：</strong>昆布豆乳鍋／京野菜與菇類<br>
+          ・<strong>葷食推薦：</strong>同鍋另涮肉片<br>
+          ・<strong>寶寶可吃：</strong>烏龍麵與燉軟蔬菜
+        </div>
+        <div class="outfit-box"><strong>🧥 穿搭與隨身包：</strong>洋蔥式穿法（薄長袖＋針織衫＋防風外套），媽媽備薄圍巾。寶寶隨身帶泡沫給皂機、備用衣物。</div>
         <div class="cost-box"><span>巴士 ¥8,400 + 計程車 ¥3,000 + 門票 ¥3,000 + 餐飲 ¥4,500 + 超市 ¥8,000</span><span class="cost-total">約 ¥26,900 – ¥28,900</span></div>
       </div>
     </div>
 
+    <!-- Day 2（預設收合） -->
     <div class="day-accordion">
       <div class="day-acc-header" onclick="toggleAccordion(this)">
         <div class="date-stamp"><span class="st-day">D2</span><span class="st-wk">WED</span></div>
@@ -835,11 +874,22 @@
       <div class="day-acc-body">
         <div class="cute-timeline">
           <div class="ct-row">
+            <div class="ct-icon-circle">🚕</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">08:15 – 08:35 · 民宿出發</span>
+              <div class="ct-title">西九条唐橋町民宿 → 京都車站</div>
+              <div class="ct-desc">建議搭<strong>計程車直達</strong>（車程約 5–10 分鐘，含推車緩衝約 15–20 分鐘，預估車資 <strong>¥1,000–¥1,300</strong>）。</div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E8%A5%BF%E4%B9%9D%E6%9D%A1%E5%94%90%E6%A9%8B%E7%94%BA40-6" target="_blank">📍 民宿地圖</a>
+              </div>
+            </div>
+          </div>
+          <div class="ct-row">
             <div class="ct-icon-circle">🚃</div>
             <div class="ct-content">
-              <span class="ct-time-pill">08:45 – 09:25 · JR 嵯峨野線</span>
-              <div class="ct-title">直達嵐山站</div>
-              <div class="ct-desc">車站備有大型電梯，推車移動輕鬆友善。</div>
+              <span class="ct-time-pill">08:40 – 09:10 · JR 嵯峨野線</span>
+              <div class="ct-title">京都車站 → JR 嵯峨嵐山站</div>
+              <div class="ct-desc">JR 車程約 16–18 分鐘，成人 ¥240／人（3 位大人合計 <strong>¥720</strong>，寶寶免費）；站內備大型電梯，推車友善。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Saga-Arashiyama+Station" target="_blank">📍 JR 嵯峨嵐山站</a>
                 <a class="ext-link" href="https://www.westjr.co.jp/" target="_blank">🚆 JR 西日本官網</a>
@@ -850,9 +900,11 @@
             <div class="ct-icon-circle">🚂</div>
             <div class="ct-content">
               <span class="ct-time-pill">09:30 – 10:30 · 觀光列車</span>
-              <div class="ct-title">嵯峨野小火車</div>
-              <div class="ct-desc">舒適坐看保津川峽谷粉櫻，減少步行負擔。</div>
+              <div class="ct-title">嵯峨野小火車（起：トロッコ嵯峨 → 迄：トロッコ嵐山）</div>
+              <div class="ct-desc"><strong>起站：</strong>小火車嵯峨站（トロッコ嵯峨駅，JR 站旁）<br><strong>迄站：</strong>小火車嵐山站（トロッコ嵐山駅，下車順路去渡月橋／中之島公園，減少寶寶與長輩步行負擔）。</div>
               <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Torokko+Saga+Station" target="_blank">📍 小火車嵯峨站</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Torokko+Arashiyama+Station" target="_blank">📍 小火車嵐山站</a>
                 <a class="ext-link" href="https://www.sagano-kanko.co.jp/sc/train-info/" target="_blank">🚂 小火車時刻表</a>
               </div>
             </div>
@@ -885,16 +937,30 @@
             </div>
           </div>
         </div>
+        <div class="meal-box">
+          <strong>🍽️ 當日餐點推薦（依店家分組）</strong><br>
+          <span style="display:inline-block; margin-top:5px;"><strong>篩月（天龍寺內）</strong>｜🌿 純素專門店（精進料理）</span><br>
+          ・<strong>媽媽純素：</strong>全植物精進料理（無五辛、無魚介）<br>
+          ・<strong>寶寶可吃：</strong>白飯、清蒸京野菜、胡麻豆腐<br>
+          <span style="display:inline-block; margin-top:6px;"><strong>musubi cafe（嵐山地區）</strong>｜✅ 葷食為主＋飲品點心備案</span><br>
+          ・<strong>葷食推薦：</strong>和牛壽喜燒、蒸雞定食<br>
+          ・<strong>媽媽純素：</strong>飲品與點心備案（正餐建議以篩月為主）<br>
+          <span style="display:inline-block; margin-top:6px;"><strong>民宿自煮（晚餐）</strong>｜✅ 可同時吃葷＋素（同鍋分煮）</span><br>
+          ・<strong>媽媽純素：</strong>昆布豆乳鍋／京野菜與菇類<br>
+          ・<strong>葷食推薦：</strong>同鍋另涮肉片<br>
+          ・<strong>寶寶可吃：</strong>烏龍麵與燉軟蔬菜
+        </div>
         <div class="outfit-box"><strong>🧥 穿搭與推車：</strong>嵐山水岸風大偏涼，全員必備防風外套；推車必備保暖毯與防風雨罩。</div>
-        <div class="cost-box"><span>JR/計程車 ¥2,940 + 小火車/門票 ¥4,140 + 午餐 ¥12,000 + 自煮 ¥0</span><span class="cost-total">約 ¥19,080 – ¥22,080</span></div>
+        <div class="cost-box"><span>計程車/JR 約 ¥3,440–¥4,040 + 小火車/門票 ¥4,140 + 午餐 ¥12,000 + 自煮 ¥0</span><span class="cost-total">約 ¥19,580 – ¥23,180</span></div>
       </div>
     </div>
 
+    <!-- Day 3（預設收合） -->
     <div class="day-accordion">
       <div class="day-acc-header" onclick="toggleAccordion(this)">
         <div class="date-stamp"><span class="st-day">D3</span><span class="st-wk">THU</span></div>
         <div class="day-acc-title-wrap">
-          <div class="day-acc-title">清水寺散策與鴨川夕照</div>
+          <div class="day-acc-title">伏見稻荷、清水寺和服散策與大丸休息</div>
           <div class="day-acc-sub">04/08（四）</div>
         </div>
         <div class="day-acc-arrow">⌄</div>
@@ -902,13 +968,36 @@
       <div class="day-acc-body">
         <div class="cute-timeline">
           <div class="ct-row">
+            <div class="ct-icon-circle">🚶</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">06:00 – 06:40 · 步行＋JR 奈良線</span>
+              <div class="ct-title">民宿步行至京都站 → JR 奈良線（普通車）至 JR 稻荷站</div>
+              <div class="ct-desc">從西九条唐橋町民宿<strong>步行至京都站八條口</strong>（推推車慢行預估約 15–20 分鐘、¥0），再轉乘 <strong>JR 奈良線（普通車）</strong>，僅 2 站（約 5 分鐘，3 位大人約 ¥450、寶寶免費）直達 JR 稻荷站，免跨線轉車、站內有電梯。</div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E8%A5%BF%E4%B9%9D%E6%9D%A1%E5%94%90%E6%A9%8B%E7%94%BA40-6" target="_blank">📍 民宿地圖</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Inari+Station+Kyoto" target="_blank">📍 JR 稻荷站地圖</a>
+              </div>
+            </div>
+          </div>
+          <div class="ct-row">
             <div class="ct-icon-circle">⛩️</div>
             <div class="ct-content">
-              <span class="ct-time-pill">06:40 – 08:15 · 計程車直達</span>
-              <div class="ct-title">伏見稻荷大社（清晨平地參道）</div>
-              <div class="ct-desc">避開團客走平地參道，不安排爬山行程。</div>
+              <span class="ct-time-pill">06:40 – 08:25 · 清晨平地參道</span>
+              <div class="ct-title">伏見稻荷大社（最晚 08:25 出發離開）</div>
+              <div class="ct-desc">避開團客走平地參道，不安排爬山。<strong>08:25 出發離開</strong>，直接搭計程車前往京都和服 麗（清水店）。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Fushimi+Inari+Taisha" target="_blank">📍 伏見稻荷地圖</a>
+              </div>
+            </div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-icon-circle">🚕</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">08:25 – 08:45 · 計程車直達</span>
+              <div class="ct-title">伏見稻荷大社 → 京都和服 麗（清水店）</div>
+              <div class="ct-desc">直接安排<strong>計程車直達</strong>（08:25 出發），預估車程約 <strong>15–20 分鐘</strong>（視清晨路況而定）。預估車資：一般車型約 <strong>¥1,800–¥2,500</strong>（較寬敞車型約 ¥2,500–¥3,200）。可透過 <strong>GO App / Uber</strong> 叫車或於現場計程車招呼站上車。</div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kimono+Rental+REI+Kiyomizu" target="_blank">📍 京都和服麗 清水店</a>
               </div>
             </div>
           </div>
@@ -918,16 +1007,13 @@
               <span class="ct-time-pill">08:45 – 11:00 · 換裝跟拍</span>
               <div class="ct-title">京都和服 麗（清水店）換裝與跟拍</div>
               <div class="ct-desc">依需求換裝與安排攝影紀錄春日家族合照。</div>
-              <div class="action-links">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kimono+Rental+REI+Kiyomizu" target="_blank">📍 京都和服麗 清水店</a>
-              </div>
             </div>
           </div>
           <div class="ct-row">
             <div class="ct-icon-circle">🌸</div>
             <div class="ct-content">
               <span class="ct-time-pill">11:00 – 13:45 · 賞櫻午餐</span>
-              <div class="ct-title">清水寺周邊散策 & 湯豆腐午餐</div>
+              <div class="ct-title">清水寺周邊散策 & Okutan Kiyomizu 湯豆腐午餐</div>
               <div class="ct-desc">走較平緩坡道賞櫻，隨後於 Okutan Kiyomizu 用餐。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJU7jlIdAIAWAR6rlZS3_YitI?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 Okutan Kiyomizu 地圖</a>
@@ -937,16 +1023,33 @@
           <div class="ct-row nap">
             <div class="ct-icon-circle">😴</div>
             <div class="ct-content">
-              <span class="ct-time-pill">14:00 – 15:45 · 舒適補眠</span>
-              <div class="ct-title">計程車直回民宿午休</div>
-              <div class="ct-desc">搭車返回民宿休息充電。</div>
+              <span class="ct-time-pill">14:00 – 15:00 · 彈性休憩</span>
+              <div class="ct-title">彈性休息</div>
+              <div class="ct-desc">視寶寶精神決定回民宿午休，或直接移動至大丸京都店。</div>
+            </div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-icon-circle">☕</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">15:00 – 16:15 · 百貨休憩</span>
+              <div class="ct-title">大丸京都店（6F 育嬰室／1–4F 咖啡廳）</div>
+              <div class="ct-desc">
+                育嬰室：位於 6 樓（ベビールーム / Baby Room），備有尿布台、哺乳室與泡奶熱水器。<br>
+                咖啡店推薦（電梯直達 1～4 樓）：<br>
+                4 樓｜ゆとりの空間（栗原晴美咖啡廳）：推車可入店，備有兒童椅與兒童餐。<br>
+                2 樓｜Afternoon Tea TEAROOM：備有兒童椅與補助坐墊。<br>
+                1 樓｜INODA COFFEE（大丸京都店）：經典京都老字號咖啡廳，適合帶長輩小憩。
+              </div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Daimaru+Kyoto" target="_blank">📍 大丸京都店地圖</a>
+              </div>
             </div>
           </div>
           <div class="ct-row">
             <div class="ct-icon-circle">🌅</div>
             <div class="ct-content">
-              <span class="ct-time-pill">16:00 – 17:45 · 河畔夕陽</span>
-              <div class="ct-title">地鐵至四條漫步 & 鴨川草地</div>
+              <span class="ct-time-pill">16:15 – 17:45 · 河畔夕陽</span>
+              <div class="ct-title">四條漫步 & 鴨川草地夕陽</div>
               <div class="ct-desc">鴨川河畔散步看夕陽，寶寶在草地活動。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kamogawa+River+Shijo+Kyoto" target="_blank">📍 鴨川四條大橋</a>
@@ -954,11 +1057,27 @@
             </div>
           </div>
         </div>
-        <div class="outfit-box"><strong>👘 穿搭提醒：</strong>女士若穿和服建議備「深V領或前後大圓領」發熱衣與保暖二趾襪；寶寶可備純棉日式連身袴。傍晚鴨川需加薄外套。</div>
-        <div class="cost-box"><span>計程車 ¥5,400 + 清水寺 ¥1,500 + 體驗/攝影 ¥45,000 + 午晚餐 ¥15,000</span><span class="cost-total">約 ¥54,000 – ¥68,000</span></div>
+        <div class="meal-box">
+          <strong>🍽️ 當日餐點推薦（依店家分組）</strong><br>
+          <span style="display:inline-block; margin-top:5px;"><strong>Okutan Kiyomizu（Day 3 午餐）</strong>｜✅ 可同時吃葷＋素（同店共食）</span><br>
+          ・<strong>媽媽純素：</strong>純精進大豆湯豆腐套餐<br>
+          ・<strong>葷食推薦：</strong>京料理、和牛串燒<br>
+          ・<strong>寶寶可吃：</strong>湯豆腐與白飯<br>
+          <span style="display:inline-block; margin-top:6px;"><strong>大丸京都店咖啡廳（下午休憩）</strong></span><br>
+          ・<strong>4F ゆとりの空間（栗原晴美咖啡廳）：</strong>推車可入店，備有兒童椅與兒童餐<br>
+          ・<strong>2F Afternoon Tea TEAROOM：</strong>備有兒童椅與補助坐墊<br>
+          ・<strong>1F INODA COFFEE：</strong>經典京都老字號咖啡廳，適合帶長輩小憩<br>
+          <span style="display:inline-block; margin-top:6px;"><strong>mumokuteki cafe&foods Kyoto（Day 3 晚餐）</strong>｜✅ 可同時吃葷＋素（同店共食）</span><br>
+          ・<strong>媽媽純素：</strong>純素無五辛定食、豆乳甜點<br>
+          ・<strong>葷食推薦：</strong>炸豬排、鰻魚飯（素肉／特色風味依當日菜單為準）<br>
+          ・<strong>寶寶可吃：</strong>清蒸蔬菜、豆腐漢堡排
+        </div>
+        <div class="outfit-box"><strong>👘 穿搭與攜帶提醒：</strong>女士若穿和服建議備「深V領或前後大圓領」發熱衣與保暖二趾襪；寶寶可備純棉日式連身袴，隨身攜帶<strong>寶寶的鞋子、外套</strong>。傍晚鴨川需加薄外套。</div>
+        <div class="cost-box"><span>交通（JR 約 ¥450 + 伏見稻荷→和服店計程車預估）+ 清水寺 ¥1,500 + 體驗/攝影 ¥45,000 + 餐飲/咖啡 ¥15,000</span><span class="cost-total">約 ¥53,000 – ¥67,000</span></div>
       </div>
     </div>
 
+    <!-- Day 4（預設收合） -->
     <div class="day-accordion">
       <div class="day-acc-header" onclick="toggleAccordion(this)">
         <div class="date-stamp"><span class="st-day">D4</span><span class="st-wk">FRI</span></div>
@@ -973,9 +1092,12 @@
           <div class="ct-row">
             <div class="ct-icon-circle">🚕</div>
             <div class="ct-content">
-              <span class="ct-time-pill">09:30 – 10:00 · 計程車直達</span>
-              <div class="ct-title">計程車直達哲學之道</div>
-              <div class="ct-desc">直接搭車前往，減少公車轉乘與排隊。</div>
+              <span class="ct-time-pill">09:20 – 09:50 · 計程車直達</span>
+              <div class="ct-title">西九条唐橋町民宿 → 哲學之道（銀閣寺橋）</div>
+              <div class="ct-desc">
+                車程約 <strong>25–30 分鐘</strong>（含賞櫻季微塞緩衝），跳表車資預估 <strong>¥3,300–¥3,800</strong>。<br>
+                <small style="color:var(--sakura-deep);">💡 GO App 附加費用：國際服務費 ¥200＋App 派遣費 ¥100＋<strong>迎車回送費（迎車料金）約 ¥0–¥500（京都多數 ¥300；路邊攔車不需要支付）</strong>。建議綁定 GO Pay 線上結帳免車內結帳費 ¥100，指定大型車另加 10%–20%。</small>
+              </div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Philosopher's+Walk+Kyoto" target="_blank">📍 哲學之道地圖</a>
               </div>
@@ -984,9 +1106,12 @@
           <div class="ct-row">
             <div class="ct-icon-circle">🌸</div>
             <div class="ct-content">
-              <span class="ct-time-pill">10:00 – 11:30 · 精華短版</span>
+              <span class="ct-time-pill">10:00 – 11:30 · 精華短版（約 1–1.5 小時）</span>
               <div class="ct-title">哲學之道精華段 & 銀閣寺平緩區</div>
-              <div class="ct-desc">只走「銀閣寺橋 → 法然院橋」精華段，不走全程保留體力。</div>
+              <div class="ct-desc">
+                <strong>步行路線：</strong>銀閣寺橋下車 → 先沿平緩石板步道往銀閣寺方向折返（<strong>約 10–15 分鐘</strong>）→ 回到銀閣寺橋沿疏水道旁平坦步道往南散步至法然院橋（<strong>約 20–25 分鐘</strong>）。<br>
+                全程含拍照與推車慢走約 <strong>1–1.5 小時</strong>，不走全程保留體力。
+              </div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Ginkakuji+Temple+Kyoto" target="_blank">📍 銀閣寺地圖</a>
               </div>
@@ -996,35 +1121,57 @@
             <div class="ct-icon-circle">🍵</div>
             <div class="ct-content">
               <span class="ct-time-pill">11:30 – 12:30 · 茶屋歇腳</span>
-              <div class="ct-title">水道旁日式茶屋休息</div>
-              <div class="ct-desc">品嚐抹茶與和菓子，稍作休息。</div>
+              <div class="ct-title">水道旁日式茶屋：よーじやカフェ 銀閣寺店（Yojiya Cafe）</div>
+              <div class="ct-desc">庭園景觀日式咖啡茶屋，備有抹茶與和菓子／甜點飲品，適合帶寶寶與長輩坐著歇腳。預估費用約 <strong>¥1,000–¥1,800／人</strong>。</div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Yojiya+Cafe+Ginkakuji+Kyoto" target="_blank">📍 Yojiya Cafe 銀閣寺店地圖</a>
+              </div>
             </div>
           </div>
           <div class="ct-row nap">
             <div class="ct-icon-circle">😴</div>
             <div class="ct-content">
-              <span class="ct-time-pill">13:45 – 15:30 · 午後休息</span>
-              <div class="ct-title">計程車回宿午休</div>
-              <div class="ct-desc">回民宿休息調整體力。</div>
+              <span class="ct-time-pill">13:45 – 14:15 · 計程車回宿午休</span>
+              <div class="ct-title">哲學之道／銀閣寺橋 → 西九条唐橋町民宿</div>
+              <div class="ct-desc">
+                車程約 <strong>25–30 分鐘</strong>，跳表車資預估 <strong>¥3,300–¥3,800</strong>（另計 GO App 附加費約 ¥600／趟；<strong>路邊攔車則不需支付迎車回送費</strong>）。亦可彈性改送京都車站先採買晚餐。
+              </div>
             </div>
           </div>
           <div class="ct-row">
             <div class="ct-icon-circle">🛍️</div>
             <div class="ct-content">
               <span class="ct-time-pill">16:00 – 19:30 · 採買晚餐</span>
-              <div class="ct-title">京都車站 / 京都Porta 採買與晚餐</div>
-              <div class="ct-desc">室內移動方便，採買伴手禮與用餐。</div>
+              <div class="ct-title">民宿 → 京都車站／京都Porta 採買與晚餐</div>
+              <div class="ct-desc"><strong>16:00 從民宿出發</strong>，步行約 <strong>10–12 分鐘</strong>（或短程計程車約 5 分鐘、約 <strong>¥700–¥1,000</strong>）。室內移動方便，採買伴手禮與用餐。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF7FjtZsIAWAR28TtXaaV868?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 京都Porta 地下街</a>
               </div>
             </div>
           </div>
         </div>
+        <div class="outfit-box">
+          <strong>🚕 GO App 叫車費用提醒（2026 適用）：</strong><br>
+          ・國際服務費 <strong>¥200</strong> ＋ App 派遣費 <strong>¥100</strong> ＋ <strong>迎車回送費（迎車料金）約 ¥0–¥500（京都多數 ¥300，路邊攔車不需要支付）</strong>。<br>
+          ・出發前務必先綁定 <strong>GO Pay 線上結帳</strong>（省 ¥100 車內結帳費，台灣信用卡需開通 3D 驗證）。
+        </div>
+        <div class="meal-box">
+          <strong>🍽️ 當日餐點推薦（依店家分組）</strong><br>
+          <span style="display:inline-block; margin-top:5px;"><strong>白川通・銀閣寺周邊（午餐）</strong>｜✅ 可同時吃葷＋素（同店共食，需留意湯頭）</span><br>
+          ・<strong>媽媽純素：</strong>和風蔬食定食、無柴魚烏龍麵（＋茶屋抹茶與和菓子）<br>
+          ・<strong>葷食推薦：</strong>天婦羅丼、蛋包飯<br>
+          ・<strong>寶寶可吃：</strong>軟烏龍麵、蒸蛋<br>
+          <span style="display:inline-block; margin-top:6px;"><strong>居酒屋 五十家（Day 4 晚餐）</strong>｜✅ 可同時吃葷＋素（同店共食）</span><br>
+          ・<strong>媽媽純素：</strong>鮮採京野菜（<strong>需事先備註去五辛與柴魚</strong>）<br>
+          ・<strong>葷食推薦：</strong>鐵板和牛、雞肉料理<br>
+          ・<strong>寶寶可吃：</strong>烤地瓜、南瓜、分離炒飯
+        </div>
         <div class="outfit-box"><strong>👟 穿搭與防蚊：</strong>水邊微風建議穿防風輕薄夾克與防滑休閒鞋；草木較多處隨身備防蚊貼片。</div>
-        <div class="cost-box"><span>計程車 ¥5,000 + 銀閣寺 ¥1,500 + 茶屋 ¥3,000 + 午晚餐 ¥12,500</span><span class="cost-total">約 ¥19,800 – ¥22,000</span></div>
+        <div class="cost-box"><span>計程車含附加費 ¥7,800–¥8,800 + 銀閣寺 ¥1,500 + 茶屋 ¥3,000 + 午晚餐 ¥12,500</span><span class="cost-total">約 ¥24,800 – ¥25,800</span></div>
       </div>
     </div>
 
+    <!-- Day 5（預設收合） -->
     <div class="day-accordion">
       <div class="day-acc-header" onclick="toggleAccordion(this)">
         <div class="date-stamp"><span class="st-day">D5</span><span class="st-wk">SAT</span></div>
@@ -1039,28 +1186,39 @@
           <div class="ct-row">
             <div class="ct-icon-circle">🧳</div>
             <div class="ct-content">
-              <span class="ct-time-pill">08:30 – 09:30 · 寄放行李</span>
-              <div class="ct-title">退房並於京都車站八條口寄放行李</div>
-              <div class="ct-desc">寄放行李後輕裝移動。</div>
+              <span class="ct-time-pill">08:30 出發 · 計程車（車程 5–10 分）</span>
+              <div class="ct-title">民宿退房 → 京都車站八條口寄放行李</div>
+              <div class="ct-desc"><strong>08:30 從民宿退房出發</strong>，搭計程車前往京都車站八條口寄放行李（車程約 <strong>5–10 分鐘</strong>，含推車與行李緩衝約 <strong>15–20 分鐘</strong>），寄放後輕裝移動。</div>
             </div>
           </div>
           <div class="ct-row">
             <div class="ct-icon-circle">🌳</div>
             <div class="ct-content">
-              <span class="ct-time-pill">09:45 – 11:30 · 公園活動</span>
-              <div class="ct-title">梅小路公園大草坪</div>
-              <div class="ct-desc">讓寶寶在草坪活動、長輩休息。</div>
+              <span class="ct-time-pill">09:30 出發 · 步行 15–20 分（或計程車 5–8 分）</span>
+              <div class="ct-title">京都車站八條口 → 梅小路公園大草坪</div>
+              <div class="ct-desc"><strong>09:30 出發</strong>前往梅小路公園（步行約 <strong>15–20 分鐘</strong>，或短程計程車約 <strong>5–8 分鐘</strong>），讓寶寶在草坪活動、長輩休息（停留至 11:30）。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Umekoji+Park+Kyoto" target="_blank">📍 梅小路公園地圖</a>
               </div>
             </div>
           </div>
           <div class="ct-row">
+            <div class="ct-icon-circle">🍜</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">11:30 出發 · 步行／計程車（約 10–15 分）</span>
+              <div class="ct-title">梅小路公園 → 京都Porta 午餐</div>
+              <div class="ct-desc"><strong>11:30 出發</strong>返回京都車站地下街享用午餐（步行或短程計程車約 <strong>10–15 分鐘</strong>）。</div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF7FjtZsIAWAR28TtXaaV868?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 京都Porta 地圖</a>
+              </div>
+            </div>
+          </div>
+          <div class="ct-row">
             <div class="ct-icon-circle">🎁</div>
             <div class="ct-content">
-              <span class="ct-time-pill">13:15 – 15:30 · 伴手禮</span>
-              <div class="ct-title">JR 京都伊勢丹百貨採買</div>
-              <div class="ct-desc">補齊伴手禮並利用育嬰室換尿布、換穿睡衣。</div>
+              <span class="ct-time-pill">13:15 出發 · 步行</span>
+              <div class="ct-title">JR 京都伊勢丹百貨採買伴手禮</div>
+              <div class="ct-desc"><strong>13:15 步行</strong>至 JR 京都伊勢丹百貨，補齊伴手禮並利用育嬰室換尿布、幫寶寶換穿睡衣。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=JR+Kyoto+Isetan" target="_blank">📍 JR 京都伊勢丹</a>
               </div>
@@ -1069,9 +1227,9 @@
           <div class="ct-row">
             <div class="ct-icon-circle">🚌</div>
             <div class="ct-content">
-              <span class="ct-time-pill">16:00 – 17:35 · 利木津巴士</span>
-              <div class="ct-title">利木津巴士直達關西機場</div>
-              <div class="ct-desc">領取行李後直接搭巴士前往關西機場。</div>
+              <span class="ct-time-pill">15:40 領行李 · 16:00–17:35 利木津巴士</span>
+              <div class="ct-title">八條口領行李 → 利木津巴士直達關西機場</div>
+              <div class="ct-desc"><strong>15:40 領取行李</strong>並前往八條口利木津巴士站，<strong>16:00–17:35</strong> 搭乘利木津巴士直達關西機場（約 <strong>1 小時 35 分鐘</strong>）。</div>
               <div class="action-links">
                 <a class="ext-link" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">🚌 利木津巴士時刻表</a>
               </div>
@@ -1081,10 +1239,17 @@
             <div class="ct-icon-circle">✈️</div>
             <div class="ct-content">
               <span class="ct-time-pill">17:40 – 20:35 · BR147</span>
-              <div class="ct-title">退稅報到 → 搭乘 BR147 回高雄</div>
+              <div class="ct-title">退稅、報到與晚餐 → BR147 起飛回高雄</div>
               <div class="ct-desc">建議 17:35–18:05 抵達關西機場；20:35 起飛，預計 22:55 抵達高雄。</div>
             </div>
           </div>
+        </div>
+        <div class="meal-box">
+          <strong>🍽️ 當日餐點推薦（依店家分組）</strong><br>
+          <span style="display:inline-block; margin-top:5px;"><strong>京都Porta 餐飲（Day 5 午餐）</strong>｜✅ 可同時吃葷＋素（同店共食）</span><br>
+          ・<strong>媽媽純素：</strong>Vegan 蔬菜天婦羅蕎麥、綠麵<br>
+          ・<strong>葷食推薦：</strong>炸豬排<br>
+          ・<strong>寶寶可吃：</strong>烏龍麵、茶碗蒸
         </div>
         <div class="outfit-box"><strong>✈️ 搭機提醒：</strong>大人穿寬鬆舒適長褲；寶寶進機場前換穿柔軟純棉睡衣，備空保溫杯過安檢後裝溫水泡奶。</div>
         <div class="cost-box"><span>計程車 ¥2,200 + 巴士 ¥8,400 + 行李寄放 ¥2,400 + 午晚餐 ¥9,000（不含伴手禮）</span><span class="cost-total">約 ¥22,000</span></div>
