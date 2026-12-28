@@ -346,6 +346,73 @@
     .map-link { color: var(--sage-main); background: var(--sage-soft); border: 1px solid var(--sage-border); }
     .ext-link { color: var(--milk-tea); background: var(--milk-tea-soft); border: 1px solid #EAD7C3; }
 
+    .taxi-mini-card {
+      margin-top: 8px;
+      background: #FFF9F2;
+      border: 1.5px dashed #E8C5A0;
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #5A4535;
+    }
+
+    .taxi-mini-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+
+    .taxi-badge-time {
+      background: var(--milk-tea-soft);
+      border: 1px solid #EAD7C3;
+      color: #8C5E3C;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .taxi-badge-fare {
+      background: var(--sakura-soft);
+      border: 1px solid var(--sakura-border);
+      color: var(--sakura-deep);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .taxi-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .taxi-card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--sakura-main);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(226, 133, 153, 0.25);
+    }
+
+    .taxi-card-btn.secondary {
+      background: #FFFFFF;
+      color: var(--sakura-deep);
+      border: 1.5px solid var(--sakura-border);
+      box-shadow: none;
+    }
+
     .outfit-box {
       background: #FFFFFF;
       border: 1px solid #EADBC6;
@@ -602,11 +669,35 @@
       font-weight: 700;
     }
 
+    .taxi-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .taxi-mode-btn {
+      padding: 9px 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .taxi-mode-btn.active {
+      background: #FFFFFF;
+      color: var(--sakura-deep);
+      border-color: #FFFFFF;
+    }
+
     .taxi-board-full {
       background: #FFFFFF;
       color: #1A1A1A;
       border-radius: 24px;
-      padding: 28px 18px;
+      padding: 22px 16px;
       text-align: center;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
       flex: 1;
@@ -614,20 +705,110 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .taxi-jp-sub { font-size: 14px; font-weight: 600; color: #5C5552; }
-    .taxi-jp-main { font-size: 32px; font-weight: 700; color: #1F1B1A; line-height: 1.3; word-break: break-word; }
+    .taxi-jp-greeting {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      padding: 10px 13px;
+      border-radius: 14px;
+      width: 100%;
+    }
+
+    .taxi-jp-greeting small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .taxi-jp-main {
+      font-size: 36px;
+      font-weight: 800;
+      color: #161312;
+      line-height: 1.25;
+      letter-spacing: 0.5px;
+      word-break: break-word;
+      padding: 2px 0;
+    }
+
+    .taxi-jp-landmark {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #5A4A3E;
+      margin-top: -6px;
+    }
 
     .taxi-jp-addr {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--sakura-deep);
       background: var(--sakura-soft);
-      padding: 10px 14px;
+      border: 1.5px solid var(--sakura-border);
+      padding: 11px 14px;
       border-radius: 14px;
       line-height: 1.45;
+      width: 100%;
+    }
+
+    .taxi-jp-stroller {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #2F4837;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      padding: 9px 12px;
+      border-radius: 14px;
+      width: 100%;
+      line-height: 1.45;
+    }
+
+    .taxi-jp-stroller small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #5C7464;
+      margin-top: 2px;
+    }
+
+    .taxi-jp-thanks-footer {
+      font-size: 17px;
+      font-weight: 700;
+      color: #8C5E3C;
+      background: var(--milk-tea-soft);
+      border: 1px solid #EAD7C3;
+      padding: 10px 13px;
+      border-radius: 14px;
+      width: 100%;
+      line-height: 1.45;
+    }
+
+    .taxi-jp-thanks-footer small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #8E7A6A;
+      margin-top: 2px;
+    }
+
+    .taxi-jp-thanks-huge {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--sakura-deep);
+      line-height: 1.38;
+    }
+
+    .taxi-jp-thanks-sub {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.6;
     }
 
     .notice-board-full {
@@ -719,25 +900,57 @@
     <div class="passport-bottom-stripe"></div>
   </div>
 
-  <!-- 全螢幕小卡 1：司機日文大字卡 -->
+  <!-- 全螢幕小卡 1：司機日文大字卡（放大・禮貌・感謝） -->
   <section id="taxi-overlay" class="fullscreen-overlay taxi-overlay-bg">
     <div class="overlay-inner">
       <div class="overlay-header">
-        <span class="overlay-tag">🚕 TAXI SHOWCARD · 給司機看</span>
+        <span class="overlay-tag">🚕 TAXI SHOWCARD · 放大禮貌日文卡</span>
         <button type="button" class="overlay-close-top" onclick="closeOverlay('taxi-overlay')">✕ 關閉</button>
       </div>
       <select id="taxi-spot-select" class="overlay-select" onchange="updateTaxiBoard()">
         <option value="home">🏠 西九条唐橋町民宿（回民宿午休／入住）</option>
+        <option value="station">🚉 京都車站八條口（JR／Porta／利木津巴士）</option>
+        <option value="aeon">🛒 AEON MALL KYOTO（Day 1 超市採買）</option>
+        <option value="toji">🌸 東寺・東門（Day 1 夜櫻）</option>
+        <option value="saga">🚂 嵯峨野小火車 嵯峨站（Day 2 備案直達）</option>
+        <option value="togetsukyo">🌿 嵐山 渡月橋・中之島公園（Day 2）</option>
         <option value="inari">⛩️ 伏見稻荷大社（Day 3 清晨參道）</option>
         <option value="rei">👘 京都和服 麗 清水店（Day 3 換裝）</option>
+        <option value="daimaru">☕ 大丸京都店 四條烏丸（Day 3 育嬰室／咖啡）</option>
         <option value="philosopher">🌸 哲學之道・銀閣寺橋（Day 4 賞櫻）</option>
-        <option value="station">🚉 京都車站八條口（Day 1/5 利木津巴士／寄放行李）</option>
-        <option value="aeon">🛒 AEON MALL KYOTO（Day 1 超市採買）</option>
+        <option value="umekoji">🌳 梅小路公園（Day 5 大草坪）</option>
       </select>
-      <div class="taxi-board-full">
-        <div id="taxi-jp-sub" class="taxi-jp-sub">運転手さんへ（請載我們回西九条唐橋町的民宿）</div>
+      <div class="taxi-mode-switch">
+        <button type="button" id="taxi-mode-go" class="taxi-mode-btn active" onclick="setTaxiMode('go')">📍 上車給司機看</button>
+        <button type="button" id="taxi-mode-thanks" class="taxi-mode-btn" onclick="setTaxiMode('thanks')">🙏 下車感謝大字卡</button>
+      </div>
+      <div id="taxi-board-go" class="taxi-board-full">
+        <div class="taxi-jp-greeting">
+          運転手さん、こんにちは。<br>恐れ入りますが、下記までお願いいたします。
+          <small>（您好司機先生，不好意思麻煩請載我們到以下地點）</small>
+        </div>
         <div id="taxi-jp-main" class="taxi-jp-main">西九条唐橋町 40-6</div>
+        <div id="taxi-jp-landmark" class="taxi-jp-landmark">（南区・東寺の北側付近の宿）</div>
         <div id="taxi-jp-addr" class="taxi-jp-addr">〒601-8423 京都府京都市南区西九条唐橋町40-6</div>
+        <div class="taxi-jp-stroller">
+          🍼 ベビーカーが1台あります。トランクをお願いできますでしょうか？
+          <small>（我們有一台嬰兒推車，請問可以麻煩放後車廂嗎？）</small>
+        </div>
+        <div class="taxi-jp-thanks-footer">
+          いつも安全運転ありがとうございます！<br>どうぞよろしくお願いいたします。🙇‍♀️
+          <small>（感謝您一直以來的安全駕駛！再麻煩您多多指教了）</small>
+        </div>
+      </div>
+      <div id="taxi-board-thanks" class="taxi-board-full" style="display:none;">
+        <div class="taxi-jp-thanks-huge">本当に<br>ありがとうございました！</div>
+        <div class="taxi-jp-thanks-sub">
+          とても助かりました。<br>
+          安全運転感謝いたします。<br>
+          どうぞお気をつけて！🌸🙇‍♀️
+        </div>
+        <div class="taxi-jp-greeting">
+          <small style="margin:0; font-size:12.5px;">中文意思：真的非常感謝您！幫了我們很大的忙，謝謝您的安全駕駛，祝您一路平安順心！</small>
+        </div>
       </div>
     </div>
     <button type="button" class="overlay-close-bottom" onclick="closeOverlay('taxi-overlay')">返回行程手冊</button>
@@ -811,6 +1024,15 @@
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E8%A5%BF%E4%B9%9D%E6%9D%A1%E5%94%90%E6%A9%8B%E7%94%BA40-6" target="_blank">📍 民宿地圖</a>
                 <a class="ext-link" href="https://www.kate.co.jp/tcn/timetable/detail/ky" target="_blank">🚌 巴士時刻表</a>
               </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 轉乘計程車：14:15（八條口乘車處）</span>
+                  <span class="taxi-badge-fare">💴 京都站→民宿 約 ¥800 – ¥1,100（5–8 分）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('home')">🚕 給司機看：回民宿（放大日文）</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row">
@@ -822,6 +1044,16 @@
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=AEON+MALL+KYOTO" target="_blank">📍 AEON MALL 地圖</a>
               </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 去程 15:20 叫車｜回程 17:15 叫車</span>
+                  <span class="taxi-badge-fare">💴 單程 ¥600 – ¥900（來回 ¥1,200 – ¥1,800）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('aeon')">🚕 去程：AEON MALL（放大日文）</button>
+                  <button type="button" class="taxi-card-btn secondary" onclick="openTaxiCard('home')">🏠 回程：回民宿</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row">
@@ -832,6 +1064,16 @@
               <div class="ct-desc">平坦好推推車，賞夜櫻後返宿休息或視狀況於民宿自煮。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJTar7hQQGAWAREHkXsNkt7tM?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 東寺地圖</a>
+              </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 去程 18:35 叫車｜回程 20:15 叫車</span>
+                  <span class="taxi-badge-fare">💴 單程 ¥600 – ¥800（來回 ¥1,200 – ¥1,600）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('toji')">🚕 去程：東寺（放大日文）</button>
+                  <button type="button" class="taxi-card-btn secondary" onclick="openTaxiCard('home')">🏠 回程：回民宿</button>
+                </div>
               </div>
             </div>
           </div>
@@ -882,6 +1124,16 @@
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E8%A5%BF%E4%B9%9D%E6%9D%A1%E5%94%90%E6%A9%8B%E7%94%BA40-6" target="_blank">📍 民宿地圖</a>
               </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 叫車：08:10（08:15 上車）</span>
+                  <span class="taxi-badge-fare">💴 京都站 ¥1,000–¥1,300｜直達嵐山 ¥3,500–¥4,300</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('station')">🚕 到京都車站八條口（放大日文）</button>
+                  <button type="button" class="taxi-card-btn secondary" onclick="openTaxiCard('saga')">🚂 備案：直達小火車嵯峨站</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row">
@@ -918,6 +1170,15 @@
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Togetsukyo+Bridge+Arashiyama" target="_blank">📍 渡月橋地圖</a>
               </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 彈性叫車：10:35（小火車下車後）</span>
+                  <span class="taxi-badge-fare">💴 嵐山站→渡月橋 約 ¥700 – ¥1,000（5–8 分）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('togetsukyo')">🚕 給司機看：嵐山渡月橋（放大日文）</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row nap">
@@ -926,6 +1187,15 @@
               <span class="ct-time-pill">14:15 – 16:00 · 舒適午休</span>
               <div class="ct-title">JR + 計程車回民宿充電</div>
               <div class="ct-desc">返回西九条唐橋町民宿休息、寶寶午睡。</div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ JR轉乘 14:35（京都站上車）｜直達 14:00 叫車</span>
+                  <span class="taxi-badge-fare">💴 京都站→民宿 ¥1,000–¥1,300｜嵐山直達 ¥3,500–¥4,300</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('home')">🚕 給司機看：回民宿（放大日文）</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row">
@@ -977,6 +1247,16 @@
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E8%A5%BF%E4%B9%9D%E6%9D%A1%E5%94%90%E6%A9%8B%E7%94%BA40-6" target="_blank">📍 民宿地圖</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Inari+Station+Kyoto" target="_blank">📍 JR 稻荷站地圖</a>
               </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 叫車備案：到京都站 06:05｜直達稻荷 06:15</span>
+                  <span class="taxi-badge-fare">💴 京都站 ¥800–¥1,100｜直達伏見稻荷 ¥1,600–¥2,100</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('inari')">🚕 直達：伏見稻荷大社（放大日文）</button>
+                  <button type="button" class="taxi-card-btn secondary" onclick="openTaxiCard('station')">🚉 到京都車站八條口</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row">
@@ -998,6 +1278,15 @@
               <div class="ct-desc">直接安排<strong>計程車直達</strong>（08:25 出發），預估車程約 <strong>15–20 分鐘</strong>（視清晨路況而定）。預估車資：一般車型約 <strong>¥1,800–¥2,500</strong>（較寬敞車型約 ¥2,500–¥3,200）。可透過 <strong>GO App / Uber</strong> 叫車或於現場計程車招呼站上車。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kimono+Rental+REI+Kiyomizu" target="_blank">📍 京都和服麗 清水店</a>
+              </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 叫車：08:20（08:25 準時上車）</span>
+                  <span class="taxi-badge-fare">💴 一般車 ¥1,800–¥2,500｜寬敞車 ¥2,500–¥3,200</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('rei')">🚕 給司機看：京都和服 麗 清水店（放大日文）</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1026,6 +1315,16 @@
               <span class="ct-time-pill">14:00 – 15:00 · 彈性休憩</span>
               <div class="ct-title">彈性休息</div>
               <div class="ct-desc">視寶寶精神決定回民宿午休，或直接移動至大丸京都店。</div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 叫車：13:55（午餐後出發）</span>
+                  <span class="taxi-badge-fare">💴 往大丸 ¥1,400–¥1,900｜回民宿 ¥1,900–¥2,500</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('daimaru')">🚕 去大丸京都店（放大日文）</button>
+                  <button type="button" class="taxi-card-btn secondary" onclick="openTaxiCard('home')">🏠 回民宿午休</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row">
@@ -1043,6 +1342,15 @@
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Daimaru+Kyoto" target="_blank">📍 大丸京都店地圖</a>
               </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 若先回民宿：14:45 叫車前往大丸</span>
+                  <span class="taxi-badge-fare">💴 民宿→大丸 約 ¥1,500 – ¥2,000（12–15 分）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('daimaru')">🚕 給司機看：大丸京都店（放大日文）</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row">
@@ -1053,6 +1361,15 @@
               <div class="ct-desc">鴨川河畔散步看夕陽，寶寶在草地活動。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kamogawa+River+Shijo+Kyoto" target="_blank">📍 鴨川四條大橋</a>
+              </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 晚餐後叫車回民宿：19:30</span>
+                  <span class="taxi-badge-fare">💴 四條→民宿 約 ¥1,700 – ¥2,300（15–18 分）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('home')">🚕 給司機看：回民宿（放大日文）</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1101,6 +1418,15 @@
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Philosopher's+Walk+Kyoto" target="_blank">📍 哲學之道地圖</a>
               </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 叫車：09:15（09:20 出發）</span>
+                  <span class="taxi-badge-fare">💴 跳表 ¥3,300–¥3,800（GO 附加費約 +¥600）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('philosopher')">🚕 給司機看：哲學之道・銀閣寺橋（放大日文）</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row">
@@ -1136,6 +1462,16 @@
               <div class="ct-desc">
                 車程約 <strong>25–30 分鐘</strong>，跳表車資預估 <strong>¥3,300–¥3,800</strong>（另計 GO App 附加費約 ¥600／趟；<strong>路邊攔車則不需支付迎車回送費</strong>）。亦可彈性改送京都車站先採買晚餐。
               </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 叫車：13:40（13:45 出發）</span>
+                  <span class="taxi-badge-fare">💴 跳表 ¥3,300–¥3,800（GO 附加費約 +¥600）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('home')">🚕 給司機看：回民宿（放大日文）</button>
+                  <button type="button" class="taxi-card-btn secondary" onclick="openTaxiCard('station')">🚉 彈性改送京都車站</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row">
@@ -1146,6 +1482,16 @@
               <div class="ct-desc"><strong>16:00 從民宿出發</strong>，步行約 <strong>10–12 分鐘</strong>（或短程計程車約 5 分鐘、約 <strong>¥700–¥1,000</strong>）。室內移動方便，採買伴手禮與用餐。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF7FjtZsIAWAR28TtXaaV868?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 京都Porta 地下街</a>
+              </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 去程 15:55 叫車｜回程 19:30 叫車</span>
+                  <span class="taxi-badge-fare">💴 單程 ¥700 – ¥1,000（來回 ¥1,400 – ¥2,000）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('station')">🚕 去程：京都車站八條口（放大日文）</button>
+                  <button type="button" class="taxi-card-btn secondary" onclick="openTaxiCard('home')">🏠 回程：回民宿</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1189,6 +1535,15 @@
               <span class="ct-time-pill">08:30 出發 · 計程車（車程 5–10 分）</span>
               <div class="ct-title">民宿退房 → 京都車站八條口寄放行李</div>
               <div class="ct-desc"><strong>08:30 從民宿退房出發</strong>，搭計程車前往京都車站八條口寄放行李（車程約 <strong>5–10 分鐘</strong>，含推車與行李緩衝約 <strong>15–20 分鐘</strong>），寄放後輕裝移動。</div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 叫車：08:25（08:30 上車，建議叫寬敞車型）</span>
+                  <span class="taxi-badge-fare">💴 民宿→八條口 約 ¥900 – ¥1,300（5–10 分）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('station')">🚕 給司機看：京都車站八條口（放大日文）</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row">
@@ -1200,6 +1555,15 @@
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Umekoji+Park+Kyoto" target="_blank">📍 梅小路公園地圖</a>
               </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 叫車：09:25（09:30 出發）</span>
+                  <span class="taxi-badge-fare">💴 八條口→梅小路公園 約 ¥700 – ¥1,000（5–8 分）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('umekoji')">🚕 給司機看：梅小路公園（放大日文）</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="ct-row">
@@ -1210,6 +1574,15 @@
               <div class="ct-desc"><strong>11:30 出發</strong>返回京都車站地下街享用午餐（步行或短程計程車約 <strong>10–15 分鐘</strong>）。</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF7FjtZsIAWAR28TtXaaV868?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 京都Porta 地圖</a>
+              </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 叫車：11:25（11:30 出發）</span>
+                  <span class="taxi-badge-fare">💴 梅小路公園→京都站 約 ¥700 – ¥1,000（5–8 分）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('station')">🚕 給司機看：京都車站八條口（放大日文）</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1469,12 +1842,61 @@
 
 <script>
   var taxiData = {
-    home: { sub: '運転手さんへ（請載我們回西九条唐橋町的民宿）', main: '西九条唐橋町 40-6', addr: '〒601-8423 京都府京都市南区西九条唐橋町40-6' },
-    inari: { sub: '運転手さんへ（請載我們到伏見稻荷大社・平地參道側）', main: '伏見稲荷大社', addr: '〒612-0882 京都府京都市伏見区深草藪之内町68' },
-    rei: { sub: '運転手さんへ（請載我們到京都和服 麗 清水店）', main: '京都和服 麗 清水店', addr: '京都府京都市東山区清水付近（和服レンタル 麗 清水店）' },
-    philosopher: { sub: '運転手さんへ（請載我們到哲學之道・銀閣寺橋附近）', main: '哲学の道（銀閣寺橋付近）', addr: '〒606-8406 京都府京都市左京区浄土寺石橋町付近' },
-    station: { sub: '運転手さんへ（請載我們到京都車站八條口）', main: '京都駅 八条口', addr: '〒601-8003 京都府京都市南区東九条西山王町（八条口側）' },
-    aeon: { sub: '運転手さんへ（請載我們到 AEON MALL KYOTO）', main: 'イオンモール京都（AEON）', addr: '〒601-8417 京都府京都市南区西九条鳥居口町1' }
+    home: {
+      main: '西九条唐橋町 40-6',
+      landmark: '（南区・東寺の北側付近の宿）',
+      addr: '〒601-8423 京都府京都市南区西九条唐橋町40-6'
+    },
+    station: {
+      main: '京都駅 八条口',
+      landmark: '（八条口タクシー降り場・京都ポルタ方面）',
+      addr: '〒601-8003 京都府京都市南区東九条西山王町（京都駅八条口側）'
+    },
+    aeon: {
+      main: 'イオンモールKYOTO',
+      landmark: '（京都駅八条口すぐ・正面入口付近）',
+      addr: '〒601-8417 京都府京都市南区西九条鳥居口町1'
+    },
+    toji: {
+      main: '東寺（慶賀門・東門付近）',
+      landmark: '（大宮通沿い・夜桜拝観入口近く）',
+      addr: '〒601-8473 京都府京都市南区九条町1'
+    },
+    saga: {
+      main: 'トロッコ嵯峨駅',
+      landmark: '（JR嵯峨嵐山駅のすぐ隣）',
+      addr: '〒616-8373 京都府京都市右京区嵯峨天龍寺車道町'
+    },
+    togetsukyo: {
+      main: '嵐山 渡月橋',
+      landmark: '（渡月橋北詰・中之島公園付近）',
+      addr: '〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町付近'
+    },
+    inari: {
+      main: '伏見稲荷大社',
+      landmark: '（表参道・JR稲荷駅側の平坦な入口付近）',
+      addr: '〒612-0882 京都府京都市伏見区深草藪之内町68'
+    },
+    rei: {
+      main: '京都着物レンタル麗 清水店',
+      landmark: '（清水寺方面・五条坂／清水道付近）',
+      addr: '京都府京都市東山区清水付近（京都着物レンタル麗 清水店）'
+    },
+    daimaru: {
+      main: '大丸京都店（四条烏丸）',
+      landmark: '（四条通沿い・正面入口付近）',
+      addr: '〒600-8511 京都府京都市下京区四条通高倉西入立売西町79'
+    },
+    philosopher: {
+      main: '哲学の道（銀閣寺橋付近）',
+      landmark: '（白川通・銀閣寺道の交差点付近）',
+      addr: '〒606-8406 京都府京都市左京区浄土寺石橋町付近'
+    },
+    umekoji: {
+      main: '梅小路公園',
+      landmark: '（七条入口・芝生広場付近）',
+      addr: '〒600-8835 京都府京都市下京区観喜寺町56-3'
+    }
   };
 
   var noticeData = {
@@ -1505,7 +1927,34 @@
 
   function openOverlay(id) {
     var el = document.getElementById(id);
-    if (el) { el.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    if (el) {
+      if (id === 'taxi-overlay') {
+        setTaxiMode('go');
+        updateTaxiBoard();
+      }
+      el.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function openTaxiCard(spotKey) {
+    var sel = document.getElementById('taxi-spot-select');
+    if (sel && spotKey && taxiData[spotKey]) {
+      sel.value = spotKey;
+    }
+    openOverlay('taxi-overlay');
+  }
+
+  function setTaxiMode(mode) {
+    var isGo = (mode === 'go');
+    var goBoard = document.getElementById('taxi-board-go');
+    var thanksBoard = document.getElementById('taxi-board-thanks');
+    var goBtn = document.getElementById('taxi-mode-go');
+    var thanksBtn = document.getElementById('taxi-mode-thanks');
+    if (goBoard) goBoard.style.display = isGo ? 'flex' : 'none';
+    if (thanksBoard) thanksBoard.style.display = isGo ? 'none' : 'flex';
+    if (goBtn) goBtn.classList.toggle('active', isGo);
+    if (thanksBtn) thanksBtn.classList.toggle('active', !isGo);
   }
 
   function closeOverlay(id) {
@@ -1517,8 +1966,8 @@
     var sel = document.getElementById('taxi-spot-select');
     var item = sel ? taxiData[sel.value] : null;
     if (!item) return;
-    document.getElementById('taxi-jp-sub').textContent = item.sub;
     document.getElementById('taxi-jp-main').textContent = item.main;
+    document.getElementById('taxi-jp-landmark').textContent = item.landmark;
     document.getElementById('taxi-jp-addr').textContent = item.addr;
   }
 
