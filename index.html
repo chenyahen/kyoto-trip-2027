@@ -496,6 +496,19 @@
 
     .photo-spots-box strong { color: #3D6B4C; }
 
+    .walk-pill {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: #2F4837;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      line-height: 1.45;
+    }
+
     .copy-toast {
       position: fixed;
       bottom: 90px;
@@ -999,6 +1012,8 @@
         <option value="togetsukyo">🌿 嵐山 渡月橋・中之島公園（Day 2）</option>
         <option value="inari">⛩️ 伏見稻荷大社（Day 3 清晨參道）</option>
         <option value="rei">👘 京都和服 麗 清水店（Day 3 換裝）</option>
+        <option value="kiyomizu">⛩️ 清水寺・五條坂／清水道（Day 3 上坡省力備案）</option>
+        <option value="yasaka_pagoda">🗼 五重塔・八坂之塔（Day 3 攝影集合點）</option>
         <option value="daimaru">☕ 大丸京都店 四條烏丸（Day 3 育嬰室／咖啡）</option>
         <option value="philosopher">🌸 哲學之道・銀閣寺橋（Day 4 賞櫻）</option>
         <option value="umekoji">🌳 梅小路公園（Day 5 大草坪）</option>
@@ -1427,28 +1442,49 @@
           <div class="ct-row">
             <div class="ct-icon-circle">⛩️</div>
             <div class="ct-content">
-              <span class="ct-time-pill">10:30 – 11:45 · 寺內參觀（約 1 小時 15 分）</span>
+              <span class="ct-time-pill">10:30 – 11:45 · 寺內參觀（含往返上坡共 75 分）</span>
               <div class="ct-title">先去清水寺內參觀賞櫻</div>
-              <div class="ct-desc">從和服店步行上坡約 8–10 分鐘抵達仁王門，走寺內無障礙緩坡參觀清水舞台與本堂周邊櫻花。<strong>若走坡道穿草履較累，可用隨身鞋子收納袋換穿好走的鞋</strong>（拍照前再換回草履）。</div>
+              <div class="ct-desc">由和服店（白糸町・五條坂下段）往上走進仁王門，走寺內無障礙緩坡參觀清水舞台與本堂周邊櫻花。<strong>若走坡道穿草履較累，可用隨身鞋子收納袋換穿好走的鞋</strong>（拍照前再換回草履）。</div>
+              <div class="walk-pill">🚶 腳程估算：和服店 → 清水寺仁王門約 900m 上坡｜穿振袖＋推車慢走約 18–22 分鐘（寺內參觀約 50–55 分鐘）</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kiyomizu-dera+Kyoto" target="_blank">📍 清水寺地圖</a>
+              </div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 省力備案：10:30 門口搭短程計程車上五條坂</span>
+                  <span class="taxi-badge-fare">💴 車程 4–5 分 約 ¥500–¥700（省 15 分爬坡體力）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('kiyomizu')">🚕 給司機看：清水寺・五條坂上段（放大日文）</button>
+                </div>
               </div>
             </div>
           </div>
           <div class="ct-row nap">
             <div class="ct-icon-circle">🍼</div>
             <div class="ct-content">
-              <span class="ct-time-pill">11:45 – 12:30 · 拍前緩衝（45 分鐘）</span>
-              <div class="ct-title">下坡至集合點、換尿布與墊胃休息</div>
-              <div class="ct-desc">由清水寺緩慢下坡前往攝影集合點（建議約於一年坂／寧寧之道附近平緩區），開拍前幫寶寶<strong>換乾淨尿布、喝水吃小零食／小麵包墊胃</strong>，大人整理和服衣領、髮飾並換回草履，準時 <strong>12:30</strong> 會合開拍。</div>
+              <span class="ct-time-pill">11:45 – 12:30 · 下坡移動＋集合點換尿布墊胃（45 分）</span>
+              <div class="ct-title">下坡至集合點「五重塔（八坂之塔）」、換尿布與墊胃休息</div>
+              <div class="ct-desc">
+                <strong>📍 攝影集合地點：</strong>五重塔（八坂之塔／法觀寺）日本〒605-0827 Kyoto, Higashiyama Ward, Yasaka Kamimachi<br>
+                <strong>⚠️ 推車零階梯路線：</strong>請走「<strong>清水坂（松原通）無階梯緩下坡 → 右轉八坂通 → 五重塔</strong>」，避開有階梯的三年坂／二年坂！<br>
+                抵達後約有 <strong>25 分鐘</strong>緩衝，幫寶寶<strong>換乾淨尿布、喝水吃小零食／小麵包墊胃</strong>，大人整理和服衣領、髮飾並換回草履，準時 <strong>12:30</strong> 在五重塔集合。
+              </div>
+              <div class="walk-pill">🚶 腳程估算：清水寺仁王門 → 五重塔（八坂之塔）約 900m 緩下坡｜穿振袖＋推車慢走約 15–20 分鐘</div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E3%80%92605-0827+Kyoto+Higashiyama+Ward+Yasaka+Kamimachi+%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94" target="_blank">📍 五重塔（八坂之塔）集合點地圖</a>
+              </div>
             </div>
           </div>
           <div class="ct-row">
             <div class="ct-icon-circle">📸</div>
             <div class="ct-content">
-              <span class="ct-time-pill">12:30 – 13:30 · Klook 1 小時和服攝影（預定 12:30）</span>
+              <span class="ct-time-pill">12:30 – 13:30 · Klook 1 小時和服攝影（五重塔集合）</span>
               <div class="ct-title">Klook 1 小時家族和服跟拍</div>
-              <div class="ct-desc">正午陽光偏強，善用屋簷陰影、靜謐側巷與櫻花樹蔭取景，畫面更柔和、寶寶也較不會刺眼瞇眼。</div>
+              <div class="ct-desc">
+                <strong>📍 集合地點：</strong>五重塔（八坂之塔／法觀寺）日本〒605-0827 Kyoto, Higashiyama Ward, Yasaka Kamimachi<br>
+                實際拍攝路線交由攝影師依現場光線與人潮彈性引導。
+              </div>
               <div class="photo-note-card">
                 <div class="photo-note-title">
                   <span>★ 提醒攝影師（行前務必傳達）</span>
@@ -1458,15 +1494,15 @@
                 2. <strong>偏好有屋簷陰影、巷弄或樹蔭下的構圖（例如一年坂、寧寧之道或圓山公園角落），並盡量避開主幹道人潮。</strong>
               </div>
               <div class="photo-spots-box">
-                <strong>🌸 偏好拍攝地點（依動線由南往北順走）：</strong><br>
+                <strong>🌸 偏好拍攝地點（供攝影師參考，路線彈性安排）：</strong><br>
                 ・一年坂（Ichinenzaka）＆ 鄰近側巷<br>
-                ・八坂之塔（法觀寺）側面與背面小巷<br>
                 ・寧寧之道（ねねの道）＆ 高台寺周邊側路<br>
+                ・八坂之塔（法觀寺）側面與背面小巷<br>
                 ・圓山公園（Maruyama Park）樹蔭與枝垂櫻周邊
               </div>
               <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E3%80%92605-0827+Kyoto+Higashiyama+Ward+Yasaka+Kamimachi+%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94" target="_blank">📍 五重塔（集合點）</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Ichinenzaka+Kyoto" target="_blank">📍 一年坂</a>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hokan-ji+Yasaka+Pagoda+Kyoto" target="_blank">📍 八坂之塔</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Nene+no+Michi+Kyoto" target="_blank">📍 寧寧之道</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Maruyama+Park+Kyoto" target="_blank">📍 圓山公園</a>
               </div>
@@ -1475,12 +1511,13 @@
           <div class="ct-row">
             <div class="ct-icon-circle">👗</div>
             <div class="ct-content">
-              <span class="ct-time-pill">13:30 – 14:00 · 歸還和服（30 分鐘）</span>
+              <span class="ct-time-pill">13:30 – 14:05 · 搭車回店歸還和服（35 分）</span>
               <div class="ct-title">返回京都和服 麗（清水店）歸還和服</div>
-              <div class="ct-desc">換回輕便服裝與舒適鞋履、取回行李，接下來的湯豆腐午餐吃得更放鬆，不怕弄髒振袖／訪問服。</div>
+              <div class="ct-desc">13:30 拍完直接搭車回白糸町572番地11（約 13:40 抵店），換回輕便服裝與舒適鞋履、取回行李（約 25 分鐘），接下來的湯豆腐午餐吃得更放鬆，不怕弄髒絲綢振袖。</div>
+              <div class="walk-pill">🚶 若步行腳程：圓山公園回店約 1.5km（穿振袖＋推車需 25–30 分）；寧寧之道回店約 1.1km（18–22 分）→ 強烈建議改搭計程車！</div>
               <div class="taxi-mini-card">
                 <div class="taxi-mini-meta">
-                  <span class="taxi-badge-time">⏰ 拍完若在圓山公園／寧寧之道：13:30 叫車回店</span>
+                  <span class="taxi-badge-time">⏰ 強烈建議 13:30 叫車回店（東大路通側好攔車）</span>
                   <span class="taxi-badge-fare">💴 短程計程車 約 ¥600 – ¥900（5–8 分）</span>
                 </div>
                 <div class="taxi-btn-row">
@@ -1492,9 +1529,10 @@
           <div class="ct-row">
             <div class="ct-icon-circle">🍲</div>
             <div class="ct-content">
-              <span class="ct-time-pill">14:05 – 15:15 · 湯豆腐午餐</span>
+              <span class="ct-time-pill">14:05 – 15:25 · 移動＋湯豆腐午餐（約 14:20 入座）</span>
               <div class="ct-title">Okutan Kiyomizu（奧丹清水）吃午餐</div>
-              <div class="ct-desc">歸還和服後步行前往（錯開正午尖峰人潮，請留意店家最後點餐時間約 15:30）。</div>
+              <div class="ct-desc">歸還和服換回便服後前往（錯開正午尖峰人潮，請留意店家平日最後點餐時間約 15:30）。</div>
+              <div class="walk-pill">🚶 腳程估算：和服店（白糸町）→ 奧丹清水約 800m 上坡｜便服＋推車慢走約 13–16 分鐘（或短程計程車 4 分到清水道再走 3 分，約 ¥500–¥700）</div>
               <div class="inline-detail-card">
                 <strong>🍽️ 推薦餐點｜✅ 可同時吃葷＋素（同店共食）</strong><br>
                 ・<strong>媽媽純素：</strong>純精進大豆湯豆腐套餐（無五辛、無柴魚）<br>
@@ -1509,7 +1547,7 @@
           <div class="ct-row nap">
             <div class="ct-icon-circle">☕</div>
             <div class="ct-content">
-              <span class="ct-time-pill">15:15 – 16:30 · 百貨休憩（或彈性回民宿）</span>
+              <span class="ct-time-pill">15:25 – 16:40 · 百貨休憩（或彈性回民宿）</span>
               <div class="ct-title">大丸京都店（6F 育嬰室／1–4F 咖啡廳）</div>
               <div class="ct-desc">
                 午餐後視寶寶精神決定搭車前往大丸京都店歇腳，或直接回民宿午休充電。<br>
@@ -1526,7 +1564,7 @@
               </div>
               <div class="taxi-mini-card">
                 <div class="taxi-mini-meta">
-                  <span class="taxi-badge-time">⏰ 叫車：15:10（奧丹午餐後出發）</span>
+                  <span class="taxi-badge-time">⏰ 叫車：15:20（奧丹午餐後出發）</span>
                   <span class="taxi-badge-fare">💴 往大丸 ¥1,400–¥1,900｜回民宿 ¥1,900–¥2,500</span>
                 </div>
                 <div class="taxi-btn-row">
@@ -1539,9 +1577,10 @@
           <div class="ct-row">
             <div class="ct-icon-circle">🌅</div>
             <div class="ct-content">
-              <span class="ct-time-pill">16:30 – 17:45 · 河畔夕陽</span>
+              <span class="ct-time-pill">16:40 – 17:50 · 河畔夕陽（4 月初日落約 18:22）</span>
               <div class="ct-title">四條漫步 & 鴨川草地夕陽</div>
               <div class="ct-desc">鴨川河畔散步看夕陽，讓寶寶在草地活動放風。</div>
+              <div class="walk-pill">🚶 腳程估算：大丸京都店 → 鴨川四條大橋約 800m 平路｜推車慢走約 10–12 分鐘</div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kamogawa+River+Shijo+Kyoto" target="_blank">📍 鴨川四條大橋</a>
               </div>
@@ -1553,6 +1592,7 @@
               <span class="ct-time-pill">18:00 – 19:30 · 四條晚餐＆返宿</span>
               <div class="ct-title">mumokuteki cafe&foods Kyoto 晚餐 → 搭車回民宿</div>
               <div class="ct-desc">四條河原町人氣蔬食共食咖啡餐廳，吃飽後搭計程車直回西九条唐橋町民宿休息。</div>
+              <div class="walk-pill">🚶 腳程估算：鴨川四條大橋 → mumokuteki 約 650m 平路｜推車慢走約 8–10 分鐘</div>
               <div class="inline-detail-card">
                 <strong>🍽️ 推薦餐點｜✅ 可同時吃葷＋素（同店共食）</strong><br>
                 ・<strong>媽媽純素：</strong>純素無五辛定食、豆乳甜點<br>
@@ -2091,6 +2131,16 @@
       main: '京都着物レンタル麗 清水店',
       landmark: '（五条橋東・西大谷前東入・清水寺方面）',
       addr: '京都市東山区五条橋東西大谷前東入白糸町572番地11'
+    },
+    kiyomizu: {
+      main: '清水寺（五条坂・茶わん坂付近）',
+      landmark: '（車両進入可能な一番近い降車場まで）',
+      addr: '〒605-0862 京都府京都市東山区清水1丁目294付近'
+    },
+    yasaka_pagoda: {
+      main: '八坂の塔（法観寺・五重塔）',
+      landmark: '（八坂通・法観寺付近）',
+      addr: '〒605-0827 京都府京都市東山区八坂上町'
     },
     daimaru: {
       main: '大丸京都店（四条烏丸）',
