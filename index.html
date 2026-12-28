@@ -436,6 +436,85 @@
 
     .meal-box strong { color: var(--sakura-deep); }
 
+    .inline-detail-card {
+      margin-top: 8px;
+      background: #FFF9FA;
+      border: 1px solid var(--sakura-border);
+      border-radius: 13px;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .inline-detail-card strong { color: var(--sakura-deep); }
+
+    .photo-note-card {
+      margin-top: 8px;
+      background: #FFFBF4;
+      border: 1.5px solid #EBD3B0;
+      border-radius: 14px;
+      padding: 10px 11px;
+      font-size: 12px;
+      color: #4F3E30;
+      line-height: 1.55;
+    }
+
+    .photo-note-title {
+      font-weight: 700;
+      color: #A6652E;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .copy-note-btn {
+      background: #FFFFFF;
+      border: 1px solid #DFC19A;
+      color: #8C5A2B;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .photo-spots-box {
+      margin-top: 7px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: 13px;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: #2F4837;
+      line-height: 1.55;
+    }
+
+    .photo-spots-box strong { color: #3D6B4C; }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #433A36;
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 10000;
+    }
+
+    .copy-toast.show { opacity: 1; }
+
     .cost-box {
       background: #FFFFFF;
       border-radius: 14px;
@@ -1057,6 +1136,27 @@
             </div>
           </div>
           <div class="ct-row">
+            <div class="ct-icon-circle">🍜</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">17:30 – 18:35 · 晚餐（外食或民宿自煮）</span>
+              <div class="ct-title">晚餐：京都生蕎麥 森平 或 民宿自煮</div>
+              <div class="ct-desc">可視當天體力選擇京都車站周邊外食，或直接回民宿自煮（亦可賞夜櫻後再返宿自煮）。</div>
+              <div class="inline-detail-card">
+                <strong>🍽️ 京都生蕎麥 森平</strong>｜✅ 可同時吃葷＋素（同店共食）<br>
+                ・<strong>葷食推薦：</strong>炸蝦蕎麥麵、親子丼<br>
+                ・<strong>媽媽純素：</strong>Vegan 去五辛柴魚天婦羅丼、豆乳麵<br>
+                ・<strong>寶寶可吃：</strong>清湯烏龍麵（可請店家分開盛裝或備註減鹽）<br>
+                <span style="display:inline-block; margin-top:6px;"><strong>🍲 民宿自煮（AEON MALL 京都超市採買）</strong>｜✅ 可同時吃葷＋素（同鍋分煮）</span><br>
+                ・<strong>媽媽純素：</strong>昆布豆乳鍋／京野菜與菇類<br>
+                ・<strong>葷食推薦：</strong>同鍋另涮肉片<br>
+                ・<strong>寶寶可吃：</strong>烏龍麵與燉軟蔬菜
+              </div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJzRvHN6kIAWAR2al5Ws8Xyao?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 京都生蕎麥 森平地圖</a>
+              </div>
+            </div>
+          </div>
+          <div class="ct-row">
             <div class="ct-icon-circle">🌸</div>
             <div class="ct-content">
               <span class="ct-time-pill">18:45 – 20:15 · 夜間賞櫻</span>
@@ -1086,17 +1186,6 @@
           3. 畫筆、黏貼本、小書本、小零食<br>
           4. 小被被<br>
           <span style="display:inline-block; margin-top:4px;"><strong>🛍️ 採買提醒：</strong>帶購物袋 2 個備用</span>
-        </div>
-        <div class="meal-box">
-          <strong>🍽️ 當日餐點推薦（依店家分組）</strong><br>
-          <span style="display:inline-block; margin-top:5px;"><strong>京都生蕎麥 森平</strong>｜✅ 可同時吃葷＋素（同店共食）</span><br>
-          ・<strong>葷食推薦：</strong>炸蝦蕎麥麵、親子丼<br>
-          ・<strong>媽媽純素：</strong>Vegan 去五辛柴魚天婦羅丼、豆乳麵<br>
-          ・<strong>寶寶可吃：</strong>清湯烏龍麵（可請店家分開盛裝或備註減鹽）<br>
-          <span style="display:inline-block; margin-top:6px;"><strong>民宿自煮（AEON MALL 京都超市採買）</strong>｜✅ 可同時吃葷＋素（同鍋分煮）</span><br>
-          ・<strong>媽媽純素：</strong>昆布豆乳鍋／京野菜與菇類<br>
-          ・<strong>葷食推薦：</strong>同鍋另涮肉片<br>
-          ・<strong>寶寶可吃：</strong>烏龍麵與燉軟蔬菜
         </div>
         <div class="outfit-box"><strong>🧥 穿搭與隨身包：</strong>洋蔥式穿法（薄長袖＋針織衫＋防風外套），媽媽備薄圍巾。寶寶隨身帶泡沫給皂機、備用衣物。</div>
         <div class="cost-box"><span>巴士 ¥8,400 + 計程車 ¥3,000 + 門票 ¥3,000 + 餐飲 ¥4,500 + 超市 ¥8,000</span><span class="cost-total">約 ¥26,900 – ¥28,900</span></div>
@@ -1181,6 +1270,27 @@
               </div>
             </div>
           </div>
+          <div class="ct-row">
+            <div class="ct-icon-circle">🍽️</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">12:00 – 13:45 · 嵐山午餐</span>
+              <div class="ct-title">嵐山午餐：篩月（天龍寺內）＆ musubi cafe</div>
+              <div class="ct-desc">依家人飲食需求搭配純素精進料理與嵐山周邊葷食餐廳。</div>
+              <div class="inline-detail-card">
+                <strong>🌿 篩月（天龍寺內）</strong>｜純素專門店（精進料理）<br>
+                ・<strong>媽媽純素：</strong>全植物精進料理（無五辛、無魚介）<br>
+                ・<strong>寶寶可吃：</strong>白飯、清蒸京野菜、胡麻豆腐<br>
+                <span style="display:inline-block; margin-top:6px;"><strong>🍽️ musubi cafe（嵐山地區）</strong>｜✅ 葷食為主＋飲品點心備案</span><br>
+                ・<strong>葷食推薦：</strong>和牛壽喜燒、蒸雞定食<br>
+                ・<strong>媽媽純素：</strong>飲品與點心備案（正餐建議以篩月為主）
+              </div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJxWDbqAGqAWARVFKptreTKe8?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 篩月地圖</a>
+                <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJTcXlbFQHAWARGUo7qOKmO4Q?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 musubi cafe（西一川町）</a>
+                <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ_Q0e61QHAWART8baZ1ha9HM?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 musubi cafe（中尾下町）</a>
+              </div>
+            </div>
+          </div>
           <div class="ct-row nap">
             <div class="ct-icon-circle">😴</div>
             <div class="ct-content">
@@ -1204,21 +1314,14 @@
               <span class="ct-time-pill">17:30 – 19:30 · 民宿自煮</span>
               <div class="ct-title">民宿自煮晚餐</div>
               <div class="ct-desc">利用 Day 1 超市食材於民宿自煮（預計 1–2 天自煮，最可能為 Day 1、Day 2）。</div>
+              <div class="inline-detail-card">
+                <strong>🍲 推薦菜單｜✅ 可同時吃葷＋素（同鍋分煮）</strong><br>
+                ・<strong>媽媽純素：</strong>昆布豆乳鍋／京野菜與菇類<br>
+                ・<strong>葷食推薦：</strong>同鍋另涮肉片<br>
+                ・<strong>寶寶可吃：</strong>烏龍麵與燉軟蔬菜
+              </div>
             </div>
           </div>
-        </div>
-        <div class="meal-box">
-          <strong>🍽️ 當日餐點推薦（依店家分組）</strong><br>
-          <span style="display:inline-block; margin-top:5px;"><strong>篩月（天龍寺內）</strong>｜🌿 純素專門店（精進料理）</span><br>
-          ・<strong>媽媽純素：</strong>全植物精進料理（無五辛、無魚介）<br>
-          ・<strong>寶寶可吃：</strong>白飯、清蒸京野菜、胡麻豆腐<br>
-          <span style="display:inline-block; margin-top:6px;"><strong>musubi cafe（嵐山地區）</strong>｜✅ 葷食為主＋飲品點心備案</span><br>
-          ・<strong>葷食推薦：</strong>和牛壽喜燒、蒸雞定食<br>
-          ・<strong>媽媽純素：</strong>飲品與點心備案（正餐建議以篩月為主）<br>
-          <span style="display:inline-block; margin-top:6px;"><strong>民宿自煮（晚餐）</strong>｜✅ 可同時吃葷＋素（同鍋分煮）</span><br>
-          ・<strong>媽媽純素：</strong>昆布豆乳鍋／京野菜與菇類<br>
-          ・<strong>葷食推薦：</strong>同鍋另涮肉片<br>
-          ・<strong>寶寶可吃：</strong>烏龍麵與燉軟蔬菜
         </div>
         <div class="outfit-box"><strong>🧥 穿搭與推車：</strong>嵐山水岸風大偏涼，全員必備防風外套；推車必備保暖毯與防風雨罩。</div>
         <div class="cost-box"><span>計程車/JR 約 ¥3,440–¥4,040 + 小火車/門票 ¥4,140 + 午餐 ¥12,000 + 自煮 ¥0</span><span class="cost-total">約 ¥19,580 – ¥23,180</span></div>
@@ -1230,7 +1333,7 @@
       <div class="day-acc-header" onclick="toggleAccordion(this)">
         <div class="date-stamp"><span class="st-day">D3</span><span class="st-wk">THU</span></div>
         <div class="day-acc-title-wrap">
-          <div class="day-acc-title">伏見稻荷、清水寺和服散策與大丸休息</div>
+          <div class="day-acc-title">伏見稻荷、清水寺和服攝影與大丸休息</div>
           <div class="day-acc-sub">04/08（四）</div>
         </div>
         <div class="day-acc-arrow">⌄</div>
@@ -1293,31 +1396,121 @@
           <div class="ct-row">
             <div class="ct-icon-circle">👘</div>
             <div class="ct-content">
-              <span class="ct-time-pill">08:45 – 11:00 · 換裝跟拍</span>
-              <div class="ct-title">京都和服 麗（清水店）換裝與跟拍</div>
-              <div class="ct-desc">依需求換裝與安排攝影紀錄春日家族合照。</div>
+              <span class="ct-time-pill">08:45 – 10:30 · 預估 1 小時 30 分～1 小時 45 分</span>
+              <div class="ct-title">京都和服 麗（清水店）換裝、精緻髮型與寶寶著裝</div>
+              <div class="ct-desc">含女士振袖／訪問服、精緻髮型設計（無化妝）與寶寶和服；大人與寶寶可穿插進行，預留 <strong>1 小時 45 分</strong>最從容。</div>
+              <div class="inline-detail-card">
+                <strong>⏱️ 各項預估時間拆解：</strong><br>
+                ・<strong>女士振袖／訪問服挑選＋著裝：</strong>挑選和服、袋帶與配件約 <strong>20–30 分</strong>＋正式著裝約 <strong>35–45 分</strong>（合計約 55–75 分）<br>
+                ・<strong>精緻髮型設計（僅盤髮＋髮飾，無化妝）：</strong>約 <strong>25–30 分</strong><br>
+                ・<strong>1.5 歲寶寶和服（可與大人並行）：</strong>換乾淨尿布＋安撫約 <strong>10–15 分</strong>＋挑選換穿約 <strong>15–20 分</strong>＋簡易髮型／髮飾約 <strong>5–10 分</strong>（合計約 30–45 分）<br>
+                ・<strong>寄放行李＆隨身袋確認：</strong>約 <strong>10 分</strong>（記得隨身帶<strong>鞋子收納袋</strong>，進清水寺走坡道可換穿好走的鞋）
+              </div>
             </div>
           </div>
           <div class="ct-row">
-            <div class="ct-icon-circle">🌸</div>
+            <div class="ct-icon-circle">⛩️</div>
             <div class="ct-content">
-              <span class="ct-time-pill">11:00 – 13:45 · 賞櫻午餐</span>
-              <div class="ct-title">清水寺周邊散策 & Okutan Kiyomizu 湯豆腐午餐</div>
-              <div class="ct-desc">走較平緩坡道賞櫻，隨後於 Okutan Kiyomizu 用餐。</div>
+              <span class="ct-time-pill">10:30 – 11:45 · 寺內參觀（約 1 小時 15 分）</span>
+              <div class="ct-title">先去清水寺內參觀賞櫻</div>
+              <div class="ct-desc">從和服店步行上坡約 8–10 分鐘抵達仁王門，走寺內無障礙緩坡參觀清水舞台與本堂周邊櫻花。<strong>若走坡道穿草履較累，可用隨身鞋子收納袋換穿好走的鞋</strong>（拍照前再換回草履）。</div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kiyomizu-dera+Kyoto" target="_blank">📍 清水寺地圖</a>
+              </div>
+            </div>
+          </div>
+          <div class="ct-row nap">
+            <div class="ct-icon-circle">🍼</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">11:45 – 12:30 · 拍前緩衝（45 分鐘）</span>
+              <div class="ct-title">下坡至集合點、換尿布與墊胃休息</div>
+              <div class="ct-desc">由清水寺緩慢下坡前往攝影集合點（建議約於一年坂／寧寧之道附近平緩區），開拍前幫寶寶<strong>換乾淨尿布、喝水吃小零食／小麵包墊胃</strong>，大人整理和服衣領、髮飾並換回草履，準時 <strong>12:30</strong> 會合開拍。</div>
+            </div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-icon-circle">📸</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">12:30 – 13:30 · Klook 1 小時和服攝影（預定 12:30）</span>
+              <div class="ct-title">Klook 1 小時家族和服跟拍</div>
+              <div class="ct-desc">正午陽光偏強，善用屋簷陰影、靜謐側巷與櫻花樹蔭取景，畫面更柔和、寶寶也較不會刺眼瞇眼。</div>
+              <div class="photo-note-card">
+                <div class="photo-note-title">
+                  <span>★ 提醒攝影師（行前務必傳達）</span>
+                  <button type="button" class="copy-note-btn" onclick="copyPhotoNote()">📋 複製給攝影師</button>
+                </div>
+                1. <strong>有 1.5 歲寶寶與推車，希望路線以平緩、少階梯為主。</strong><br>
+                2. <strong>偏好有屋簷陰影、巷弄或樹蔭下的構圖（例如一年坂、寧寧之道或圓山公園角落），並盡量避開主幹道人潮。</strong>
+              </div>
+              <div class="photo-spots-box">
+                <strong>🌸 偏好拍攝地點（依動線由南往北順走）：</strong><br>
+                ・一年坂（Ichinenzaka）＆ 鄰近側巷<br>
+                ・八坂之塔（法觀寺）側面與背面小巷<br>
+                ・寧寧之道（ねねの道）＆ 高台寺周邊側路<br>
+                ・圓山公園（Maruyama Park）樹蔭與枝垂櫻周邊
+              </div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Ichinenzaka+Kyoto" target="_blank">📍 一年坂</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hokan-ji+Yasaka+Pagoda+Kyoto" target="_blank">📍 八坂之塔</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Nene+no+Michi+Kyoto" target="_blank">📍 寧寧之道</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Maruyama+Park+Kyoto" target="_blank">📍 圓山公園</a>
+              </div>
+            </div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-icon-circle">👗</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">13:30 – 14:00 · 歸還和服（30 分鐘）</span>
+              <div class="ct-title">返回京都和服 麗（清水店）歸還和服</div>
+              <div class="ct-desc">換回輕便服裝與舒適鞋履、取回行李，接下來的湯豆腐午餐吃得更放鬆，不怕弄髒振袖／訪問服。</div>
+              <div class="taxi-mini-card">
+                <div class="taxi-mini-meta">
+                  <span class="taxi-badge-time">⏰ 拍完若在圓山公園／寧寧之道：13:30 叫車回店</span>
+                  <span class="taxi-badge-fare">💴 短程計程車 約 ¥600 – ¥900（5–8 分）</span>
+                </div>
+                <div class="taxi-btn-row">
+                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('rei')">🚕 給司機看：回京都和服 麗 清水店（放大日文）</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-icon-circle">🍲</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">14:05 – 15:15 · 湯豆腐午餐</span>
+              <div class="ct-title">Okutan Kiyomizu（奧丹清水）吃午餐</div>
+              <div class="ct-desc">歸還和服後步行前往（錯開正午尖峰人潮，請留意店家最後點餐時間約 15:30）。</div>
+              <div class="inline-detail-card">
+                <strong>🍽️ 推薦餐點｜✅ 可同時吃葷＋素（同店共食）</strong><br>
+                ・<strong>媽媽純素：</strong>純精進大豆湯豆腐套餐（無五辛、無柴魚）<br>
+                ・<strong>葷食推薦：</strong>京料理套餐、和牛串燒（周邊小食）<br>
+                ・<strong>寶寶可吃：</strong>湯豆腐、軟嫩豆腐皮與白飯
+              </div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJU7jlIdAIAWAR6rlZS3_YitI?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 Okutan Kiyomizu 地圖</a>
               </div>
             </div>
           </div>
           <div class="ct-row nap">
-            <div class="ct-icon-circle">😴</div>
+            <div class="ct-icon-circle">☕</div>
             <div class="ct-content">
-              <span class="ct-time-pill">14:00 – 15:00 · 彈性休憩</span>
-              <div class="ct-title">彈性休息</div>
-              <div class="ct-desc">視寶寶精神決定回民宿午休，或直接移動至大丸京都店。</div>
+              <span class="ct-time-pill">15:15 – 16:30 · 百貨休憩（或彈性回民宿）</span>
+              <div class="ct-title">大丸京都店（6F 育嬰室／1–4F 咖啡廳）</div>
+              <div class="ct-desc">
+                午餐後視寶寶精神決定搭車前往大丸京都店歇腳，或直接回民宿午休充電。<br>
+                育嬰室：位於 6 樓（ベビールーム / Baby Room），備有尿布台、哺乳室與泡奶熱水器。
+              </div>
+              <div class="inline-detail-card">
+                <strong>☕ 推薦咖啡廳（電梯直達 1～4 樓）：</strong><br>
+                ・<strong>4F ゆとりの空間（栗原晴美咖啡廳）：</strong>推車可入店，備有兒童椅與兒童餐<br>
+                ・<strong>2F Afternoon Tea TEAROOM：</strong>備有兒童椅與補助坐墊<br>
+                ・<strong>1F INODA COFFEE（大丸京都店）：</strong>經典京都老字號咖啡廳，適合帶長輩小憩
+              </div>
+              <div class="action-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Daimaru+Kyoto" target="_blank">📍 大丸京都店地圖</a>
+              </div>
               <div class="taxi-mini-card">
                 <div class="taxi-mini-meta">
-                  <span class="taxi-badge-time">⏰ 叫車：13:55（午餐後出發）</span>
+                  <span class="taxi-badge-time">⏰ 叫車：15:10（奧丹午餐後出發）</span>
                   <span class="taxi-badge-fare">💴 往大丸 ¥1,400–¥1,900｜回民宿 ¥1,900–¥2,500</span>
                 </div>
                 <div class="taxi-btn-row">
@@ -1328,39 +1521,30 @@
             </div>
           </div>
           <div class="ct-row">
-            <div class="ct-icon-circle">☕</div>
+            <div class="ct-icon-circle">🌅</div>
             <div class="ct-content">
-              <span class="ct-time-pill">15:00 – 16:15 · 百貨休憩</span>
-              <div class="ct-title">大丸京都店（6F 育嬰室／1–4F 咖啡廳）</div>
-              <div class="ct-desc">
-                育嬰室：位於 6 樓（ベビールーム / Baby Room），備有尿布台、哺乳室與泡奶熱水器。<br>
-                咖啡店推薦（電梯直達 1～4 樓）：<br>
-                4 樓｜ゆとりの空間（栗原晴美咖啡廳）：推車可入店，備有兒童椅與兒童餐。<br>
-                2 樓｜Afternoon Tea TEAROOM：備有兒童椅與補助坐墊。<br>
-                1 樓｜INODA COFFEE（大丸京都店）：經典京都老字號咖啡廳，適合帶長輩小憩。
-              </div>
+              <span class="ct-time-pill">16:30 – 17:45 · 河畔夕陽</span>
+              <div class="ct-title">四條漫步 & 鴨川草地夕陽</div>
+              <div class="ct-desc">鴨川河畔散步看夕陽，讓寶寶在草地活動放風。</div>
               <div class="action-links">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Daimaru+Kyoto" target="_blank">📍 大丸京都店地圖</a>
-              </div>
-              <div class="taxi-mini-card">
-                <div class="taxi-mini-meta">
-                  <span class="taxi-badge-time">⏰ 若先回民宿：14:45 叫車前往大丸</span>
-                  <span class="taxi-badge-fare">💴 民宿→大丸 約 ¥1,500 – ¥2,000（12–15 分）</span>
-                </div>
-                <div class="taxi-btn-row">
-                  <button type="button" class="taxi-card-btn" onclick="openTaxiCard('daimaru')">🚕 給司機看：大丸京都店（放大日文）</button>
-                </div>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kamogawa+River+Shijo+Kyoto" target="_blank">📍 鴨川四條大橋</a>
               </div>
             </div>
           </div>
           <div class="ct-row">
-            <div class="ct-icon-circle">🌅</div>
+            <div class="ct-icon-circle">🍽️</div>
             <div class="ct-content">
-              <span class="ct-time-pill">16:15 – 17:45 · 河畔夕陽</span>
-              <div class="ct-title">四條漫步 & 鴨川草地夕陽</div>
-              <div class="ct-desc">鴨川河畔散步看夕陽，寶寶在草地活動。</div>
+              <span class="ct-time-pill">18:00 – 19:30 · 四條晚餐＆返宿</span>
+              <div class="ct-title">mumokuteki cafe&foods Kyoto 晚餐 → 搭車回民宿</div>
+              <div class="ct-desc">四條河原町人氣蔬食共食咖啡餐廳，吃飽後搭計程車直回西九条唐橋町民宿休息。</div>
+              <div class="inline-detail-card">
+                <strong>🍽️ 推薦餐點｜✅ 可同時吃葷＋素（同店共食）</strong><br>
+                ・<strong>媽媽純素：</strong>純素無五辛定食、豆乳甜點<br>
+                ・<strong>葷食推薦：</strong>炸豬排、鰻魚飯（素肉／特色風味依當日菜單為準）<br>
+                ・<strong>寶寶可吃：</strong>清蒸蔬菜、豆腐漢堡排
+              </div>
               <div class="action-links">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kamogawa+River+Shijo+Kyoto" target="_blank">📍 鴨川四條大橋</a>
+                <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKa5zWIMIAWARqMhceUwZRUU?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 mumokuteki cafe 地圖</a>
               </div>
               <div class="taxi-mini-card">
                 <div class="taxi-mini-meta">
@@ -1374,23 +1558,8 @@
             </div>
           </div>
         </div>
-        <div class="meal-box">
-          <strong>🍽️ 當日餐點推薦（依店家分組）</strong><br>
-          <span style="display:inline-block; margin-top:5px;"><strong>Okutan Kiyomizu（Day 3 午餐）</strong>｜✅ 可同時吃葷＋素（同店共食）</span><br>
-          ・<strong>媽媽純素：</strong>純精進大豆湯豆腐套餐<br>
-          ・<strong>葷食推薦：</strong>京料理、和牛串燒<br>
-          ・<strong>寶寶可吃：</strong>湯豆腐與白飯<br>
-          <span style="display:inline-block; margin-top:6px;"><strong>大丸京都店咖啡廳（下午休憩）</strong></span><br>
-          ・<strong>4F ゆとりの空間（栗原晴美咖啡廳）：</strong>推車可入店，備有兒童椅與兒童餐<br>
-          ・<strong>2F Afternoon Tea TEAROOM：</strong>備有兒童椅與補助坐墊<br>
-          ・<strong>1F INODA COFFEE：</strong>經典京都老字號咖啡廳，適合帶長輩小憩<br>
-          <span style="display:inline-block; margin-top:6px;"><strong>mumokuteki cafe&foods Kyoto（Day 3 晚餐）</strong>｜✅ 可同時吃葷＋素（同店共食）</span><br>
-          ・<strong>媽媽純素：</strong>純素無五辛定食、豆乳甜點<br>
-          ・<strong>葷食推薦：</strong>炸豬排、鰻魚飯（素肉／特色風味依當日菜單為準）<br>
-          ・<strong>寶寶可吃：</strong>清蒸蔬菜、豆腐漢堡排
-        </div>
-        <div class="outfit-box"><strong>👘 穿搭與攜帶提醒：</strong>女士若穿和服建議備「深V領或前後大圓領」發熱衣與保暖二趾襪；寶寶可備純棉日式連身袴，隨身攜帶<strong>寶寶的鞋子、外套</strong>。傍晚鴨川需加薄外套。</div>
-        <div class="cost-box"><span>交通（JR 約 ¥450 + 伏見稻荷→和服店計程車預估）+ 清水寺 ¥1,500 + 體驗/攝影 ¥45,000 + 餐飲/咖啡 ¥15,000</span><span class="cost-total">約 ¥53,000 – ¥67,000</span></div>
+        <div class="outfit-box"><strong>👘 穿搭與出發前攜帶提醒：</strong>女士穿振袖／訪問服建議備「深V領或前後大圓領」發熱衣與保暖二趾襪，<strong>出發前務必帶「鞋子收納袋」（清水寺走坡道時可換穿舒適鞋）</strong>；寶寶可備純棉日式連身袴，隨身攜帶<strong>寶寶的鞋子、外套、尿布與拍前墊胃小零食</strong>。傍晚鴨川需加薄外套。</div>
+        <div class="cost-box"><span>交通（JR 約 ¥450 + 伏見稻荷→和服店計程車預估）+ 清水寺 ¥1,500 + 和服/髮型/Klook攝影 ¥45,000 + 餐飲/咖啡 ¥15,000</span><span class="cost-total">約 ¥53,000 – ¥67,000</span></div>
       </div>
     </div>
 
@@ -1454,6 +1623,20 @@
               </div>
             </div>
           </div>
+          <div class="ct-row">
+            <div class="ct-icon-circle">🍽️</div>
+            <div class="ct-content">
+              <span class="ct-time-pill">12:30 – 13:40 · 銀閣寺周邊午餐</span>
+              <div class="ct-title">白川通・銀閣寺周邊午餐</div>
+              <div class="ct-desc">於茶屋休憩後就近享用午餐，再搭計程車回民宿午休。</div>
+              <div class="inline-detail-card">
+                <strong>🍽️ 推薦餐點｜✅ 可同時吃葷＋素（同店共食，需留意湯頭）</strong><br>
+                ・<strong>媽媽純素：</strong>和風蔬食定食、無柴魚烏龍麵（＋茶屋抹茶與和菓子）<br>
+                ・<strong>葷食推薦：</strong>天婦羅丼、蛋包飯<br>
+                ・<strong>寶寶可吃：</strong>軟烏龍麵、蒸蛋
+              </div>
+            </div>
+          </div>
           <div class="ct-row nap">
             <div class="ct-icon-circle">😴</div>
             <div class="ct-content">
@@ -1478,10 +1661,17 @@
             <div class="ct-icon-circle">🛍️</div>
             <div class="ct-content">
               <span class="ct-time-pill">16:00 – 19:30 · 採買晚餐</span>
-              <div class="ct-title">民宿 → 京都車站／京都Porta 採買與晚餐</div>
+              <div class="ct-title">民宿 → 京都車站／京都Porta 採買 ＆ 居酒屋 五十家晚餐</div>
               <div class="ct-desc"><strong>16:00 從民宿出發</strong>，步行約 <strong>10–12 分鐘</strong>（或短程計程車約 5 分鐘、約 <strong>¥700–¥1,000</strong>）。室內移動方便，採買伴手禮與用餐。</div>
+              <div class="inline-detail-card">
+                <strong>🍽️ 居酒屋 五十家（Day 4 晚餐）</strong>｜✅ 可同時吃葷＋素（同店共食）<br>
+                ・<strong>媽媽純素：</strong>鮮採京野菜（<strong>需事先備註去五辛與柴魚</strong>）<br>
+                ・<strong>葷食推薦：</strong>鐵板和牛、雞肉料理<br>
+                ・<strong>寶寶可吃：</strong>烤地瓜、南瓜、分離炒飯
+              </div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF7FjtZsIAWAR28TtXaaV868?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 京都Porta 地下街</a>
+                <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJTwPmVokIAWARDr4br94b2A8?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 居酒屋 五十家地圖</a>
               </div>
               <div class="taxi-mini-card">
                 <div class="taxi-mini-meta">
@@ -1500,17 +1690,6 @@
           <strong>🚕 GO App 叫車費用提醒（2026 適用）：</strong><br>
           ・國際服務費 <strong>¥200</strong> ＋ App 派遣費 <strong>¥100</strong> ＋ <strong>迎車回送費（迎車料金）約 ¥0–¥500（京都多數 ¥300，路邊攔車不需要支付）</strong>。<br>
           ・出發前務必先綁定 <strong>GO Pay 線上結帳</strong>（省 ¥100 車內結帳費，台灣信用卡需開通 3D 驗證）。
-        </div>
-        <div class="meal-box">
-          <strong>🍽️ 當日餐點推薦（依店家分組）</strong><br>
-          <span style="display:inline-block; margin-top:5px;"><strong>白川通・銀閣寺周邊（午餐）</strong>｜✅ 可同時吃葷＋素（同店共食，需留意湯頭）</span><br>
-          ・<strong>媽媽純素：</strong>和風蔬食定食、無柴魚烏龍麵（＋茶屋抹茶與和菓子）<br>
-          ・<strong>葷食推薦：</strong>天婦羅丼、蛋包飯<br>
-          ・<strong>寶寶可吃：</strong>軟烏龍麵、蒸蛋<br>
-          <span style="display:inline-block; margin-top:6px;"><strong>居酒屋 五十家（Day 4 晚餐）</strong>｜✅ 可同時吃葷＋素（同店共食）</span><br>
-          ・<strong>媽媽純素：</strong>鮮採京野菜（<strong>需事先備註去五辛與柴魚</strong>）<br>
-          ・<strong>葷食推薦：</strong>鐵板和牛、雞肉料理<br>
-          ・<strong>寶寶可吃：</strong>烤地瓜、南瓜、分離炒飯
         </div>
         <div class="outfit-box"><strong>👟 穿搭與防蚊：</strong>水邊微風建議穿防風輕薄夾克與防滑休閒鞋；草木較多處隨身備防蚊貼片。</div>
         <div class="cost-box"><span>計程車含附加費 ¥7,800–¥8,800 + 銀閣寺 ¥1,500 + 茶屋 ¥3,000 + 午晚餐 ¥12,500</span><span class="cost-total">約 ¥24,800 – ¥25,800</span></div>
@@ -1572,6 +1751,12 @@
               <span class="ct-time-pill">11:30 出發 · 步行／計程車（約 10–15 分）</span>
               <div class="ct-title">梅小路公園 → 京都Porta 午餐</div>
               <div class="ct-desc"><strong>11:30 出發</strong>返回京都車站地下街享用午餐（步行或短程計程車約 <strong>10–15 分鐘</strong>）。</div>
+              <div class="inline-detail-card">
+                <strong>🍽️ 京都Porta 餐飲（Day 5 午餐）</strong>｜✅ 可同時吃葷＋素（同店共食）<br>
+                ・<strong>媽媽純素：</strong>Vegan 蔬菜天婦羅蕎麥、綠麵<br>
+                ・<strong>葷食推薦：</strong>炸豬排<br>
+                ・<strong>寶寶可吃：</strong>烏龍麵、茶碗蒸
+              </div>
               <div class="action-links">
                 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF7FjtZsIAWAR28TtXaaV868?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank">📍 京都Porta 地圖</a>
               </div>
@@ -1616,13 +1801,6 @@
               <div class="ct-desc">建議 17:35–18:05 抵達關西機場；20:35 起飛，預計 22:55 抵達高雄。</div>
             </div>
           </div>
-        </div>
-        <div class="meal-box">
-          <strong>🍽️ 當日餐點推薦（依店家分組）</strong><br>
-          <span style="display:inline-block; margin-top:5px;"><strong>京都Porta 餐飲（Day 5 午餐）</strong>｜✅ 可同時吃葷＋素（同店共食）</span><br>
-          ・<strong>媽媽純素：</strong>Vegan 蔬菜天婦羅蕎麥、綠麵<br>
-          ・<strong>葷食推薦：</strong>炸豬排<br>
-          ・<strong>寶寶可吃：</strong>烏龍麵、茶碗蒸
         </div>
         <div class="outfit-box"><strong>✈️ 搭機提醒：</strong>大人穿寬鬆舒適長褲；寶寶進機場前換穿柔軟純棉睡衣，備空保溫杯過安檢後裝溫水泡奶。</div>
         <div class="cost-box"><span>計程車 ¥2,200 + 巴士 ¥8,400 + 行李寄放 ¥2,400 + 午晚餐 ¥9,000（不含伴手禮）</span><span class="cost-total">約 ¥22,000</span></div>
@@ -2008,7 +2186,43 @@
       cards[j].style.display = (area === 'all' || cards[j].getAttribute('data-area') === area) ? 'block' : 'none';
     }
   }
+
+  function showCopyToast(text) {
+    var toast = document.getElementById('copy-toast');
+    if (!toast) return;
+    if (text) toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 2200);
+  }
+
+  function copyPhotoNote() {
+    var msg = '您好，以下幾點拍照需求再麻煩您留意：\n1. 我們有 1.5 歲寶寶與推車，希望路線以平緩、少階梯為主。\n2. 偏好有屋簷陰影、巷弄或樹蔭下的構圖（例如一年坂、寧寧之道、八坂之塔側面與背面小巷，或圓山公園樹蔭與枝垂櫻周邊），並盡量避開主幹道人潮。\n非常感謝您的協助！';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(function() {
+        showCopyToast('已複製給攝影師的提醒訊息！');
+      }, function() {
+        fallbackCopyText(msg);
+      });
+    } else {
+      fallbackCopyText(msg);
+    }
+  }
+
+  function fallbackCopyText(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    showCopyToast('已複製給攝影師的提醒訊息！');
+  }
 </script>
+
+<div id="copy-toast" class="copy-toast">已複製給攝影師的提醒訊息！</div>
 
 </body>
 </html>
