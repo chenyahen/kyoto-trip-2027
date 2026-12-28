@@ -633,8 +633,12 @@
     .checklist-ul li { padding: 7px 0; border-bottom: 1px dashed var(--border-soft); }
     .checklist-ul li:last-child { border-bottom: none; }
 
-    .budget-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
+    .budget-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
     .budget-row.total { border-bottom: none; padding-top: 12px; font-weight: 700; font-size: 14.5px; color: var(--sakura-deep); }
+    .budget-val { text-align: right; line-height: 1.4; }
+    .budget-twd { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
+    .budget-row.total .budget-twd { font-size: 12.5px; font-weight: 700; color: var(--sakura-deep); }
+    .budget-note { font-size: 11.5px; color: var(--text-muted); text-align: right; margin-top: 4px; }
 
     .weather-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .weather-loc { font-size: 15px; font-weight: 700; }
@@ -1983,11 +1987,27 @@
 
     <h2 class="section-heading">💰 全程預算總覽（3大1小）</h2>
     <div class="info-card">
-      <div class="budget-row"><span>🚕 交通接駁</span><span><strong>¥35,500 – ¥40,000</strong></span></div>
-      <div class="budget-row"><span>👘 門票與體驗</span><span><strong>¥44,000 – ¥55,500</strong></span></div>
-      <div class="budget-row"><span>🍲 餐飲與超市</span><span><strong>¥64,000 – ¥69,000</strong></span></div>
-      <div class="budget-row"><span>🧳 雜支與行李寄放</span><span><strong>¥2,500</strong></span></div>
-      <div class="budget-row total"><span>全程預估總計（約台幣 3～3.5 萬元，不含伴手禮）</span><span>¥146,000 – ¥167,000</span></div>
+      <div class="budget-row">
+        <span>🚕 交通接駁</span>
+        <span class="budget-val"><strong>¥35,500 – ¥40,000</strong><span class="budget-twd">約 NT$7,460 – NT$8,400</span></span>
+      </div>
+      <div class="budget-row">
+        <span>👘 門票與體驗</span>
+        <span class="budget-val"><strong>¥44,000 – ¥55,500</strong><span class="budget-twd">約 NT$9,240 – NT$11,660</span></span>
+      </div>
+      <div class="budget-row">
+        <span>🍲 餐飲與超市</span>
+        <span class="budget-val"><strong>¥64,000 – ¥69,000</strong><span class="budget-twd">約 NT$13,440 – NT$14,490</span></span>
+      </div>
+      <div class="budget-row">
+        <span>🧳 雜支與行李寄放</span>
+        <span class="budget-val"><strong>¥2,500</strong><span class="budget-twd">約 NT$530</span></span>
+      </div>
+      <div class="budget-row total">
+        <span>全程預估總計（不含伴手禮）</span>
+        <span class="budget-val">¥146,000 – ¥167,000<span class="budget-twd">約 NT$30,660 – NT$35,070</span></span>
+      </div>
+      <div class="budget-note">※ 台幣金額以匯率 1 日圓 ≈ NT$0.21 概算</div>
     </div>
   </main>
 
